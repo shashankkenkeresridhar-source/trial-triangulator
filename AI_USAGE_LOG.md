@@ -10,7 +10,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What I asked**
 - Reviewed the exam brief with the AI and asked it to list ambiguities and ask me rather than assume.
 - Rejected a friend's prompt (different domain, Windows setup) and asked for an original design. Chose the healthcare-research domain (clinical-trial evidence triangulation) from three options the AI proposed.
-- - Asked the AI to turn the agreed design into a phased build plan (P0–P10) and to execute P0.
+- Asked the AI to turn the agreed design into a phased build plan (P0–P10) and to execute P0.
 
 **What the AI generated**
 - Folder layout, `configs/default.yaml`, `src/utils/config.py` (config loading, overrides, config hash), `src/utils/logging_setup.py`, `scripts/check_env.py` (libraries, torch + MPS, faiss index types, spaCy, `.env` keys, optional Claude ping, Ollama, hardware → `results/hardware.json`).
