@@ -234,10 +234,10 @@ class Ingestor:
         rel = lambda p: str(p.relative_to(REPO_ROOT)) if p and p.is_relative_to(REPO_ROOT) else (str(p) if p else None)
         self.conn.execute(
             "INSERT INTO documents (doc_id, source_type, file_format, title, trial_ids, local_path, text_path, sha256, "
-            "licence, url, meta_json, n_chunks, added_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "licence, url, meta_json, n_chunks, added_at, doc_date) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (doc.doc_id, doc.source_type, doc.file_format, doc.title, ";".join(doc.trial_ids), rel(path), rel(text_path),
              sha, meta.pop("licence", ""), meta.pop("url", ""), json.dumps(meta), n_chunks,
-             datetime.now(timezone.utc).isoformat(timespec="seconds")))
+             datetime.now(timezone.utc).isoformat(timespec="seconds"), meta.get("doc_date") or None))
 
     def _relations(self, doc: Document, chunk_ids, texts, dict_ents, frames, dup_ids=frozenset()) -> list[tuple]:
         rels: set[tuple] = set()

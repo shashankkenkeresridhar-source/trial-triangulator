@@ -51,9 +51,38 @@ def weak_section_label(heading: str, kind_hint: str = "") -> str:
     return ""
 
 
+_MASKS: list[tuple[re.Pattern, str]] | None = None
+
+
+def _masks() -> list[tuple[re.Pattern, str]]:
+    """Patterns for content words that would let the classifier take a shortcut.
+    Found on the real corpus: the document-type model's top features for 'regulatory_review' were
+    'farxiga' and 'dapagliflozin', because both FDA reviews happened to be about dapagliflozin. It had
+    learned the DRUG, not the document style. Masking drug names, trial names and numbers forces it
+    to learn from style and structure words instead."""
+    global _MASKS
+    if _MASKS is None:
+        from src.ingest.entities import load_terms
+        terms = load_terms()
+        words = {w for group in ("drugs", "trials") for syns in terms[group].values() for w in syns}
+        alternation = "|".join(sorted((re.escape(w) for w in words), key=len, reverse=True))
+        _MASKS = [(re.compile(rf"(?i)(?<![\w-])(?:{alternation})(?![\w-])"), " xentityx "),
+                  (re.compile(r"\bNCT\d{8}\b"), " xentityx "),
+                  (re.compile(r"\d+(?:[.,]\d+)*"), " xnumx ")]
+    return _MASKS
+
+
+def mask_content(text: str) -> str:
+    """Lower-case text with drug/trial names -> 'xentityx' and numbers -> 'xnumx' (module-level, so it can be pickled)."""
+    for pattern, repl in _masks():
+        text = pattern.sub(repl, text)
+    return text.lower()
+
+
 def make_model(seed: int) -> Pipeline:
     return Pipeline([
-        ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_df=0.9, sublinear_tf=True, max_features=50000)),
+        ("tfidf", TfidfVectorizer(preprocessor=mask_content, ngram_range=(1, 2), min_df=2, max_df=0.9,
+                                  sublinear_tf=True, max_features=50000)),
         ("lr", LogisticRegression(max_iter=3000, class_weight="balanced", random_state=seed)),
     ])
 

@@ -28,3 +28,15 @@ Papers are added in the phase where they are first used.
 
 ## Software
 Exact versions are pinned in `requirements.txt` (generated from `requirements.in` with `uv`, https://pypi.org/project/uv/). Each library's PyPI page: `https://pypi.org/project/<name>/`.
+
+## Methods (papers)
+| Method | Reference | Used in |
+|---|---|---|
+| BM25 | Robertson, S. & Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in Information Retrieval* 3(4). | `src/retrieval/bm25.py` |
+| Reciprocal Rank Fusion | Cormack, G. V., Clarke, C. L. A. & Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. *SIGIR 2009*. | `src/retrieval/router.py` |
+| HNSW | Malkov, Y. A. & Yashunin, D. A. (2020). Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs. *IEEE TPAMI* 42(4). | FAISS `IndexHNSWFlat` |
+| FAISS | Johnson, J., Douze, M. & Jégou, H. (2021). Billion-scale similarity search with GPUs. *IEEE Transactions on Big Data* 7(3). | `src/retrieval/dense.py` |
+| MinHash | Broder, A. Z. (1997). On the resemblance and containment of documents. *Compression and Complexity of Sequences*. | `src/ingest/dedup.py` |
+| PICO-style frames | Evidence Frame slots follow the PICO convention (Population, Intervention, Comparator, Outcome) used in evidence-based medicine. | `src/ingest/frames.py` |
+
+*The embedding models `sentence-transformers/all-MiniLM-L6-v2` and `BAAI/bge-small-en-v1.5` are confirmed to exist when `scripts/build_index.py --models all` downloads them; the download log is the check.*

@@ -25,8 +25,9 @@ hf_cache/
 
 # The LLM response cache IS committed (cache/llm/): it enables zero-key examiner mode.
 
-# Logs (results/ is committed; logs/ is not)
+# Logs (results/ is committed; logs/ and ad-hoc terminal logs are not)
 logs/
+logs_*.txt
 
 # OS / editor
 .DS_Store

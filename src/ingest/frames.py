@@ -122,7 +122,10 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
             def first(label: str) -> str:
                 return next((e.canonical for e in ents if e.label == label), "")
 
-            trial = first("TRIAL") or (doc_trials[0] if len(doc_trials) == 1 else "")
+            chunk_trials = {e.canonical for e in entities if e.label == "TRIAL"}
+            trial = (first("TRIAL")
+                     or (next(iter(chunk_trials)) if len(chunk_trials) == 1 else "")   # the one trial this chunk names
+                     or (doc_trials[0] if len(doc_trials) == 1 else ""))             # the one trial this document is about
             # the outcome is normally named BEFORE its estimate: "... CV death or HHF (HR 0.79; ...)"
             outcome_canon, outcome_text = canonical_outcome(sent[:m.start()], tagger) if tagger else ("", "")
             if not outcome_canon and tagger:

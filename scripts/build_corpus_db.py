@@ -199,6 +199,14 @@ def write_report(ing: Ingestor, metrics: dict, results: list[dict], config: dict
             L.append(f"- {r['trial_id'] or '?'} · {r['outcome_canonical'] or r['outcome'][:60] or '?'} · {r['statistic_type']} "
                      f"{r['value']} ({r['ci_low']}–{r['ci_high']}) p {r['p_value'] or '–'} · pop {r['population'] or '–'} · "
                      f"set {(r['analysis_set'] or '–')[:40]} · time {(r['timepoint'] or '–')[:40]} · {r['doc_id']}")
+    L += ["", "## Registry primary outcomes → canonical outcome id (CHECK EACH ROW BY EYE)", "",
+          "Requirement 4E compares frames by this id, so a wrong mapping produces a wrong comparison. "
+          "If a row is wrong, fix the synonyms in `configs/domain_terms.yaml` and rebuild.", "",
+          "| trial | registry outcome title | canonical id | estimate |", "|---|---|---|---|"]
+    for r in q("SELECT DISTINCT trial_id, outcome, outcome_canonical, statistic_type, value, ci_low, ci_high FROM frames "
+               "WHERE method='registry_structured' AND outcome_type='primary' ORDER BY trial_id"):
+        L.append(f"| {r['trial_id']} | {r['outcome'][:110]} | **{r['outcome_canonical'] or '(none)'}** | "
+                 f"{r['statistic_type']} {r['value']} ({r['ci_low']}–{r['ci_high']}) |")
     L += ["", "## Ingestion time per document (this run)", "", "| document | status | chunks | seconds | slowest step |", "|---|---|---|---|---|"]
     for r in results:
         t = r.get("timings", {})

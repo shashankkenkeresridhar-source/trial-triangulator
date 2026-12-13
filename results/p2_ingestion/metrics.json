@@ -1,57 +1,57 @@
 {
-  "run": "2026-12-13T22:12:11",
-  "config_hash": "b2cbdd9df0",
+  "run": "2026-12-13T22:31:34",
+  "config_hash": "ad07995b82",
   "chunk_size_tokens": 256,
   "chunk_overlap_tokens": 32,
   "documents_processed_this_run": 24,
   "documents_skipped_unchanged": 0,
-  "ingest_seconds_this_run": 39.88,
+  "ingest_seconds_this_run": 39.67,
   "classifiers": {
     "doc_type": {
-      "chunks": 1211,
+      "chunks": 1191,
       "documents": 24,
       "cv_folds": 2,
-      "chunk_accuracy": 0.924,
-      "chunk_macro_f1": 0.9248,
+      "chunk_accuracy": 0.9118,
+      "chunk_macro_f1": 0.9142,
       "document_accuracy_majority_vote": 1.0,
-      "report": "                   precision    recall  f1-score   support\n\n      publication       0.89      0.91      0.90       384\n         registry       0.94      0.94      0.94       237\nregulatory_review       0.94      0.93      0.93       590\n\n         accuracy                           0.92      1211\n        macro avg       0.92      0.93      0.92      1211\n     weighted avg       0.92      0.92      0.92      1211\n",
+      "report": "                   precision    recall  f1-score   support\n\n      publication       0.88      0.90      0.89       384\n         registry       0.95      0.93      0.94       217\nregulatory_review       0.92      0.92      0.92       590\n\n         accuracy                           0.91      1191\n        macro avg       0.92      0.91      0.91      1191\n     weighted avg       0.91      0.91      0.91      1191\n",
       "excluded_from_cv": [],
       "top_features": {
         "publication": [
           "and",
-          "s1",
-          "iron",
-          "outcomes",
           "figure",
-          "was",
           "trials",
+          "outcomes",
+          "iron",
+          "cardiovascular death",
+          "et xnumx",
           "supplementary"
         ],
         "registry": [
-          "mg empagliflozin",
-          "placebo",
-          "10 mg",
+          "xentityx xnumx",
+          "mg xentityx",
+          "xnumx mg",
+          "mg",
           "participants",
-          "conditions heart",
-          "empagliflozin",
-          "conditions",
-          "mg"
+          "time frame",
+          "frame",
+          "dapa xnumx"
         ],
         "regulatory_review": [
-          "farxiga",
-          "dapagliflozin",
-          "none",
-          "farxiga dapagliflozin",
           "snda",
-          "cv",
+          "snda xnumx",
           "review",
+          "none",
+          "cv",
+          "xentityx xentityx",
+          "dose",
           "cv death"
         ]
       }
     },
     "section_type": {
-      "weak_label_coverage": 0.6424,
-      "labelled_chunks": 778,
+      "weak_label_coverage": 0.6364,
+      "labelled_chunks": 758,
       "classes": [
         "safety",
         "efficacy_results",
@@ -61,86 +61,86 @@
         "background"
       ],
       "cv_folds": 3,
-      "accuracy_vs_weak_labels": 0.8252,
-      "macro_f1": 0.8113,
+      "accuracy_vs_weak_labels": 0.8285,
+      "macro_f1": 0.8078,
       "excluded_from_cv": [],
-      "report": "                  precision    recall  f1-score   support\n\n      background       0.76      0.62      0.68        73\n      discussion       0.74      0.78      0.76       135\nefficacy_results       0.93      0.87      0.90       254\n         methods       0.73      0.86      0.79       158\n      population       0.83      0.90      0.86        60\n          safety       0.92      0.84      0.88        98\n\n        accuracy                           0.83       778\n       macro avg       0.82      0.81      0.81       778\n    weighted avg       0.83      0.83      0.83       778\n",
+      "report": "                  precision    recall  f1-score   support\n\n      background       0.69      0.56      0.61        63\n      discussion       0.74      0.79      0.76       135\nefficacy_results       0.94      0.87      0.90       254\n         methods       0.73      0.86      0.79       148\n      population       0.86      0.90      0.88        60\n          safety       0.93      0.88      0.91        98\n\n        accuracy                           0.83       758\n       macro avg       0.81      0.81      0.81       758\n    weighted avg       0.83      0.83      0.83       758\n",
       "label_distribution": {
-        "background": 73,
-        "methods": 158,
+        "background": 63,
+        "methods": 148,
         "population": 60,
         "efficacy_results": 254,
         "safety": 98,
         "discussion": 135
       },
       "predicted_for_unlabelled": {
-        "discussion": 124,
-        "methods": 104,
-        "background": 32,
-        "efficacy_results": 83,
-        "safety": 84,
-        "population": 6
+        "discussion": 122,
+        "methods": 106,
+        "background": 37,
+        "efficacy_results": 85,
+        "safety": 78,
+        "population": 5
       },
       "top_features": {
         "background": [
-          "conditions heart",
           "heart failure",
-          "conditions",
+          "iii appendices",
           "heart",
           "failure",
-          "completion date",
-          "posted",
-          "date"
+          "reduced ejection",
+          "date xnumx",
+          "appendices",
+          "with reduced"
         ],
         "discussion": [
-          "this",
           "our",
+          "this",
           "that",
           "patients with",
           "in patients",
           "may",
-          "hf",
+          "hfref",
           "none"
         ],
         "efficacy_results": [
+          "xnumx xnumx",
           "ci",
-          "95 ci",
-          "95",
+          "ci xnumx",
+          "xnumx ci",
           "figure",
-          "measure",
           "table",
-          "number",
-          "value"
+          "measure",
+          "figure xnumx"
         ],
         "methods": [
-          "intervention",
           "using",
           "will",
           "will be",
           "secondary outcome",
-          "protocol",
-          "included",
-          "model"
+          "intervention xentityx",
+          "xentityx drug",
+          "arm xentityx",
+          "protocol"
         ],
         "population": [
           "overall study",
-          "completed",
+          "total xnumx",
+          "xnumx total",
           "prior",
-          "count_of_participants participants",
-          "count_of_participants",
-          "prior to",
-          "criteria",
-          "not completed"
+          "completed",
+          "xnumx overall",
+          "xentityx xnumx",
+          "prior to"
         ],
         "safety": [
           "adverse",
           "adverse event",
           "serious",
           "serious adverse",
-          "disorders",
-          "adverse events",
+          "xnumx serious",
           "dose",
-          "event"
+          "adverse events",
+          "disorders"
         ]
       }
     }

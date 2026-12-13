@@ -103,3 +103,30 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 
 **What was corrected (found by the synthetic tests)**
 - The odds-ratio abbreviation "OR" matched the word "or"; composite outcomes were reduced to one component; spaCy ORG/DATE noise; PDF line breaks were treated as sentence ends; header/footer removal deleted real sentences in short documents; cross-validation folds without a class; duplicate frames from duplicate chunks; MinHash reloading failed with datasketch 2.0 (scheme must be explicit).
+
+---
+
+## P2.1 fixes + P3: Retrieval (2026-12-13, late evening)
+
+**What I asked**
+- I ran P2 on the real corpus (24 documents; PII check: 10 registry files, no email/phone values) and asked the AI to review the report critically, fix what it found, and build P3 (retrieval).
+
+**What the AI found in my real P2 report and fixed (P2.1)**
+- Shortcut learning in the document-type classifier (top features "farxiga", "dapagliflozin") → masking of drug/trial names and numbers.
+- DAPA-HF's primary outcome mislabelled `cv_death` → new synonyms ("hospitalization due to HF", "urgent HF visit") and composite rules.
+- spaCy GPE noise ("kansas city" from the KCCQ name) → GPE dropped.
+- FDA text frames without a trial → chunk-level trial fallback.
+- 3-word registry chunks → merged "Study overview" section.
+- EMPEROR-Preserved FDA review unreadable (text quality 0.03, both extractors) → recorded as a technical known gap.
+- New report table: registry primary outcome → canonical id, for checking by eye.
+
+**What the AI generated (P3)**
+- `src/retrieval/`: `text.py` (tokeniser), `bm25.py` (BM25 from scratch, incremental, per-term explanations), `dense.py` (sentence-transformers + FAISS Flat/HNSW with id mapping), `graph.py` (entity/relation retrieval with one-hop expansion), `temporal.py` (calendar filter vs in-trial timepoints), `router.py` (RRF from scratch + rule-based router), `engine.py` (six strategies).
+- `scripts/build_index.py` (incremental index build, timings, memory), `scripts/compare_retrievers.py` (side-by-side comparison, development examples only).
+
+**How it was verified**
+- By the AI: all six strategies ran on a synthetic database (with a hashing stand-in encoder, because PyTorch can't be installed in its sandbox). Graph expansion (drug → trials, population → trials), the router decisions and reasons, the date filter and an incremental BM25 update were checked. The BM25 worked example was computed by hand and reproduced exactly by the code (1.797 / 0.974 / 0).
+- By me: *[TO FILL IN: build_index output (device, chunks/s), and whether the compare_retrievers results look sensible for the 5 example queries]*
+
+**What was corrected**
+- See the P2.1 list above.

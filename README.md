@@ -12,7 +12,7 @@ TrialTriangulator investigates a small set of clinical trials by comparing three
 | Brief | Component | Location | Status |
 |---|---|---|---|
 | 4A Intelligent document processing | JSON/XML/PDF/HTML/TXT loaders, normalisation, section-aware chunking, doc & section classifier, SHA-256 + MinHash/LSH dedup, NER + relations, Evidence Frames, incremental indexing | `src/ingest/`, `src/storage/` | built (P2) |
-| 4B Adaptive retrieval | BM25 (from scratch, incremental), dense + FAISS Flat/HNSW, graph retrieval, temporal parser, synonym expansion, RRF (from scratch), intent-driven router | `src/retrieval/` | TBD (P3, P6) |
+| 4B Adaptive retrieval | BM25 (from scratch, incremental), dense + FAISS Flat/HNSW, graph retrieval, temporal parser, synonym expansion, RRF (from scratch), intent-driven router | `src/retrieval/` | built (P3); ML intent signal in P6 |
 | 4C Transformer NLU | fine-tuned DistilBERT intent classifier vs TF-IDF+LR, DeBERTa NLI cross-encoder, biomedical semantic similarity | `src/nlu/` | TBD (P6) |
 | 4D Multi-step retrieval | query planner (Claude + rule fallback), intermediate evidence, Python arithmetic, single-pass vs multi-step ablation | `src/reasoning/planner.py` | TBD (P7) |
 | 4E Contradiction & evidence intelligence | slot-by-slot frame comparison (terminology → period → entity → scope → statistic/unit), NLI, five-section answers | `src/reasoning/contradictions.py` | TBD (P7) |
@@ -77,7 +77,12 @@ python -m scripts.check_env            # expect: 0 FAIL (writes results/hardware
 python -m scripts.build_corpus_db            # P2: parse, chunk, classify, dedup, entities, relations, frames -> SQLite (incremental)
 python -m scripts.build_corpus_db --rebuild  # from scratch
 ```
-Report: `results/p2_ingestion/report.md`. *(Retrieval index: P3.)*
+Report: `results/p2_ingestion/report.md`.
+```bash
+python -m scripts.build_index                # P3: BM25 + dense index for NEW chunks only
+python -m scripts.build_index --models all   # also the other embedding models (4G experiment)
+python -m scripts.compare_retrievers         # same queries through all 6 strategies -> results/p3_retrieval/examples.md
+```
 
 ## 5. Run the application
 *TBD (P4):* `streamlit run app/streamlit_app.py`

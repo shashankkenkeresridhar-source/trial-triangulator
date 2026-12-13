@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-13T22:31:47",
+  "config_hash": "ad07995b82",
+  "searchable_chunks": 1140,
+  "new_chunks_this_run": 1140,
+  "models": {
+    "sentence-transformers/all-MiniLM-L6-v2": {
+      "device": "cuda",
+      "dim": 384,
+      "load_seconds": 10.56,
+      "added": 1140,
+      "encode_seconds": 1.908,
+      "chunks_per_second": 597.5,
+      "rss_mb_increase": 1563.3
+    },
+    "BAAI/bge-small-en-v1.5": {
+      "device": "cuda",
+      "dim": 384,
+      "load_seconds": 2.7,
+      "added": 1140,
+      "encode_seconds": 1.847,
+      "chunks_per_second": 617.2,
+      "rss_mb_increase": 32.9
+    },
+    "NeuML/pubmedbert-base-embeddings": {
+      "device": "cuda",
+      "dim": 768,
+      "load_seconds": 5.0,
+      "added": 1140,
+      "encode_seconds": 3.119,
+      "chunks_per_second": 365.5,
+      "rss_mb_increase": 16.7
+    }
+  },
+  "bm25": {
+    "seconds": 0.083,
+    "N": 1140,
+    "vocabulary": 10052,
+    "avgdl": 138.4
+  },
+  "hardware": {
+    "recorded_at": "2026-12-13T19:20:57",
+    "os": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "macos_version": null,
+    "chip": "AMD EPYC 9354P 32-Core Processor",
+    "gpu": {
+      "name": "NVIDIA RTX A6000",
+      "vram_total_gb": 47.4,
+      "count": 1
+    },
+    "physical_cores": 20,
+    "logical_cores": 20,
+    "ram_total_gb": 196.5,
+    "disk_free_gb": 353.3,
+    "python": "3.11.14"
+  }
+}

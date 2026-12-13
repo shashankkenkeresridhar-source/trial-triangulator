@@ -67,7 +67,7 @@ ingest:
 # 4B Retrieval
 # ---------------------------------------------------------------------
 retrieval:
-  top_k: 5                          # initial; grid {3, 5, 10} in 4G
+  top_k: 5                          # initial; grid {3, 5, 10, 20} in 4G
   bm25:
     k1: 1.5                         # term-frequency saturation (common default)
     b: 0.75                         # length normalisation (common default)
@@ -86,6 +86,7 @@ retrieval:
       semantic:   {bm25: 0.2, dense: 0.7, graph: 0.1}
       temporal:   {bm25: 0.4, dense: 0.4, graph: 0.2}
       relational: {bm25: 0.2, dense: 0.3, graph: 0.5}
+      multi_hop:  {bm25: 0.35, dense: 0.35, graph: 0.3}   # decomposed into sub-questions in P7
       default:    {bm25: 0.4, dense: 0.4, graph: 0.2}
 
 # ---------------------------------------------------------------------

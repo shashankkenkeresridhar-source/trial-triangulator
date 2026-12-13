@@ -134,3 +134,73 @@ Turn each chunk into its set of 5-word phrases. Two chunks are near-duplicates i
 3. **Why is the registry turned into text AND kept as JSON?** Text for retrieval and reading; JSON for exact numbers in Evidence Frames (the most trustworthy source).
 4. **How do you avoid storing personal data?** Registry contact/investigator fields are deleted at download (P1b); author lists and references are not indexed; spaCy PERSON entities are never stored.
 5. **Why TF-IDF + Logistic Regression for classification?** The classes differ strongly in vocabulary, a linear model is fast and explainable (we print the most indicative words per class), and it is evaluated with whole documents held out.
+
+---
+
+## P2.1: Fixes after looking at the real corpus
+
+| What the real report showed | Why it matters | Fix |
+|---|---|---|
+| The document-type model's top features for FDA reviews were "farxiga", "dapagliflozin" | **Shortcut learning:** both FDA reviews were about dapagliflozin, so it learned the drug, not the document style. An empagliflozin review would be misclassified. | Drug names, trial names and numbers are masked ("xentityx", "xnumx") before TF-IDF. Top features became style words ("the applicant", "time frame"). |
+| DAPA-HF's primary outcome ("CV death, hospitalization **due to** HF or **urgent HF visit**") was labelled `cv_death` | 4E compares frames by outcome id; a wrong id means a wrong comparison | Synonyms added; composite rules accept "or / and / , / composite"; a 3-part rule for DAPA-HF's definition |
+| spaCy GPE tags: "hf", "kansas city" (from the KCCQ name), "abbott" | noise | GPE dropped as well |
+| FDA frames with trial "?" (one review discusses both DELIVER and DAPA-HF) | unusable frame | Trial = the sentence's trial, else the ONE trial named in the chunk, else the document's single trial |
+| 3-word chunks like "Conditions: Heart Failure" | useless retrieval hits | Short registry fields merged into one "Study overview" section |
+| EMPEROR-Preserved FDA review: text quality 0.03 with both extractors | its fonts carry no text mapping; only OCR could read it | Recorded as a third kind of known gap (technical). Not indexed as gibberish. |
+
+The P2 report now has a table **"Registry primary outcomes → canonical outcome id"**. Check every row by eye; it's the base of the contradiction checks.
+
+---
+
+## P3: Retrieval (requirement 4B)
+
+### Six strategies, one engine (`src/retrieval/engine.py`)
+| Strategy | What it does | Good at |
+|---|---|---|
+| `bm25` | lexical scoring, **implemented from scratch** | exact terms: NCT ids, trial names, numbers |
+| `bm25_expanded` | BM25 + synonyms from the term map (weight 0.5): "HFpEF" also searches "preserved ejection fraction" | terminology differences |
+| `dense` | sentence embeddings + FAISS (cosine similarity) | paraphrases: "heart still pumps normally" ≈ "preserved ejection fraction" |
+| `graph` | entities + relations: drug → trials, population → trials, outcome → trials | "which trials tested dapagliflozin?" |
+| `hybrid` | RRF fusion of all three with fixed weights | baseline for the router ablation |
+| `router` | RRF with weights chosen per query, plus a date filter and timepoint boost | everything, adaptively |
+
+### BM25: formula and a worked example you can redo on paper
+score(D,Q) = Σ IDF(q) · tf·(k1+1) / (tf + k1·(1 − b + b·|D|/avgdl)), with IDF(q) = ln(1 + (N − df + 0.5)/(df + 0.5)), k1 = 1.5, b = 0.75.
+
+Three chunks (after removing stop words): D1 = empagliflozin reduced heart failure hospitalization (5 tokens), D2 = placebo group heart failure (4), D3 = dapagliflozin reduced cardiovascular death (4). Query: "empagliflozin heart failure". N = 3, avgdl = 13/3 = 4.333.
+- IDF(empagliflozin) = ln(1 + 2.5/1.5) = ln 2.667 = **0.981** (rare → high)
+- IDF(heart) = IDF(failure) = ln(1 + 1.5/2.5) = ln 1.6 = **0.470** (common → low)
+- D1: length factor = 1 − 0.75 + 0.75·5/4.333 = 1.115; tf-part = 2.5/(1 + 1.5·1.115) = 0.935. Score = 0.935 · (0.981 + 0.470 + 0.470) = **1.797**
+- D2: length factor = 0.942; tf-part = 2.5/(1 + 1.5·0.942) = 1.036. Score = 1.036 · (0.470 + 0.470) = **0.974**
+- D3: shares no query term → **0**
+
+These are exactly the numbers the code produces. Note: "heart" contributes MORE in D2 (0.487) than in D1 (0.440), because D2 is shorter. That's length normalisation at work.
+
+**Incremental:** BM25 is just counts (N, df, tf, lengths). Adding a chunk updates the counts; IDF is computed at query time. Adding a third "empagliflozin" chunk to a 2-chunk index lowers IDF(empagliflozin) from 0.693 to 0.470 with no rebuild.
+
+### Reciprocal Rank Fusion
+RRF(d) = Σ_r w_r / (60 + rank_r(d)). It uses ranks instead of scores, because BM25 scores, cosine similarities and graph counts are on different scales. A chunk ranked well by several retrievers wins.
+
+### The router (transparent rules; the fine-tuned classifier joins in P6)
+NCT id, number or quoted phrase → **exact** (BM25-heavy). "before 2022" or "at 12 weeks" → **temporal** (date filter + timepoint boost). "which trials", "tested", or a drug/population without a named trial → **relational** (graph-heavy). Two trials or "compare/versus" → **multi_hop** (decomposed in P7). Otherwise → **semantic** (dense-heavy). The UI shows the features that fired.
+
+### Two kinds of time (`temporal.py`)
+- **Calendar time of the evidence** ("before 2022") → filter on the document date. Documents without a date are kept: unknown ≠ outside the range.
+- **Time inside the trial** ("at 12 weeks", "week 12") → boost for chunks mentioning that timepoint in any spelling.
+
+Mixing them up is a classic error: a 2021 paper can report 12-week results.
+
+### FAISS exact vs approximate
+- **IndexFlatIP** compares the query with every vector: always correct, and slower as the collection grows.
+- **IndexHNSWFlat** walks a small-world graph and visits only some vectors: faster, but can miss neighbours. We store the embeddings, so 4G can compare both on the same vectors.
+
+### Limitations
+- The router rules are hand-made. Their weights are starting values, tuned later on the dev set only.
+- The stop-word list includes "trial", "study" and "patients", because they're in nearly every chunk of this corpus. That's a corpus-specific choice.
+- Synonym expansion is only as good as the hand-made term map.
+
+### Likely questions
+1. **Why implement BM25 yourself?** The brief requires one algorithm from scratch, and BM25 is the standard lexical baseline. Implementing it means I can explain every term and show per-term contributions in the UI.
+2. **Why RRF instead of adding normalised scores?** Ranks are comparable across retrievers; scores aren't. RRF needs no score calibration, and k = 60 keeps one retriever from dominating.
+3. **Why does dense retrieval need the document title and heading in the embedded text?** A chunk such as "HR 0.79 (0.69–0.90)" means nothing alone; with "EMPEROR-Preserved | Results > Primary outcome" in front it becomes findable.
+4. **When does the graph retriever beat BM25?** When the question names a drug or population but not the trial: "which trials tested dapagliflozin" needs the drug → trial edges.

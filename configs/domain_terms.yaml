@@ -38,9 +38,14 @@ outcomes:
     - worsening heart failure event or cardiovascular death
     - CV death or worsening HF
   cv_death: [cardiovascular death, death from cardiovascular causes, CV death]
-  worsening_hf: [worsening heart failure, worsening HF, worsening heart failure event, worsening heart failure events]
-  hhf: [hospitalization for heart failure, hospitalisation for heart failure, heart failure hospitalization, HHF, HF hospitalization]
-  total_hhf: [total hospitalizations for heart failure, first and recurrent hospitalizations for heart failure, total HHF, recurrent hospitalizations for heart failure]
+  worsening_hf: [worsening heart failure, worsening HF, worsening heart failure event, worsening heart failure events,
+                 urgent heart failure visit, urgent HF visit, urgent visit for heart failure]
+  hhf: [hospitalization for heart failure, hospitalisation for heart failure, heart failure hospitalization, HHF, HF hospitalization,
+        hospitalization due to heart failure, hospitalisation due to heart failure, hospitalizations due to heart failure,
+        hospitalisations due to heart failure, heart failure hospitalisation, hospitalization for HF, HF hospitalisation]
+  total_hhf: [total hospitalizations for heart failure, first and recurrent hospitalizations for heart failure, total HHF,
+              recurrent hospitalizations for heart failure, recurrent hospitalizations due to heart failure,
+              recurrent hospitalisations due to heart failure, total worsening heart failure events]
   all_cause_death: [all-cause mortality, death from any cause, all-cause death]
   kccq: [Kansas City Cardiomyopathy Questionnaire, KCCQ, KCCQ-TSS, KCCQ-CSS, KCCQ clinical summary score, KCCQ total symptom score]
   six_min_walk: [6-minute walk distance, six-minute walk distance, 6-minute walk test, 6MWD, 6MWT, 6-min walk]

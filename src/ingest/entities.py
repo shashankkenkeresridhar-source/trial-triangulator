@@ -30,15 +30,18 @@ import yaml
 
 from src.utils.config import REPO_ROOT
 
-SPACY_KEEP = {"DATE", "PERCENT", "GPE"}   # PERSON excluded (privacy). ORG dropped: on this corpus the small model
-                                           # tagged "KCCQ", "CI", "LVEF >" as organisations (noise, see P2 report).
+SPACY_KEEP = {"DATE", "PERCENT"}   # PERSON excluded (privacy). ORG and GPE dropped: on this corpus the small model
+                                    # tagged "KCCQ", "CI", "LVEF >" as ORG and "hf", "kansas city" (from the KCCQ
+                                    # questionnaire name), "abbott" as GPE: noise (see P2 report).
 DATE_LIKE = re.compile(r"[A-Za-z]|\d{4}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4}")   # "5988" alone is not a date
 # Composite outcomes are often written with extra words ("cardiovascular death or ADJUDICATED hospitalisation
 # for heart failure"), which breaks exact dictionary matching. If both components occur, joined by "or",
 # the text describes the composite.
-COMPOSITES = [({"cv_death", "hhf"}, "cv_death_or_hhf"),
-              ({"cv_death", "worsening_hf"}, "cv_death_or_worsening_hf")]
-OUTCOME_PRIORITY = ["cv_death_or_hhf", "cv_death_or_worsening_hf", "total_hhf", "clinical_benefit", "kccq",
+COMPOSITES = [({"cv_death", "hhf", "worsening_hf"}, "cv_death_or_worsening_hf"),   # DAPA-HF: CV death, HHF or urgent HF visit
+              ({"cv_death", "worsening_hf"}, "cv_death_or_worsening_hf"),
+              ({"cv_death", "total_hhf"}, "total_hhf_and_cv_death"),                 # recurrent events + CV death
+              ({"cv_death", "hhf"}, "cv_death_or_hhf")]
+OUTCOME_PRIORITY = ["cv_death_or_hhf", "cv_death_or_worsening_hf", "total_hhf_and_cv_death", "total_hhf", "clinical_benefit", "kccq",
                     "six_min_walk", "nt_probnp", "egfr", "physical_activity", "all_cause_death", "worsening_hf", "hhf", "cv_death"]
 
 
@@ -121,7 +124,7 @@ def canonical_outcome(text: str, tagger: "DictionaryTagger") -> tuple[str, str]:
     ents = [e for e in tagger.tag(text) if e.label == "OUTCOME"]
     found = {e.canonical for e in ents}
     for parts, composite in COMPOSITES:
-        if parts <= found and re.search(r"\bor\b", text, re.IGNORECASE):
+        if parts <= found and re.search(r"\bor\b|\band\b|,|composite", text, re.IGNORECASE):
             return composite, text.strip()[:200]
     for canon in OUTCOME_PRIORITY:
         if canon in found:

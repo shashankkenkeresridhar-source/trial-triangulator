@@ -47,3 +47,4 @@ registry_pii_paths:
 known_gaps:
   - "EMPEROR-Reduced: FDA approved the HFrEF indication as NDA 204629 SUPPL-26 (Efficacy-New Indication, 08/18/2021), but Drugs@FDA lists no review document for that supplement (checked 2026-12-13), so there is no FDA review in the corpus."
   - "DAPA-MI: no open-access publication linked from the registry (deliberate gap)."
+  - "EMPEROR-Preserved: the FDA review exists (NDA 204629 SUPPL-33, approved 02/24/2022) and was downloaded, but its text layer is not machine-readable (text quality 0.03 with both pypdf and pdfminer.six; the fonts carry no Unicode mapping). It would need OCR, so it is excluded and documented instead of indexed as gibberish."

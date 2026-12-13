@@ -120,18 +120,20 @@ def load_registry(path: Path, doc_id: str) -> Document:
         if text:
             secs.append(Section(heading, text, kind_hint=kind))
 
-    add("Brief summary", _dig(ps, "descriptionModule", "briefSummary", default=""), "background")
+    overview = []   # short administrative fields are merged into ONE section: on the real corpus they produced
+                    # useless 3-word chunks such as "Conditions: Heart Failure"
     add("Detailed description", _dig(ps, "descriptionModule", "detailedDescription", default=""), "background")
     cond = ps.get("conditionsModule", {})
-    add("Conditions", "Conditions: " + "; ".join(cond.get("conditions", []) or []) +
-        ("\nKeywords: " + "; ".join(cond["keywords"]) if cond.get("keywords") else ""), "background")
+    overview.append(f"Trial: {ident.get('acronym', '')} ({nct}). {ident.get('briefTitle', '')}")
+    overview.append("Conditions: " + "; ".join(cond.get("conditions", []) or []) +
+                    ("\nKeywords: " + "; ".join(cond["keywords"]) if cond.get("keywords") else ""))
     design = ps.get("designModule", {})
     info = design.get("designInfo", {}) or {}
-    add("Study design", "\n".join([
+    overview.append("\n".join([
         f"Study type: {design.get('studyType', '')}", f"Phases: {', '.join(design.get('phases', []) or [])}",
         f"Allocation: {info.get('allocation', '')}", f"Intervention model: {info.get('interventionModel', '')}",
         f"Masking: {_dig(info, 'maskingInfo', 'masking', default='')}",
-        f"Enrollment: {_dig(design, 'enrollmentInfo', 'count', default='')} ({_dig(design, 'enrollmentInfo', 'type', default='')})"]), "methods")
+        f"Enrollment: {_dig(design, 'enrollmentInfo', 'count', default='')} ({_dig(design, 'enrollmentInfo', 'type', default='')})"]))
     arms = ps.get("armsInterventionsModule", {})
     add("Arms and interventions", "\n".join(
         [f"Arm: {a.get('label', '')} ({a.get('type', '')}): {a.get('description', '')}" for a in arms.get("armGroups", []) or []] +
@@ -145,12 +147,17 @@ def load_registry(path: Path, doc_id: str) -> Document:
     elig = ps.get("eligibilityModule", {})
     add("Eligibility", f"Sex: {elig.get('sex', '')}. Minimum age: {elig.get('minimumAge', '')}.\n{elig.get('eligibilityCriteria', '')}", "population")
     status = ps.get("statusModule", {})
-    add("Status and dates", "\n".join(f"{k}: {v}" for k, v in [
+    overview.append("\n".join(f"{k}: {v}" for k, v in [
         ("Overall status", status.get("overallStatus")), ("Start date", _dig(status, "startDateStruct", "date")),
         ("Primary completion date", _dig(status, "primaryCompletionDateStruct", "date")),
         ("Completion date", _dig(status, "completionDateStruct", "date")),
         ("Results first posted", _dig(status, "resultsFirstPostDateStruct", "date")),
-        ("Last update posted", _dig(status, "lastUpdatePostDateStruct", "date"))] if v), "background")
+        ("Last update posted", _dig(status, "lastUpdatePostDateStruct", "date"))] if v))
+    sponsor = _dig(ps, "sponsorCollaboratorsModule", "leadSponsor", "name", default="")
+    if sponsor:
+        overview.append(f"Sponsor: {sponsor}")
+    secs.insert(0, Section("Study overview", _clean("\n".join(o for o in overview if o.strip())), kind_hint="background"))
+    add("Brief summary", _dig(ps, "descriptionModule", "briefSummary", default=""), "background")
 
     # ---- results ----
     flow = rs.get("participantFlowModule", {})
@@ -195,7 +202,9 @@ def load_registry(path: Path, doc_id: str) -> Document:
     return Document(doc_id=doc_id, source_type="registry", title=_clean(ident.get("officialTitle") or ident.get("briefTitle", "")),
                     file_format="json", sections=secs, trial_ids=[nct] if nct else [],
                     meta={"acronym": ident.get("acronym", ""), "nct_id": nct,
-                          "org_study_id": _dig(ident, "orgStudyIdInfo", "id", default="")},
+                          "org_study_id": _dig(ident, "orgStudyIdInfo", "id", default=""),
+                          "doc_date": _dig(status, "resultsFirstPostDateStruct", "date", default="")
+                                      or _dig(status, "lastUpdatePostDateStruct", "date", default="")},
                     structured=data)
 
 
@@ -275,6 +284,7 @@ def load_jats(path: Path, doc_id: str) -> Document:
             secs.append(Section("Tables", _clean("Table: " + _table_rows(tw))))
     meta = {"journal": next((_text(el) for el in article.iter() if _local(el) == "journal-title"), ""),
             "year": next((_text(el) for el in article.iter() if _local(el) == "year"), "")}
+    meta["doc_date"] = meta["year"]   # publication year (month/day are inconsistent across PMC records)
     return Document(doc_id=doc_id, source_type="publication", title=_clean(title), file_format="xml", sections=secs, meta=meta)
 
 

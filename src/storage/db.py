@@ -25,7 +25,7 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
     doc_id TEXT PRIMARY KEY, source_type TEXT, file_format TEXT, title TEXT, trial_ids TEXT,
     local_path TEXT, text_path TEXT, sha256 TEXT UNIQUE, licence TEXT, url TEXT, meta_json TEXT,
-    doc_type_pred TEXT, doc_type_conf REAL, n_chunks INTEGER, added_at TEXT
+    doc_type_pred TEXT, doc_type_conf REAL, n_chunks INTEGER, added_at TEXT, doc_date TEXT
 );
 CREATE TABLE IF NOT EXISTS sections (
     section_id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id TEXT, ord INTEGER, heading TEXT,
