@@ -10,10 +10,10 @@ Run 2026-12-13T22:10:58+00:00 · config hash b2cbdd9df0
 | EMPEROR-Preserved | NCT03057951 | True | 2 | 0 | 2/3 |
 | DELIVER | NCT03619213 | True | 2 | 1 | 3/3 |
 | EMPULSE | NCT04157751 | True | 2 | 0 | 2/3 |
-| DETERMINE-Reduced | NCT03877224 | True | 1 | 0 | 2/3 |
-| DETERMINE-Preserved | NCT03877237 | True | 1 | 0 | 2/3 |
-| EMPERIAL-Reduced | NCT03448406 | True | 1 | 0 | 2/3 |
-| EMPERIAL-Preserved | NCT03448419 | True | 1 | 0 | 2/3 |
+| DETERMINE-Preserved | NCT03877224 | True | 1 | 0 | 2/3 |
+| DETERMINE-Reduced | NCT03877237 | True | 1 | 0 | 2/3 |
+| EMPERIAL-Preserved | NCT03448406 | True | 1 | 0 | 2/3 |
+| EMPERIAL-Reduced | NCT03448419 | True | 1 | 0 | 2/3 |
 | DAPA-HF | NCT03036124 | True | 2 | 2 | 3/3 |
 | DAPA-MI | NCT04564742 | True | 0 | 0 | 1/3 |
 

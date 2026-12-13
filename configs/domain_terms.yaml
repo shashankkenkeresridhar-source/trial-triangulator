@@ -11,10 +11,12 @@ trials:   # canonical = registry NCT id; synonyms = names and sponsor study numb
   NCT03057951: [EMPEROR-Preserved, EMPEROR Preserved]
   NCT03619213: [DELIVER, D169CE00001]
   NCT04157751: [EMPULSE]
-  NCT03877224: [DETERMINE-Reduced, DETERMINE Reduced]
-  NCT03877237: [DETERMINE-Preserved, DETERMINE Preserved]
-  NCT03448406: [EMPERIAL-Reduced, EMPERIAL Reduced]
-  NCT03448419: [EMPERIAL-Preserved, EMPERIAL Preserved]
+  # P3e: these two pairs were SWAPPED until 2026-12-14 (caught from registry titles + participant counts).
+  # scripts/check_trial_names.py now checks every id against its own registry title before each DB build.
+  NCT03877224: [DETERMINE-Preserved, DETERMINE Preserved]
+  NCT03877237: [DETERMINE-Reduced, DETERMINE Reduced]
+  NCT03448406: [EMPERIAL-Preserved, EMPERIAL Preserved]
+  NCT03448419: [EMPERIAL-Reduced, EMPERIAL Reduced]
   NCT03036124: [DAPA-HF, D1699C00001]
   NCT04564742: [DAPA-MI]
 

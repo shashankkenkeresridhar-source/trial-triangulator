@@ -1,8 +1,8 @@
 # P2 ingestion report
 
-Run 2026-12-13T22:55:23 · config hash cec2cc99d5 · chunk size 256 / overlap 32 tokens
+Run 2026-12-13T23:00:38 · config hash cec2cc99d5 · chunk size 256 / overlap 32 tokens
 
-This run: 24 documents ingested, 0 unchanged documents skipped (hash check), 40.36 s.
+This run: 24 documents ingested, 0 unchanged documents skipped (hash check), 40.3 s.
 
 ## Corpus by format
 
@@ -104,12 +104,13 @@ Arm: Placebo (PLACEBO_COMPARATOR): Green, di..."
 
 Five examples (check them against the source):
 
-- (NCT03057977, **has_primary_outcome**, cv_death_or_hhf) · registry:NCT03057977 · "Time to the First Event of Adjudicated Cardiovascular (CV) Death or Adjudicated Hospitalisation for Heart Failure (HHF)"
-- (NCT03057977, **mentions_drug**, empagliflozin) · publication:PMC9890225 · "The same cut-offs were used previously in EMPEROR-Reduced. 8 We evaluated the risk of heart failure hospitalization, cardiovascular death (d"
-- (dapagliflozin, **tested_in**, NCT04564742) · registry:NCT04564742 · "Dapagliflozin"
-- (NCT03036124, **reports_effect_on**, cv_death) · fda:202293Orig1s026 · "In DAPA-HF, FARXIGA reduced the total number of hospitalizations for heart failure (first and
-recurrent) events and CV death, with 567 and 7"
-- (NCT03448406, **compared_with**, placebo) · registry:NCT03448406 · "Placebo"
+- (NCT03036124, **mentions_drug**, empagliflozin) · publication:PMC8763045 · "He is a member of the scientific excellence committee of the EMPEROR-Reduced trial (Empagliflozin Outcome Trial in Patients with Chronic Hea"
+- (empagliflozin, **tested_in**, NCT03448419) · registry:NCT03448419 · "Empagliflozin"
+- (NCT03057977, **has_secondary_outcome**, egfr) · registry:NCT03057977 · "Time to First Event in Composite Renal Endpoint: Chronic Dialysis, Renal Transplant or Sustained Reduction of eGFR(CKD-EPI)cr"
+- (NCT03448419, **reports_effect_on**, kccq_tss) · registry:NCT03448419 · "Outcome measure (secondary): Change From Baseline to Week 12 in Kansas City Cardiomyopathy Questionnaire (KCCQ) Total Symptom Score (TSS)
+Ti"
+- (NCT03619213, **reports_effect_on**, kccq_tss) · registry:NCT03619213 · "Outcome measure (secondary): Change From Baseline in the KCCQ Total Symptom Score at 8 Months
+Time frame: Baseline and 8 months or death bef"
 
 ## Evidence Frames
 
@@ -124,18 +125,18 @@ recurrent) events and CV death, with 567 and 7"
 Five registry_structured frames:
 
 - NCT03036124 · cv_death_or_hhf · hazard_ratio 0.75 (0.65–0.85) p <0.0001 · pop – · set – · time Up to 27.8 months. · registry:NCT03036124
-- NCT03057977 · cv_death · hazard_ratio 0.92 (0.75–1.12) p 0.4133 · pop – · set Randomised Set: All randomised patients. · time From randomisation until completion of t · registry:NCT03057977
-- NCT04157751 · Change From Baseline in Log-transformed N-Terminal Pro-Brain · adjusted_geometric_mean_ratio 0.9 (0.82–0.98) p 0.0176 · pop – · set Patients included the randomised set (RS · time From baseline to day 30. · registry:NCT04157751
-- NCT03057977 · hhf · hazard_ratio 0.69 (0.59–0.81) p <0.0001 · pop – · set Randomised Set (RS): All randomised pati · time From randomisation until completion of t · registry:NCT03057977
-- NCT03057951 · kccq_css · mean_difference 1.32 (0.45–2.19) p 0.0028 · pop – · set safety_set · time At baseline and at week 12, week 32 and  · registry:NCT03057951
+- NCT03057951 · cv_death_or_hhf · hazard_ratio 0.79 (0.69–0.9) p 0.0003 · pop – · set Randomised Set (RS), including all rando · time From randomization until completion of t · registry:NCT03057951
+- NCT04157751 · kccq_tss · difference_of_adjusted_mean 4.45 (0.32–8.59) p 0.0347 · pop – · set Patients in the randomised set (RS) and  · time At baseline, at day 15, 30 and at day 90 · registry:NCT04157751
+- NCT03619213 · cv_death · hazard_ratio 0.88 (0.74–1.05) p 0.1678 · pop – · set itt · time Up to 42.1 months · registry:NCT03619213
+- NCT03057951 · cv_death · hazard_ratio 0.91 (0.76–1.09) p 0.2951 · pop – · set Randomised Set (RS), including all rando · time From randomization until completion of t · registry:NCT03057951
 
 Five regex_sentence frames:
 
-- NCT03036124 · worsening_hf · hazard_ratio 0.74 (0.65–0.85) p <0.0001 · pop – · set – · time – · fda:202293Orig1s020
-- ? · cv_death · rate_ratio 0.77 (0.67–0.89) p <0.001 · pop – · set itt · time – · fda:202293Orig1s026
-- NCT04157751 · kccq_tss · mean_difference 5.35 (1.51–9.19) p <0.01 · pop – · set – · time 15 days · publication:PMC9311476
-- NCT03036124 · worsening_hf · hazard_ratio 0.74 (0.65–0.85) p <0.0001 · pop – · set – · time – · fda:202293Orig1s020
-- NCT03057951 · cv_death_or_hhf · hazard_ratio 0.83 (0.69–1.0) p – · pop – · set – · time – · publication:PMC8763045
+- NCT03036124 · ? · hazard_ratio 3.23 (2.18–4.79) p – · pop – · set – · time 12 months · publication:PMC10212584
+- NCT03036124 · cv_death_or_worsening_hf · hazard_ratio 0.74 (0.65–0.85) p <0.0001 · pop – · set – · time – · fda:202293Orig1s020
+- NCT03619213 · worsening_hf · hazard_ratio 0.84 (0.61–1.14) p – · pop – · set – · time – · publication:PMC9800271
+- NCT03619213 · cv_death · hazard_ratio 0.83 (0.74–0.93) p =0.001 · pop – · set itt · time – · fda:202293Orig1s026
+- NCT03619213 · cv_death · hazard_ratio 0.63 (0.41–0.97) p – · pop – · set – · time – · publication:PMC9800271
 
 ## Registry primary outcomes → canonical outcome id (CHECK EACH ROW BY EYE)
 
@@ -163,27 +164,27 @@ Requirement 4E compares frames by this id, so a wrong mapping produces a wrong c
 
 | document | status | chunks | seconds | slowest step |
 |---|---|---|---|---|
-| registry:NCT03057977 | ok | 22 | 4.119 | entities |
-| registry:NCT03057951 | ok | 22 | 0.695 | entities |
+| registry:NCT03057977 | ok | 22 | 4.105 | entities |
+| registry:NCT03057951 | ok | 22 | 0.696 | entities |
 | registry:NCT03619213 | ok | 20 | 0.552 | entities |
 | registry:NCT04157751 | ok | 27 | 0.761 | entities |
-| registry:NCT03877224 | ok | 20 | 0.545 | entities |
-| registry:NCT03877237 | ok | 19 | 0.527 | entities |
+| registry:NCT03877224 | ok | 20 | 0.551 | entities |
+| registry:NCT03877237 | ok | 19 | 0.532 | entities |
 | registry:NCT03448406 | ok | 27 | 0.81 | entities |
-| registry:NCT03448419 | ok | 26 | 0.808 | entities |
-| registry:NCT03036124 | ok | 20 | 0.455 | entities |
-| registry:NCT04564742 | ok | 14 | 0.375 | entities |
-| publication:PMC8599073 | ok | 32 | 1.014 | entities |
-| publication:PMC8599078 | ok | 34 | 0.999 | entities |
-| publication:PMC8763045 | ok | 24 | 0.58 | entities |
-| publication:PMC9890225 | ok | 33 | 0.91 | entities |
-| publication:PMC9800271 | ok | 32 | 1.045 | entities |
-| publication:PMC9815819 | ok | 33 | 0.787 | entities |
-| publication:PMC9311476 | ok | 31 | 0.729 | entities |
-| publication:PMC8938265 | ok | 30 | 0.839 | entities |
-| publication:PMC11472896 | ok | 35 | 0.83 | entities |
-| publication:PMC6774309 | ok | 22 | 0.591 | entities |
-| publication:PMC9508991 | ok | 41 | 1.009 | entities |
-| publication:PMC10212584 | ok | 37 | 0.922 | entities |
-| fda:202293Orig1s026 | ok | 275 | 10.188 | entities |
-| fda:202293Orig1s020 | ok | 315 | 9.949 | entities |
+| registry:NCT03448419 | ok | 26 | 0.803 | entities |
+| registry:NCT03036124 | ok | 20 | 0.457 | entities |
+| registry:NCT04564742 | ok | 14 | 0.371 | entities |
+| publication:PMC8599073 | ok | 32 | 1.009 | entities |
+| publication:PMC8599078 | ok | 34 | 0.997 | entities |
+| publication:PMC8763045 | ok | 24 | 0.576 | entities |
+| publication:PMC9890225 | ok | 33 | 0.897 | entities |
+| publication:PMC9800271 | ok | 32 | 1.043 | entities |
+| publication:PMC9815819 | ok | 33 | 0.788 | entities |
+| publication:PMC9311476 | ok | 31 | 0.728 | entities |
+| publication:PMC8938265 | ok | 30 | 0.833 | entities |
+| publication:PMC11472896 | ok | 35 | 0.825 | entities |
+| publication:PMC6774309 | ok | 22 | 0.589 | entities |
+| publication:PMC9508991 | ok | 41 | 1.011 | entities |
+| publication:PMC10212584 | ok | 37 | 0.917 | entities |
+| fda:202293Orig1s026 | ok | 275 | 10.197 | entities |
+| fda:202293Orig1s020 | ok | 315 | 9.932 | entities |

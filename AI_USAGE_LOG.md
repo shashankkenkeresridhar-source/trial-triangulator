@@ -195,3 +195,21 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - New failure-analysis script `scripts/explain_rank.py`.
 
 **By me:** *[TO FILL IN: result of the rebuild + explain_rank on the EMPEROR-Preserved query]*
+
+---
+
+## P3e: Third retrieval review, and a swapped trial-id mapping (2026-12-14, 00:10)
+
+**What I asked**
+- Uploaded examples.md and explain_rank output after P3d.
+
+**What the review found**
+- P3d worked: the EMPEROR-Preserved registry primary-outcome chunk is now rank 2 (frame: HR 0.79, 95% CI 0.69–0.90); the DAPA-HF vs DELIVER comparison now starts with the DELIVER registry CV-death result.
+- Open for P7: rank 1 is a secondary-paper chunk with HR 0.83, very likely a subgroup estimate. Text frames need subgroup/scope information.
+- Decision: no more retrieval tuning on 5 development queries; P9 decides on the dev set with metrics.
+- **Data bug:** DETERMINE and EMPERIAL ids were swapped in configs/domain_terms.yaml and configs/corpus.yaml. Evidence: the registry overview "(NCT03877237). DETERMINE-reduced", its participant flow 313 = "313 in DETERMINE-Reduced" in the pooled paper; the EMPERIAL design paper lists NCT03448406 as EMPERIAL-Preserved. The AI had written these mappings in P1 without checking them against the registry.
+
+**Fix**
+- Both configs corrected. New `scripts/check_trial_names.py` checks every id against its registry acronym/titles; `build_corpus_db` refuses to build on a mismatch. `--fix-reports` corrects DATASET_CARD.md and corpus_report.md.
+
+**By me:** *[TO FILL IN: check_trial_names output (all ok?), rebuild done]*

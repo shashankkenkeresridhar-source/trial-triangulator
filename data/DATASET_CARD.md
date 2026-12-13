@@ -12,10 +12,10 @@ The corpus is used to research NLP methods for multi-document evidence investiga
 | EMPEROR-Preserved | NCT03057951 | empagliflozin | HF with preserved EF | publication, registry |
 | DELIVER | NCT03619213 | dapagliflozin | HF with mildly reduced or preserved EF | publication, registry, regulatory_review |
 | EMPULSE | NCT04157751 | empagliflozin | acute HF (hospitalised) | publication, registry |
-| DETERMINE-Reduced | NCT03877224 | dapagliflozin | HF with reduced EF | publication, registry |
-| DETERMINE-Preserved | NCT03877237 | dapagliflozin | HF with preserved EF | publication, registry |
-| EMPERIAL-Reduced | NCT03448406 | empagliflozin | HF with reduced EF | publication, registry |
-| EMPERIAL-Preserved | NCT03448419 | empagliflozin | HF with preserved EF | publication, registry |
+| DETERMINE-Preserved | NCT03877224 | dapagliflozin | HF with preserved EF | publication, registry |
+| DETERMINE-Reduced | NCT03877237 | dapagliflozin | HF with reduced EF | publication, registry |
+| EMPERIAL-Preserved | NCT03448406 | empagliflozin | HF with preserved EF | publication, registry |
+| EMPERIAL-Reduced | NCT03448419 | empagliflozin | HF with reduced EF | publication, registry |
 | DAPA-HF | NCT03036124 | dapagliflozin | HF with reduced EF | publication, registry, regulatory_review |
 | DAPA-MI | NCT04564742 | dapagliflozin | after acute myocardial infarction | registry |
 

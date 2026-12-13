@@ -9,10 +9,11 @@ trials:
   - {nct: NCT03057951, name: EMPEROR-Preserved,   drug: empagliflozin, population: "HF with preserved EF"}
   - {nct: NCT03619213, name: DELIVER,             drug: dapagliflozin, population: "HF with mildly reduced or preserved EF"}
   - {nct: NCT04157751, name: EMPULSE,             drug: empagliflozin, population: "acute HF (hospitalised)"}
-  - {nct: NCT03877224, name: DETERMINE-Reduced,   drug: dapagliflozin, population: "HF with reduced EF"}
-  - {nct: NCT03877237, name: DETERMINE-Preserved, drug: dapagliflozin, population: "HF with preserved EF"}
-  - {nct: NCT03448406, name: EMPERIAL-Reduced,    drug: empagliflozin, population: "HF with reduced EF"}
-  - {nct: NCT03448419, name: EMPERIAL-Preserved,  drug: empagliflozin, population: "HF with preserved EF"}
+  # P3e: DETERMINE and EMPERIAL names were swapped before 2026-12-14; verified against registry titles
+  - {nct: NCT03877224, name: DETERMINE-Preserved, drug: dapagliflozin, population: "HF with preserved EF"}
+  - {nct: NCT03877237, name: DETERMINE-Reduced,   drug: dapagliflozin, population: "HF with reduced EF"}
+  - {nct: NCT03448406, name: EMPERIAL-Preserved,  drug: empagliflozin, population: "HF with preserved EF"}
+  - {nct: NCT03448419, name: EMPERIAL-Reduced,    drug: empagliflozin, population: "HF with reduced EF"}
   # Added after P1b check: the pivotal dapagliflozin HFrEF trial (P1a search missed it; registry has results + 54 PubMed links)
   - {nct: NCT03036124, name: DAPA-HF,             drug: dapagliflozin, population: "HF with reduced EF"}
   # Deliberate gap: registry + FDA but no open-access publication -> demonstrates "Missing information" (4E)

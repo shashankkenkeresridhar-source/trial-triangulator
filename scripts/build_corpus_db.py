@@ -93,6 +93,11 @@ def main() -> int:
     config = load_config()
     setup_logging(config)
     seed = config["project"]["seed"]
+    from scripts.check_trial_names import check   # P3e: never build with a wrong trial-id -> name map
+    problems = check()
+    if problems:
+        logger.error("Trial name check failed, database NOT built:\n  %s", "\n  ".join(problems))
+        return 1
     if args.rebuild:
         for p in (resolve_path(config, "sqlite_db"), resolve_path(config, "processed_data") / "text"):
             if p.is_dir():
