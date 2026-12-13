@@ -9,6 +9,8 @@ requests
 lxml
 beautifulsoup4
 pypdf
+# fallback PDF text extractor for PDFs whose fonts pypdf decodes badly
+pdfminer.six
 python-dateutil
 # Data handling
 numpy

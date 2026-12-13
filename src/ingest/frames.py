@@ -1,0 +1,148 @@
+"""Evidence Frames: the structured "who / what / when / how much / where from" record of one result.
+
+    trial | population + analysis set | intervention vs comparator | outcome (canonical id, primary/secondary)
+          | timepoint | statistic type | value | CI low-high | p | unit | evidence text | source document/chunk
+
+Two ways to get them:
+  1. Registry (method="registry_structured"): read directly from the results JSON (`analyses` of each
+     outcome measure). Highest trust: these are the numbers the sponsor submitted to the registry.
+  2. Text (method="regex_sentence"): publications and FDA reviews. A sentence with an effect estimate
+     ("HR 0.79; 95% CI 0.69-0.90") is turned into a frame. Outcome, population, analysis set and
+     timepoint come from dictionary matches IN THE SAME SENTENCE (the outcome preferably from the text
+     BEFORE the estimate; if the sentence names none, from the previous sentence, and the method then says
+     so); the trial comes from the sentence, or else from the document if it belongs to exactly one
+     trial. Anything not found stays empty.
+     Missing slots are what the contradiction checker later treats as "cannot compare", never a guess.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, asdict
+
+from src.ingest.entities import Entity, canonical_outcome, sentences
+
+# Long names: any case. Abbreviations HR/OR/RR: capitals only, as whole words, so the word "or"
+# in "death or HHF" is never read as an odds ratio.
+STAT_NAMES = (r"(?P<stat>\b(?i:hazard ratio|odds ratio|relative risk|risk ratio|rate ratio|win ratio|"
+              r"(?:adjusted |placebo-corrected )?mean difference)\b|\b(?:HR|OR|RR)\b)")
+EFFECT_RE = re.compile(
+    STAT_NAMES + r"[^0-9]{0,40}?(?P<val>-?\d+\.\d+)"                         # name ... value
+    r"[^0-9]{0,25}?(?:(?P<pct>9[05])\s*%\s*(?i:CI|confidence interval|CrI))?"   # optional "95% CI"
+    r"[^0-9-]{0,12}?(?P<lo>-?\d+\.\d+)\s*(?:-|to|,)\s*(?P<hi>-?\d+\.\d+)")
+P_RE = re.compile(r"\b[Pp]\s*(?:value)?\s*(?P<op>[<=>≤])\s*(?P<p>0?\.\d+|1\.0|<0\.001)")
+TIME_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(weeks?|months?|days?|years?)\b", re.IGNORECASE)
+STAT_CANON = {"hazard ratio": "hazard_ratio", "hr": "hazard_ratio", "odds ratio": "odds_ratio", "or": "odds_ratio",
+              "relative risk": "relative_risk", "risk ratio": "relative_risk", "rr": "relative_risk",
+              "rate ratio": "rate_ratio", "win ratio": "win_ratio", "mean difference": "mean_difference"}
+
+
+@dataclass
+class Frame:
+    trial_id: str = ""
+    source_type: str = ""
+    doc_id: str = ""
+    chunk_id: int | None = None
+    population: str = ""
+    analysis_set: str = ""
+    intervention: str = ""
+    comparator: str = ""
+    outcome: str = ""
+    outcome_canonical: str = ""
+    outcome_type: str = ""
+    timepoint: str = ""
+    statistic_type: str = ""
+    value: float | None = None
+    ci_low: float | None = None
+    ci_high: float | None = None
+    p_value: str = ""
+    unit: str = ""
+    evidence: str = ""
+    method: str = ""
+
+    def row(self) -> dict:
+        return asdict(self)
+
+
+def _float(x) -> float | None:
+    try:
+        return float(str(x).replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def _canon_stat(param_type: str) -> str:
+    low = (param_type or "").lower()
+    for key, canon in STAT_CANON.items():
+        if len(key) > 2 and key in low:
+            return canon
+    return re.sub(r"[^a-z]+", "_", low).strip("_")
+
+
+def registry_frames(data: dict, doc_id: str, tagger, outcome_text_fn) -> list[Frame]:
+    """One frame per statistical analysis in the registry results (+ outcome canonicalised by the tagger)."""
+    from src.ingest.loaders import _dig  # local import: avoids a cycle at module load
+
+    nct = _dig(data, "protocolSection", "identificationModule", "nctId", default="")
+    frames = []
+    for om in _dig(data, "resultsSection", "outcomeMeasuresModule", "outcomeMeasures", default=[]) or []:
+        groups = {g.get("id"): g.get("title", "") for g in om.get("groups", []) or []}
+        outcome_canon, _ = canonical_outcome(om.get("title", ""), tagger)
+        pop_ents = tagger.tag(om.get("populationDescription", "") or "")
+        evidence = outcome_text_fn(om)
+        for an in om.get("analyses", []) or []:
+            arms = [groups.get(g, g) for g in an.get("groupIds", []) or []]
+            frames.append(Frame(
+                trial_id=nct, source_type="registry", doc_id=doc_id,
+                population=next((e.canonical for e in pop_ents if e.label == "POPULATION"), ""),
+                analysis_set=next((e.canonical for e in pop_ents if e.label == "ANALYSIS_SET"), "")
+                             or (om.get("populationDescription", "") or "")[:200],
+                intervention=arms[0] if arms else "", comparator=" / ".join(arms[1:]),
+                outcome=om.get("title", ""), outcome_canonical=outcome_canon,
+                outcome_type=(om.get("type") or "").lower(), timepoint=om.get("timeFrame", ""),
+                statistic_type=_canon_stat(an.get("paramType", "")), value=_float(an.get("paramValue")),
+                ci_low=_float(an.get("ciLowerLimit")), ci_high=_float(an.get("ciUpperLimit")),
+                p_value=str(an.get("pValue", "") or ""), unit=om.get("unitOfMeasure", ""),
+                evidence=evidence[:2000], method="registry_structured"))
+    return frames
+
+
+def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str,
+                doc_trials: list[str], tagger=None) -> list[Frame]:
+    """Regex frames from one chunk. `entities` are the dictionary entities of the same chunk."""
+    frames = []
+    spans = sentences(text)
+    for idx, (s_start, s_end) in enumerate(spans):
+        sent = text[s_start:s_end]
+        for m in EFFECT_RE.finditer(sent):
+            lo, hi, val = _float(m.group("lo")), _float(m.group("hi")), _float(m.group("val"))
+            if lo is None or hi is None or val is None or not (lo <= val <= hi):
+                continue        # not a point estimate with its interval -> skip (avoids false frames)
+            ents = [e for e in entities if s_start <= e.start < s_end]
+
+            def first(label: str) -> str:
+                return next((e.canonical for e in ents if e.label == label), "")
+
+            trial = first("TRIAL") or (doc_trials[0] if len(doc_trials) == 1 else "")
+            # the outcome is normally named BEFORE its estimate: "... CV death or HHF (HR 0.79; ...)"
+            outcome_canon, outcome_text = canonical_outcome(sent[:m.start()], tagger) if tagger else ("", "")
+            if not outcome_canon and tagger:
+                outcome_canon, outcome_text = canonical_outcome(sent, tagger)
+            method = "regex_sentence"
+            if not outcome_canon and tagger and idx > 0:
+                # "The primary endpoint was CV death or HHF. In the per-protocol analysis the HR was 0.78 (...)"
+                prev = text[spans[idx - 1][0]:spans[idx - 1][1]]
+                outcome_canon, outcome_text = canonical_outcome(prev, tagger)
+                if outcome_canon:
+                    method = "regex_sentence+previous_sentence_outcome"
+            p = P_RE.search(sent[m.end():m.end() + 60])
+            t = TIME_RE.search(sent)
+            frames.append(Frame(
+                trial_id=trial, source_type=source_type, doc_id=doc_id, population=first("POPULATION"),
+                analysis_set=first("ANALYSIS_SET"),
+                intervention=next((e.canonical for e in ents if e.label == "DRUG" and e.canonical != "placebo"), ""),
+                comparator="placebo" if any(e.canonical == "placebo" for e in ents) else "",
+                outcome=outcome_text, outcome_canonical=outcome_canon,
+                timepoint=t.group(0) if t else "", statistic_type=_canon_stat(m.group("stat")) if len(m.group("stat")) > 2 else STAT_CANON[m.group("stat").lower()],
+                value=val, ci_low=lo, ci_high=hi, p_value=(p.group("op") + p.group("p")) if p else "",
+                evidence=sent.strip()[:1000], method=method))
+    return frames

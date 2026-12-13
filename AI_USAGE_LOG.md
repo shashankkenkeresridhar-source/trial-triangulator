@@ -83,3 +83,23 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - First real run (2026-12-13 21:05): 20 documents, but only 1 FDA review matched (DELIVER). Diagnosis with the AI: the script had selected the OLDEST review documents (openFDA document dates are posting dates, not approval dates) and included combination products (empagliflozin + metformin). Fix: single-ingredient applications only, efficacy supplements first, newest first, cap raised to 12 PDFs per drug; every considered submission is listed in the report.
 - The first run showed that DAPA-HF (NCT03036124), the pivotal dapagliflozin trial, has posted results and 54 PubMed links but was missed by the P1a search. Added to the corpus; its open-access papers are now discovered directly from its registry record.
 - Second run: DAPA-HF and DELIVER reached 3/3 (dapagliflozin reviews SUPPL-20 and SUPPL-26 matched via NCT id, sponsor study id and name). Empagliflozin still 0 matches. The AI checked the Drugs@FDA page for NDA 204629: the HFpEF supplement (SUPPL-33, 02/24/2022) has a review PDF, which our run had downloaded but not matched, so the text matching was at fault; the HFrEF supplement (SUPPL-26, 08/18/2021) has no published review at all. Fix: PDF text is normalised before matching (Unicode dashes, soft hyphens, names and study ids broken over lines), excluded PDFs now show diagnostic counts, and the EMPEROR-Reduced gap is recorded as a verified "known gap" in `configs/corpus.yaml`, the report and the dataset card.
+
+---
+
+## P2: Ingestion (2026-12-13)
+
+**What I asked**
+- The full ingestion pipeline for requirement 4A (loaders, chunking, classification, duplicates, NER/relations, Evidence Frames, incremental indexing). I also reported two problems from the Data Lab: the home folder is wiped on every restart (only `~/vault` persists), and `distilbert-base-uncased` returns 404 on the Hub.
+
+**What the AI generated**
+- `src/ingest/` (normalize, pdf_text, loaders, chunking, dedup, classify, entities, frames, pipeline), `src/storage/db.py`, `configs/domain_terms.yaml`, `scripts/build_corpus_db.py`.
+- Vault-persistent setup: `scripts/datalab_env.sh` (source every session), `scripts/setup_datalab.sh` updated, README section 2a rewritten.
+- Model id changed to `distilbert/distilbert-base-uncased`; `pdfminer.six` added as a fallback PDF extractor; both lock files regenerated.
+
+**How it was verified**
+- By the AI: a synthetic end-to-end corpus (2 registry records with results, 2 JATS articles with an author name and a reference list, 2 generated FDA-style PDFs, 1 byte-identical PDF copy) plus an uploaded TXT note. Checked: all formats parsed; the identical PDF and a repeated upload were skipped by the hash check; a re-run skipped all unchanged documents; near-duplicates were linked; the author name and reference list were not indexed; table row-text was correct; registry and text frames had the right trial, outcome, value and CI; classifiers were evaluated with documents held out.
+- The AI also confirmed (via public press releases) that FDA approved empagliflozin for HF regardless of ejection fraction on 24 Feb 2022 based on EMPEROR-Preserved, i.e. NDA 204629 SUPPL-33 is the EMPEROR-Preserved review, so it is NOT a known gap; the earlier non-match is treated as a PDF text-extraction problem.
+- By me: *[TO FILL IN: P2 report on the real corpus checked: classification numbers, 2 duplicate examples, 5 relations and 5 frames compared with the source documents]*
+
+**What was corrected (found by the synthetic tests)**
+- The odds-ratio abbreviation "OR" matched the word "or"; composite outcomes were reduced to one component; spaCy ORG/DATE noise; PDF line breaks were treated as sentence ends; header/footer removal deleted real sentences in short documents; cross-validation folds without a class; duplicate frames from duplicate chunks; MinHash reloading failed with datasketch 2.0 (scheme must be explicit).

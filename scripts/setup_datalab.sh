@@ -5,7 +5,7 @@
 #
 # What it does, step by step:
 #   1. Prints system info (OS, CPU, RAM, disk, GPU) and checks that the data sources are reachable
-#   2. Installs uv (a fast Python package manager) into ~/.local/bin if missing
+#   2. Installs uv (a fast Python package manager) into ~/vault/.uv/bin if missing (home is wiped on restart)
 #   3. Creates .venv in the repo with Python 3.11 managed by uv (independent of the image's Python),
 #      so the SAME environment works on both images (GPU "PyTorch (LLM Focus)" and CPU "Data Analysis")
 #   4. Installs the PyTorch build that matches the NVIDIA driver (CUDA) or the CPU build if there is no GPU.
@@ -19,7 +19,13 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
-export PATH="$HOME/.local/bin:$PATH"
+# Everything that must survive a server restart lives in ~/vault (the home folder is wiped on restart).
+VAULT="${VAULT:-$HOME/vault}"
+export UV_INSTALL_DIR="${UV_INSTALL_DIR:-$VAULT/.uv/bin}"
+export UV_PYTHON_INSTALL_DIR="${UV_PYTHON_INSTALL_DIR:-$VAULT/.uv/python}"
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$VAULT/.uv/cache}"
+export HF_HOME="${HF_HOME:-$VAULT/.hf}"
+export PATH="$UV_INSTALL_DIR:$PATH"
 
 section() { printf '\n===== %s =====\n' "$1"; }
 
@@ -60,11 +66,9 @@ done
 # ---------------------------------------------------------------------
 section "2. uv"
 if ! command -v uv >/dev/null 2>&1; then
-    curl -LsSf https://astral.sh/uv/install.sh | sh
-    export PATH="$HOME/.local/bin:$PATH"
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="$UV_INSTALL_DIR" INSTALLER_NO_MODIFY_PATH=1 sh
 fi
 uv --version
-grep -q 'HOME/.local/bin' "$HOME/.bashrc" 2>/dev/null || echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
 
 # ---------------------------------------------------------------------
 section "3. Python 3.11 venv (.venv)"
@@ -120,4 +124,4 @@ uv pip freeze --python .venv/bin/python > results/env_freeze_linux.txt
 echo "saved results/env_freeze_linux.txt ($(wc -l < results/env_freeze_linux.txt) packages)"
 
 section "DONE"
-echo "Next:  source .venv/bin/activate && python -m scripts.check_env"
+echo "Next (and at the start of every session):  source scripts/datalab_env.sh && python -m scripts.check_env"

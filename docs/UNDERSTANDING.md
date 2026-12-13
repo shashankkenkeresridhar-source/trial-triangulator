@@ -83,3 +83,54 @@ Plain-English explanations of every component, for the demo and the professor's 
 1. **Why is raw data not in GitHub?** Licences (No-Derivatives, terms of use) and size. The manifest + scripts rebuild it, and the hashes prove it's the same data.
 2. **How do you know a FDA review belongs to a trial?** Its text contains the trial's NCT id, the sponsor's study number or the trial name; the counts are in the report and the manifest.
 3. **What personal data could there be in public trial data?** Names, phone numbers and emails of contact persons and investigators in the registry. We delete those fields before saving.
+
+---
+
+## P2: Ingestion (requirement 4A)
+
+### The pipeline in one sentence per step (`src/ingest/pipeline.py`)
+1. **Hash check:** SHA-256 of the file. Already stored → skip. Same name but new content → the old version and everything derived from it is replaced.
+2. **Parse** (`loaders.py`): every format becomes the same `Document` → `Sections` structure.
+   - **Registry JSON:** protocol fields become readable text. **Results tables become row-text** ("Empagliflozin: 415 | Placebo: 502"), because retrievers and language models read text, not nested JSON.
+   - **JATS XML:** abstract, nested sections ("Results > Subgroups"), tables as row-text. **Author names and references are not indexed** (privacy and noise).
+   - **PDF:** text with a quality check. If pypdf returns gibberish, **pdfminer.six** is tried, and an unreadable PDF is reported as "needs OCR", never silently indexed. Running headers/footers are removed, words broken at line ends are repaired, and sections are split at numbered headings ("8.1 Review of ...").
+   - **HTML / TXT / other JSON:** for uploads.
+3. **Normalise** (`normalize.py`): one dash character, no invisible characters, tidy whitespace. No lowercasing or stemming at this stage: the stored text is what citations point into.
+4. **Chunk** (`chunking.py`): windows of 256 words with a 32-word overlap, **never across a section boundary**, cut at a sentence end where possible. Character offsets point into the saved full text, so the UI can highlight the exact passage.
+5. **Deduplicate** (`dedup.py`): an exact hash, plus **MinHash + LSH** for near-duplicates (see below). The first copy is indexed; later copies are linked to it ("index once, link duplicates").
+6. **Classify** (`classify.py`): document type and section type with TF-IDF + Logistic Regression.
+7. **Entities** (`entities.py`):
+   - a hand-made dictionary (`configs/domain_terms.yaml`): TRIAL, DRUG, OUTCOME, POPULATION, ANALYSIS_SET, each with a canonical id;
+   - sponsor study numbers taken automatically from the registry;
+   - spaCy for DATE, PERCENT and GPE. PERSON is never stored.
+8. **Relations:** (subject, predicate, object) triples, e.g. (dapagliflozin, tested_in, NCT03619213) or (NCT03057951, reports_effect_on, cv_death_or_hhf), each with its evidence.
+9. **Evidence Frames** (`frames.py`): registry results are read directly from the JSON; text frames come from sentences containing an effect estimate with its confidence interval.
+
+Everything is stored in **SQLite** (`src/storage/db.py`). New chunks are marked `indexed = 0`, so P3 embeds **only the new ones**. That is the "add documents without rebuilding" requirement.
+
+### MinHash in plain words
+Turn each chunk into its set of 5-word phrases. Two chunks are near-duplicates if their sets overlap a lot (Jaccard = shared / all ≥ 0.8). Comparing every pair is slow, so each set is summarised by 128 "minimum hash values". The chance that two sets share a minimum equals their Jaccard similarity, so the share of equal minima *estimates* it. LSH groups the 128 values into bands and only compares chunks that agree on a whole band.
+
+### Problems found while testing, and how they were fixed (good viva material)
+| Problem | Fix |
+|---|---|
+| "OR" (odds ratio) matched the word "or" in "death or HHF" | Abbreviations HR/OR/RR are matched only in capitals, as whole words |
+| "cardiovascular death or *adjudicated* hospitalisation for heart failure" was labelled just "cardiovascular death" | Composite rule: if both parts occur joined by "or", it is the composite outcome |
+| spaCy tagged "KCCQ", "CI" and "LVEF >" as organisations, and "5988" as a date | ORG dropped; a DATE must look like a date; clinical entities come from the dictionary |
+| A PDF line break split "…worsening heart failure or CV death ⏎ with a hazard ratio of 0.82" | A single line break is layout, not a sentence end |
+| Header/footer removal deleted real sentences in short documents | Only applied to PDFs with ≥ 8 pages |
+| One classifier fold had no example of a class with only 1–2 documents (FDA reviews) | Classes with < 2 documents are excluded from cross-validation and reported |
+| "DELIVER" and "DETERMINE" are also ordinary English words | Trial names are matched case-sensitively |
+
+### Honest limitations
+- The section classifier is evaluated against **weak labels from headings**. Its accuracy measures agreement with those rules, not with human judgement.
+- The document-type classifier has very few FDA documents (2–3), so its result for that class is weak evidence.
+- Text frames come from regular expressions: they find "HR 0.79 (95% CI 0.69–0.90)" reliably but miss estimates written differently. They never guess a missing slot; it stays empty.
+- The terminology map is hand-made for this evidence space. **You must check it** (`configs/domain_terms.yaml`).
+
+### Likely questions
+1. **Why chunk by section instead of fixed windows over the whole document?** A chunk should mean one thing ("adverse events", "primary outcome"); crossing sections mixes topics and makes citations confusing.
+2. **What makes indexing incremental?** The file hash check, chunk-level dedup against everything already stored, and `indexed = 0` flags: P3 only embeds and adds new chunks.
+3. **Why is the registry turned into text AND kept as JSON?** Text for retrieval and reading; JSON for exact numbers in Evidence Frames (the most trustworthy source).
+4. **How do you avoid storing personal data?** Registry contact/investigator fields are deleted at download (P1b); author lists and references are not indexed; spaCy PERSON entities are never stored.
+5. **Why TF-IDF + Logistic Regression for classification?** The classes differ strongly in vocabulary, a linear model is fast and explainable (we print the most indicative words per class), and it is evaluated with whole documents held out.

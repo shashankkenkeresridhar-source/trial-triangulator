@@ -1,0 +1,72 @@
+# Hand-made terminology map for the SGLT2 / heart-failure evidence space.
+# Used for: dictionary NER (4A), outcome/population normalisation in Evidence Frames and contradiction checks
+# (4E: "terminology" differences), and query expansion in BM25 (4B).
+# Sponsor study numbers are also added automatically from each registry record (orgStudyId) at ingestion.
+# Every term must be checked by the student against the corpus (docs/UNDERSTANDING.md, P2 section).
+# Matching rule: terms of <= 5 characters or written in CAPITALS are matched case-sensitively with word
+# boundaries (HHF, ITT, FAS, KCCQ); longer terms are matched case-insensitively.
+
+trials:   # canonical = registry NCT id; synonyms = names and sponsor study numbers seen in documents
+  NCT03057977: [EMPEROR-Reduced, EMPEROR Reduced, "1245.121"]
+  NCT03057951: [EMPEROR-Preserved, EMPEROR Preserved]
+  NCT03619213: [DELIVER, D169CE00001]
+  NCT04157751: [EMPULSE]
+  NCT03877224: [DETERMINE-Reduced, DETERMINE Reduced]
+  NCT03877237: [DETERMINE-Preserved, DETERMINE Preserved]
+  NCT03448406: [EMPERIAL-Reduced, EMPERIAL Reduced]
+  NCT03448419: [EMPERIAL-Preserved, EMPERIAL Preserved]
+  NCT03036124: [DAPA-HF, D1699C00001]
+  NCT04564742: [DAPA-MI]
+
+drugs:
+  empagliflozin: [empagliflozin, Jardiance, BI 10773]
+  dapagliflozin: [dapagliflozin, Farxiga, Forxiga]
+  placebo: [placebo]
+  sglt2_inhibitor: [SGLT2 inhibitor, SGLT2 inhibitors, sodium-glucose cotransporter 2 inhibitor, sodium-glucose cotransporter-2 inhibitor, SGLT2i]
+
+outcomes:
+  cv_death_or_hhf:
+    - cardiovascular death or hospitalization for heart failure
+    - cardiovascular death or hospitalisation for heart failure
+    - cardiovascular death or heart failure hospitalization
+    - CV death or HHF
+    - CV death or hospitalization for heart failure
+    - CV death or HF hospitalization
+  cv_death_or_worsening_hf:
+    - worsening heart failure or cardiovascular death
+    - cardiovascular death or worsening heart failure
+    - worsening heart failure event or cardiovascular death
+    - CV death or worsening HF
+  cv_death: [cardiovascular death, death from cardiovascular causes, CV death]
+  worsening_hf: [worsening heart failure, worsening HF, worsening heart failure event, worsening heart failure events]
+  hhf: [hospitalization for heart failure, hospitalisation for heart failure, heart failure hospitalization, HHF, HF hospitalization]
+  total_hhf: [total hospitalizations for heart failure, first and recurrent hospitalizations for heart failure, total HHF, recurrent hospitalizations for heart failure]
+  all_cause_death: [all-cause mortality, death from any cause, all-cause death]
+  kccq: [Kansas City Cardiomyopathy Questionnaire, KCCQ, KCCQ-TSS, KCCQ-CSS, KCCQ clinical summary score, KCCQ total symptom score]
+  six_min_walk: [6-minute walk distance, six-minute walk distance, 6-minute walk test, 6MWD, 6MWT, 6-min walk]
+  egfr: [estimated glomerular filtration rate, eGFR slope, eGFR]
+  nt_probnp: [NT-proBNP, N-terminal pro-B-type natriuretic peptide, N-terminal pro b-type natriuretic peptide]
+  clinical_benefit: [clinical benefit, win ratio, hierarchical composite]
+  physical_activity: [accelerometer, physical activity, step count]
+
+populations:
+  hfref: [HFrEF, heart failure with reduced ejection fraction, reduced ejection fraction]
+  hfpef: [HFpEF, heart failure with preserved ejection fraction, preserved ejection fraction]
+  hfmref: [HFmrEF, mildly reduced ejection fraction, heart failure with mildly reduced or preserved ejection fraction]
+  acute_hf: [acute heart failure, hospitalized for acute heart failure, hospitalised for acute heart failure]
+  post_mi: [acute myocardial infarction, myocardial infarction]
+  type2_diabetes: [type 2 diabetes, T2DM, T2D]
+
+analysis_sets:
+  itt: [intention-to-treat, intention to treat, ITT, full analysis set, FAS, randomized set]
+  per_protocol: [per-protocol, per protocol, PPS]
+  safety_set: [safety analysis set, treated set, safety population, safety set]
+  on_treatment: [on-treatment, on treatment]
+
+statistic_types:
+  hazard_ratio: [hazard ratio, HR]
+  relative_risk: [relative risk, risk ratio, RR]
+  odds_ratio: [odds ratio, OR]
+  rate_ratio: [rate ratio]
+  win_ratio: [win ratio, win odds]
+  mean_difference: [mean difference, difference in means, placebo-corrected, adjusted mean difference]

@@ -53,12 +53,9 @@ sources:
 # ---------------------------------------------------------------------
 ingest:
   supported_extensions: [".json", ".xml", ".pdf", ".html", ".htm", ".txt"]
-  chunk_size_tokens: 512            # initial; grid {256, 512} in 4G
-  chunk_overlap_tokens: 64          # initial
-  pii_fields_to_strip:              # registry contact/investigator fields removed at ingestion (confirmed in P2)
-    - contactsLocationsModule.centralContacts
-    - contactsLocationsModule.overallOfficials
-    - contactsLocationsModule.locations.contacts
+  chunk_size_tokens: 256            # words; initial; grid {128, 256, 512} in 4G (MiniLM truncates at 256 sub-tokens)
+  chunk_overlap_tokens: 32          # words; initial
+  pdf_min_quality: 0.35             # share of word-like tokens; below -> try pdfminer.six, else 'needs OCR'
   dedup:
     shingle_size_words: 5
     minhash_num_perm: 128
@@ -97,7 +94,7 @@ retrieval:
 nlu:
   intent:
     labels: [exact, semantic, temporal, relational, multi_hop, unanswerable]
-    base_model: distilbert-base-uncased
+    base_model: distilbert/distilbert-base-uncased   # 'distilbert-base-uncased' returned 404 on the Hub (2026-12-13)
     train_examples_target: [300, 400]
     max_length: 64
     epochs: 4

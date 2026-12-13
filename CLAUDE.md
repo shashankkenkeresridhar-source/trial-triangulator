@@ -7,7 +7,7 @@ Every requirement in brief Sections 4A–4G, 5 and 6 is mandatory. **The PDF ove
 - **TrialTriangulator**: an individual NLP exam project (WS2026, SRH Hochschule Heidelberg). Domain: healthcare research. It triangulates clinical-trial evidence across registry (JSON), publication (JATS XML) and regulator (PDF) sources.
 - **Deadline: live examination Tuesday 10:00 (a ~40-hour sprint starting Sunday evening).** Prioritise a clean, working, fully evaluated MVP. Cut only corpus size and experiment-grid depth, never a mandatory requirement.
 - The student mostly reads, runs and explains AI-written code (5–10 min live demo + Q&A). Code must be simple, modular and well-commented.
-- **Development machine: university Data Lab server** (JupyterHub, Linux). The home folder persists across restarts and image switches. Two images are used:
+- **Development machine: university Data Lab server** (JupyterHub, Linux). **Only `~/vault` persists; the home folder is wiped on every restart.** The repo lives in `~/vault/trial-triangulator`; uv, Python, caches and Hugging Face models live in `~/vault/.uv` and `~/vault/.hf` (`source scripts/datalab_env.sh` every session). Two images are used:
   - "PyTorch (LLM Focus)": GPU node, NVIDIA A6000 48 GB, 32-core AMD EPYC, 256 GB RAM, 10 credits/hour
   - "Data Analysis (No GPU)": CPU only, 32-core AMD EPYC, 256 GB RAM, 5 credits/hour
   The project uses its own `.venv` (uv-managed Python 3.11, set up by `scripts/setup_datalab.sh`), never the image's preinstalled packages, so it runs on both images. torch uses CUDA when a GPU is present, CPU otherwise.
@@ -36,7 +36,7 @@ Every requirement in brief Sections 4A–4G, 5 and 6 is mandatory. **The PDF ove
 | Central structure | Evidence Frame: `trial_id \| population/analysis_set \| intervention (arm/dose) \| comparator \| outcome \| timepoint/cutoff \| statistic_type \| value \| CI \| p \| unit \| source_ref (doc, section/page, char offsets)` |
 | Storage | SQLite (metadata, entities, relations, frames, claims) + files on disk + FAISS |
 | From scratch | BM25 (incremental updates + full maths docstrings) and Reciprocal Rank Fusion |
-| Fine-tuned (4C) | `distilbert-base-uncased` query-intent classifier (exact, semantic, temporal, relational, multi_hop, unanswerable) on ~300–400 template-generated clinical queries, disjoint from eval (cosine overlap check > 0.85). Baseline: TF-IDF + Logistic Regression. |
+| Fine-tuned (4C) | `distilbert/distilbert-base-uncased` query-intent classifier (exact, semantic, temporal, relational, multi_hop, unanswerable) on ~300–400 template-generated clinical queries, disjoint from eval (cosine overlap check > 0.85). Baseline: TF-IDF + Logistic Regression. |
 | NLI | `cross-encoder/nli-deberta-v3-small` |
 | LLM | Provider abstraction: Claude API · Ollama Qwen2.5 instruct 0.5B / 1.5B · extractive. Graceful fallback without a key. |
 | UI | Streamlit |
@@ -46,8 +46,8 @@ Every requirement in brief Sections 4A–4G, 5 and 6 is mandatory. **The PDF ove
 |---|---|---|
 | P0 | Setup: venv, pinned deps, config, logging, CLAUDE.md, .gitignore, .env.example, check_env → results/hardware.json | done |
 | P0b | Data Lab setup: `scripts/setup_datalab.sh`, `requirements-linux.txt`, CUDA-aware check_env | done (0 FAIL on A6000 node) |
-| P1 | P1a discovery done (SGLT2/HF chosen: 8 trials + DAPA-MI gap, `configs/corpus.yaml`); P1b `scripts/fetch_corpus.py` built, awaiting run | in progress |
-| P2 | Ingestion (4A) | – |
+| P1 | Done: 24 documents (10 registry, 12 publications, 2 FDA reviews), DAPA-HF added; EMPEROR-Reduced FDA review verified as not published (known gap); EMPEROR-Preserved review (SUPPL-33) exists, re-checked with PDF fallback in P2 | done |
+| P2 | Ingestion (4A): `src/ingest/`, `src/storage/db.py`, `scripts/build_corpus_db.py`, `configs/domain_terms.yaml` | built, awaiting run on real corpus |
 | P3 | Retrieval (4B) + BM25 worked example | – |
 | P4+P5 | UI v1 + 50–52 test queries, ~15 dev queries, VERIFICATION_CHECKLIST.md | – |
 | P6 | NLU (4C) | – |

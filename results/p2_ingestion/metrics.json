@@ -1,0 +1,148 @@
+{
+  "run": "2026-12-13T22:12:11",
+  "config_hash": "b2cbdd9df0",
+  "chunk_size_tokens": 256,
+  "chunk_overlap_tokens": 32,
+  "documents_processed_this_run": 24,
+  "documents_skipped_unchanged": 0,
+  "ingest_seconds_this_run": 39.88,
+  "classifiers": {
+    "doc_type": {
+      "chunks": 1211,
+      "documents": 24,
+      "cv_folds": 2,
+      "chunk_accuracy": 0.924,
+      "chunk_macro_f1": 0.9248,
+      "document_accuracy_majority_vote": 1.0,
+      "report": "                   precision    recall  f1-score   support\n\n      publication       0.89      0.91      0.90       384\n         registry       0.94      0.94      0.94       237\nregulatory_review       0.94      0.93      0.93       590\n\n         accuracy                           0.92      1211\n        macro avg       0.92      0.93      0.92      1211\n     weighted avg       0.92      0.92      0.92      1211\n",
+      "excluded_from_cv": [],
+      "top_features": {
+        "publication": [
+          "and",
+          "s1",
+          "iron",
+          "outcomes",
+          "figure",
+          "was",
+          "trials",
+          "supplementary"
+        ],
+        "registry": [
+          "mg empagliflozin",
+          "placebo",
+          "10 mg",
+          "participants",
+          "conditions heart",
+          "empagliflozin",
+          "conditions",
+          "mg"
+        ],
+        "regulatory_review": [
+          "farxiga",
+          "dapagliflozin",
+          "none",
+          "farxiga dapagliflozin",
+          "snda",
+          "cv",
+          "review",
+          "cv death"
+        ]
+      }
+    },
+    "section_type": {
+      "weak_label_coverage": 0.6424,
+      "labelled_chunks": 778,
+      "classes": [
+        "safety",
+        "efficacy_results",
+        "population",
+        "methods",
+        "discussion",
+        "background"
+      ],
+      "cv_folds": 3,
+      "accuracy_vs_weak_labels": 0.8252,
+      "macro_f1": 0.8113,
+      "excluded_from_cv": [],
+      "report": "                  precision    recall  f1-score   support\n\n      background       0.76      0.62      0.68        73\n      discussion       0.74      0.78      0.76       135\nefficacy_results       0.93      0.87      0.90       254\n         methods       0.73      0.86      0.79       158\n      population       0.83      0.90      0.86        60\n          safety       0.92      0.84      0.88        98\n\n        accuracy                           0.83       778\n       macro avg       0.82      0.81      0.81       778\n    weighted avg       0.83      0.83      0.83       778\n",
+      "label_distribution": {
+        "background": 73,
+        "methods": 158,
+        "population": 60,
+        "efficacy_results": 254,
+        "safety": 98,
+        "discussion": 135
+      },
+      "predicted_for_unlabelled": {
+        "discussion": 124,
+        "methods": 104,
+        "background": 32,
+        "efficacy_results": 83,
+        "safety": 84,
+        "population": 6
+      },
+      "top_features": {
+        "background": [
+          "conditions heart",
+          "heart failure",
+          "conditions",
+          "heart",
+          "failure",
+          "completion date",
+          "posted",
+          "date"
+        ],
+        "discussion": [
+          "this",
+          "our",
+          "that",
+          "patients with",
+          "in patients",
+          "may",
+          "hf",
+          "none"
+        ],
+        "efficacy_results": [
+          "ci",
+          "95 ci",
+          "95",
+          "figure",
+          "measure",
+          "table",
+          "number",
+          "value"
+        ],
+        "methods": [
+          "intervention",
+          "using",
+          "will",
+          "will be",
+          "secondary outcome",
+          "protocol",
+          "included",
+          "model"
+        ],
+        "population": [
+          "overall study",
+          "completed",
+          "prior",
+          "count_of_participants participants",
+          "count_of_participants",
+          "prior to",
+          "criteria",
+          "not completed"
+        ],
+        "safety": [
+          "adverse",
+          "adverse event",
+          "serious",
+          "serious adverse",
+          "disorders",
+          "adverse events",
+          "dose",
+          "event"
+        ]
+      }
+    }
+  }
+}

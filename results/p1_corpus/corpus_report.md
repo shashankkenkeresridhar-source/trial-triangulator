@@ -1,6 +1,6 @@
 # P1b corpus report
 
-Run 2026-12-13T21:43:28+00:00 · config hash 1e6d5e9f8d
+Run 2026-12-13T22:10:58+00:00 · config hash b2cbdd9df0
 
 ## Per trial
 
@@ -40,19 +40,19 @@ Run 2026-12-13T21:43:28+00:00 · config hash 1e6d5e9f8d
 ## FDA review PDFs
 
 - empagliflozin: considered (in this order): NDA204629 SUPPL-33 [Efficacy], NDA204629 SUPPL-8 [Efficacy], NDA204629 SUPPL-5 [Efficacy], NDA204629 SUPPL-3 [Efficacy], NDA204629 SUPPL-2 [Efficacy], NDA204629 SUPPL-1 [Efficacy], NDA204629 SUPPL-7 [Labeling], NDA204629 ORIG-1 [Type 1 - New Molecular Entity], NDA204629 ORIG-1 [Type 1 - New Molecular Entity]
-- empagliflozin: 204629Orig1s033.pdf: 137 pages, 5942 chars/page, mentions none of the corpus trials → EXCLUDED (probe counts: none)
-- empagliflozin: 204629Orig1s008.pdf: 332 pages, 2027 chars/page, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 22})
-- empagliflozin: 204629Orig1s005.pdf: 311 pages, 1237 chars/page, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 2})
-- empagliflozin: 204629Orig1s003.pdf: 111 pages, 1704 chars/page, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 128})
-- empagliflozin: 204629Orig1s002.pdf: 111 pages, 1704 chars/page, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 128})
-- empagliflozin: 204629Orig1s001.pdf: 111 pages, 1704 chars/page, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 128})
-- empagliflozin: 204629Orig1s007.pdf: 78 pages, 1886 chars/page, mentions none of the corpus trials → EXCLUDED (probe counts: none)
-- empagliflozin: 204629Orig1s000SumR.pdf: 20 pages, 2033 chars/page, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 38})
+- empagliflozin: 204629Orig1s033.pdf: 137 pages, text quality 0.03 with pdfminer → not machine-readable (needs OCR), EXCLUDED
+- empagliflozin: 204629Orig1s008.pdf: 332 pages, 2027 chars/page, pypdf quality 0.89, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 22})
+- empagliflozin: 204629Orig1s005.pdf: 311 pages, 1237 chars/page, pypdf quality 0.85, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 2})
+- empagliflozin: 204629Orig1s003.pdf: 111 pages, 1704 chars/page, pypdf quality 0.87, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 128})
+- empagliflozin: 204629Orig1s002.pdf: 111 pages, 1704 chars/page, pypdf quality 0.87, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 128})
+- empagliflozin: 204629Orig1s001.pdf: 111 pages, 1704 chars/page, pypdf quality 0.87, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 128})
+- empagliflozin: 204629Orig1s007.pdf: 78 pages, 1886 chars/page, pypdf quality 0.88, mentions none of the corpus trials → EXCLUDED (probe counts: none)
+- empagliflozin: 204629Orig1s000SumR.pdf: 20 pages, 2033 chars/page, pypdf quality 0.89, mentions none of the corpus trials → EXCLUDED (probe counts: {'1245.': 38})
 - dapagliflozin: considered (in this order): NDA202293 SUPPL-26 [Efficacy], NDA202293 SUPPL-24 [Efficacy], NDA202293 SUPPL-20 [Efficacy], NDA202293 SUPPL-18 [Efficacy], NDA202293 ORIG-1 [Type 1 - New Molecular Entity], NDA202293 ORIG-1 [Type 1 - New Molecular Entity]
-- dapagliflozin: **202293Orig1s026.pdf**: 162 pages → mentions DELIVER {'NCT03619213': 2, 'D169CC00001': 5, 'DELIVER': 151}; DAPA-HF {'NCT03036124': 1, 'D1699C00001': 1, 'DAPA-HF': 40}
-- dapagliflozin: **202293Orig1s020.pdf**: 192 pages → mentions DAPA-HF {'NCT03036124': 2, 'D1699C00001': 4, 'DAPA-HF': 158}
-- dapagliflozin: 202293Orig1s018.pdf: 355 pages, 1610 chars/page, mentions none of the corpus trials → EXCLUDED (probe counts: none)
-- dapagliflozin: 202293Orig1s000SumR.pdf: 24 pages, 2199 chars/page, mentions none of the corpus trials → EXCLUDED (probe counts: none)
+- dapagliflozin: **202293Orig1s026.pdf**: 162 pages (pypdf, quality 0.87) → mentions DELIVER {'NCT03619213': 2, 'D169CC00001': 5, 'DELIVER': 151}; DAPA-HF {'NCT03036124': 1, 'D1699C00001': 1, 'DAPA-HF': 40}
+- dapagliflozin: **202293Orig1s020.pdf**: 192 pages (pypdf, quality 0.86) → mentions DAPA-HF {'NCT03036124': 2, 'D1699C00001': 4, 'DAPA-HF': 158}
+- dapagliflozin: 202293Orig1s018.pdf: 355 pages, 1610 chars/page, pypdf quality 0.88, mentions none of the corpus trials → EXCLUDED (probe counts: none)
+- dapagliflozin: 202293Orig1s000SumR.pdf: 24 pages, 2199 chars/page, pypdf quality 0.89, mentions none of the corpus trials → EXCLUDED (probe counts: none)
 
 ## Check-only trials
 

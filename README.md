@@ -11,7 +11,7 @@ TrialTriangulator investigates a small set of clinical trials by comparing three
 
 | Brief | Component | Location | Status |
 |---|---|---|---|
-| 4A Intelligent document processing | JSON/XML/PDF/HTML/TXT loaders, normalisation, section-aware chunking, doc & section classifier, SHA-256 + MinHash/LSH dedup, NER + relations, Evidence Frames, incremental indexing | `src/ingest/`, `src/storage/` | TBD (P2) |
+| 4A Intelligent document processing | JSON/XML/PDF/HTML/TXT loaders, normalisation, section-aware chunking, doc & section classifier, SHA-256 + MinHash/LSH dedup, NER + relations, Evidence Frames, incremental indexing | `src/ingest/`, `src/storage/` | built (P2) |
 | 4B Adaptive retrieval | BM25 (from scratch, incremental), dense + FAISS Flat/HNSW, graph retrieval, temporal parser, synonym expansion, RRF (from scratch), intent-driven router | `src/retrieval/` | TBD (P3, P6) |
 | 4C Transformer NLU | fine-tuned DistilBERT intent classifier vs TF-IDF+LR, DeBERTa NLI cross-encoder, biomedical semantic similarity | `src/nlu/` | TBD (P6) |
 | 4D Multi-step retrieval | query planner (Claude + rule fallback), intermediate evidence, Python arithmetic, single-pass vs multi-step ablation | `src/reasoning/planner.py` | TBD (P7) |
@@ -24,15 +24,28 @@ TrialTriangulator investigates a small set of clinical trials by comparing three
 
 ## 2a. Setup on the Data Lab server (Linux; main development machine)
 
-Use the **PyTorch (LLM Focus)** image for the first setup, so the CUDA build of PyTorch is installed. The same `.venv` then also works on the CPU image.
+**Important:** on the Data Lab, the home folder is wiped at every server restart; only `~/vault` persists.
+The repository, the Python environment, uv, the Hugging Face model cache and the git token therefore all
+live in `~/vault`.
 
+First time (on the **PyTorch (LLM Focus)** GPU image, so that the CUDA build of PyTorch is installed;
+the same `.venv` also runs on the CPU image):
 ```bash
-cd ~/trial-triangulator
-bash scripts/setup_datalab.sh          # uv + Python 3.11 venv + matching torch + pinned deps
-source .venv/bin/activate
-cp .env.example .env                    # then edit .env in the JupyterLab editor
+cd ~/vault && git clone https://github.com/<user>/trial-triangulator.git && cd trial-triangulator
+bash scripts/setup_datalab.sh          # uv + Python 3.11 + matching torch + pinned deps, all inside ~/vault
+source scripts/datalab_env.sh          # env vars, git safe.directory, venv
+git config user.name "Your Name" && git config user.email "you@example.com"
+cp .env.example .env                   # then edit .env in the JupyterLab editor
 python -m scripts.check_env
 ```
+
+**Every session** (after any server restart):
+```bash
+source ~/vault/trial-triangulator/scripts/datalab_env.sh
+```
+This sets `UV_INSTALL_DIR`, `UV_PYTHON_INSTALL_DIR`, `UV_CACHE_DIR` (`~/vault/.uv/...`) and `HF_HOME` (`~/vault/.hf`),
+re-adds `git config --global --add safe.directory ~/vault/trial-triangulator` (the global git config is wiped on restart),
+stores the GitHub token in `~/vault/.git-credentials` (outside the repository) and activates `.venv`.
 
 ## 2b. Setup on macOS (Apple Silicon, zsh; backup demo machine)
 
@@ -59,8 +72,12 @@ python -m scripts.check_env            # expect: 0 FAIL (writes results/hardware
 ## 3. Reproduce the dataset
 *TBD (P1):* fetch scripts rebuild `data/raw/` from `data/manifest.csv`. Details in `data/DATASET_CARD.md`.
 
-## 4. Build the index
-*TBD (P2/P3):* `python -m scripts.build_index --config configs/default.yaml`
+## 4. Build the database and index
+```bash
+python -m scripts.build_corpus_db            # P2: parse, chunk, classify, dedup, entities, relations, frames -> SQLite (incremental)
+python -m scripts.build_corpus_db --rebuild  # from scratch
+```
+Report: `results/p2_ingestion/report.md`. *(Retrieval index: P3.)*
 
 ## 5. Run the application
 *TBD (P4):* `streamlit run app/streamlit_app.py`

@@ -24,16 +24,15 @@ import re
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
-from io import BytesIO
 from pathlib import Path
 from urllib.parse import urljoin
 
 import yaml
 from lxml import etree, html as lxml_html
-from pypdf import PdfReader
 
 from scripts.discover_candidates import (CTGOV_STUDIES, EUTILS, OPEN_LICENCE_MARKERS, PmcChecker, _licence_text,
                                          _local, dig, fda_reviews_for_drug, norm_date)
+from src.ingest.pdf_text import extract_pdf
 from src.utils.config import REPO_ROOT, config_hash, get_env, load_config, resolve_path
 from src.utils.http import PoliteClient
 from src.utils.logging_setup import get_logger, setup_logging
@@ -215,10 +214,10 @@ def _suppl_number(submission: str) -> int:
     return int(digits[-1]) if digits else 0
 
 
-def pdf_text(data: bytes) -> tuple[str, int]:
-    reader = PdfReader(BytesIO(data))
-    pages = [(page.extract_text() or "") for page in reader.pages]
-    return "\n".join(pages), len(pages)
+def pdf_text(data: bytes) -> tuple[str, int, str, float]:
+    """Text with quality check + pdfminer fallback (src/ingest/pdf_text.py). Returns text, pages, method, quality."""
+    ex = extract_pdf(data)
+    return "\n".join(ex.pages), len(ex.pages), ex.method, ex.quality
 
 
 DASHES = dict.fromkeys(map(ord, "\u2010\u2011\u2012\u2013\u2014\u2212\ufe63\uff0d"), "-")
@@ -382,8 +381,12 @@ def main() -> int:
             if len(data) > fda_cfg["max_pdf_megabytes"] * 1024 * 1024:
                 fda_lines.append(f"- {drug}: {name}: skipped, larger than {fda_cfg['max_pdf_megabytes']} MB")
                 continue
-            text, n_pages = pdf_text(data)
+            text, n_pages, method, quality = pdf_text(data)
             chars_per_page = len(text) / max(n_pages, 1)
+            if quality < config["ingest"]["pdf_min_quality"]:
+                fda_lines.append(f"- {drug}: {name}: {n_pages} pages, text quality {quality:.2f} with {method} "
+                                 "→ not machine-readable (needs OCR), EXCLUDED")
+                continue
             if chars_per_page < fda_cfg["min_chars_per_page"]:
                 fda_lines.append(f"- {drug}: {name}: {n_pages} pages, {chars_per_page:.0f} chars/page → "
                                  "probably a scan without text layer, EXCLUDED")
@@ -391,13 +394,13 @@ def main() -> int:
             hits = match_trials(text, drug_trials)
             if not hits:
                 probes = probe_counts(normalize_for_matching(text), drug_trials)
-                fda_lines.append(f"- {drug}: {name}: {n_pages} pages, {chars_per_page:.0f} chars/page, mentions none "
+                fda_lines.append(f"- {drug}: {name}: {n_pages} pages, {chars_per_page:.0f} chars/page, {method} quality {quality:.2f}, mentions none "
                                  f"of the corpus trials → EXCLUDED (probe counts: {probes or 'none'})")
                 continue
             path = dirs["fda"] / name
             path.write_bytes(data)
             names = {t["nct"]: t["name"] for t in drug_trials}
-            fda_lines.append(f"- {drug}: **{name}**: {n_pages} pages → mentions "
+            fda_lines.append(f"- {drug}: **{name}**: {n_pages} pages ({method}, quality {quality:.2f}) → mentions "
                              + "; ".join(f"{names[n]} {h}" for n, h in hits.items()))
             manifest.append({
                 "doc_id": f"fda:{name.rsplit('.', 1)[0]}", "source_type": "regulatory_review",
