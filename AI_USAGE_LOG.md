@@ -130,3 +130,26 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 
 **What was corrected**
 - See the P2.1 list above.
+
+---
+
+## P3b: Outcome-mapping fixes from the real registry titles (2026-12-13, 23:40)
+
+**What I asked**
+- Checked the new "registry primary outcome → canonical id" table on the real corpus together with the AI. 5 of 14 rows were wrong.
+
+**What was wrong and why**
+- EMPEROR-Reduced/-Preserved → `hhf` instead of `cv_death_or_hhf`: "Cardiovascular (CV) Death", the bracketed abbreviation broke the phrase.
+- DAPA-HF, DELIVER → `cv_death_or_hhf` instead of `cv_death_or_worsening_hf`: "…or Urgent Visit" was not in the term map.
+- EMPERIAL-Reduced → none: "Distance Walked in 6 Minutes" missing.
+- DETERMINE KCCQ-PLS → none: "Kansas-City … Questionnaire-Physical Limitation", words glued with hyphens.
+- DAPA-MI → none: "Hierarchical Primary Composite", an extra word in the phrase.
+
+**Fix**
+- Term map extended. KCCQ split into subscales (TSS, PLS, CSS, OSS), because different subscales are different outcomes (a scope difference, not a contradiction).
+- Outcome canonicalisation matches three versions of a title (original, without bracketed abbreviations, with hyphens as spaces) and combines them. Tested on all real titles: 11/11 correct.
+- A database `--rebuild` now also deletes the retrieval indexes (chunk ids change). Noisy HTTP logging silenced; a deprecated sentence-transformers call fixed.
+
+**Still to handle (P7):** DELIVER has two primary-outcome analyses (HR 0.82 and 0.83), most likely full population vs a subgroup: a scope difference.
+
+**By me:** *[TO FILL IN: table re-checked after the rebuild]*

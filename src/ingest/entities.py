@@ -41,7 +41,8 @@ COMPOSITES = [({"cv_death", "hhf", "worsening_hf"}, "cv_death_or_worsening_hf"),
               ({"cv_death", "worsening_hf"}, "cv_death_or_worsening_hf"),
               ({"cv_death", "total_hhf"}, "total_hhf_and_cv_death"),                 # recurrent events + CV death
               ({"cv_death", "hhf"}, "cv_death_or_hhf")]
-OUTCOME_PRIORITY = ["cv_death_or_hhf", "cv_death_or_worsening_hf", "total_hhf_and_cv_death", "total_hhf", "clinical_benefit", "kccq",
+OUTCOME_PRIORITY = ["cv_death_or_hhf", "cv_death_or_worsening_hf", "total_hhf_and_cv_death", "total_hhf", "clinical_benefit",
+                    "kccq_tss", "kccq_pls", "kccq_css", "kccq_oss", "kccq",
                     "six_min_walk", "nt_probnp", "egfr", "physical_activity", "all_cause_death", "worsening_hf", "hhf", "cv_death"]
 
 
@@ -121,7 +122,14 @@ class SpacyTagger:
 def canonical_outcome(text: str, tagger: "DictionaryTagger") -> tuple[str, str]:
     """(canonical outcome id, matched text) for a phrase such as a registry outcome title or the part of a
     sentence before an effect estimate. Composite rules first, then a fixed priority (specific before generic)."""
-    ents = [e for e in tagger.tag(text) if e.label == "OUTCOME"]
+    # Registry titles break phrase matching in two ways (both found on the real corpus):
+    #   "Cardiovascular (CV) Death"                          -> a bracketed abbreviation inside the phrase
+    #   "Kansas-City Cardiomyopathy Questionnaire-Physical"  -> words glued together with hyphens
+    # So three versions of the text are matched and their outcome entities are combined.
+    variants = [text,
+                re.sub(r"\s*\([A-Za-z]{1,8}\)", "", text),          # drop "(CV)", "(HF)"; keep "(KCCQ-PLS)"
+                re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", " ", text)]      # "Questionnaire-Physical" -> "Questionnaire Physical"
+    ents = [e for v in variants for e in tagger.tag(v) if e.label == "OUTCOME"]
     found = {e.canonical for e in ents}
     for parts, composite in COMPOSITES:
         if parts <= found and re.search(r"\bor\b|\band\b|,|composite", text, re.IGNORECASE):

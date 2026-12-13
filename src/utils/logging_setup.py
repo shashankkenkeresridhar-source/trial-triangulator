@@ -45,7 +45,8 @@ def setup_logging(config: dict[str, Any]) -> None:
     logging.basicConfig(level=level, format=LOG_FORMAT, datefmt=DATE_FORMAT, handlers=handlers, force=True)
 
     # Third-party libraries are very chatty at INFO level; keep only their warnings.
-    for noisy in ("urllib3", "httpx", "sentence_transformers", "transformers", "faiss", "filelock", "anthropic", "datasketch"):
+    for noisy in ("urllib3", "httpx", "httpx2", "httpcore", "huggingface_hub", "sentence_transformers", "transformers",
+                  "faiss", "filelock", "anthropic", "datasketch"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
     _configured = True

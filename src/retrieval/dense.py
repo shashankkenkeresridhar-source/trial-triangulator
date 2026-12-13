@@ -61,7 +61,8 @@ class Encoder:
         self.device = device or pick_device()
         self.model = SentenceTransformer(model_name, device=self.device)
         self.batch_size = batch_size
-        self.dim = self.model.get_sentence_embedding_dimension()
+        get_dim = getattr(self.model, "get_embedding_dimension", None) or self.model.get_sentence_embedding_dimension
+        self.dim = get_dim()
 
     def encode(self, texts: list[str], is_query: bool = False) -> np.ndarray:
         if is_query and self.name in QUERY_PREFIX:

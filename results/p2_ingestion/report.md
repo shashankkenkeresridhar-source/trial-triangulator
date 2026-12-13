@@ -1,8 +1,8 @@
 # P2 ingestion report
 
-Run 2026-12-13T22:31:34 · config hash ad07995b82 · chunk size 256 / overlap 32 tokens
+Run 2026-12-13T22:36:37 · config hash ad07995b82 · chunk size 256 / overlap 32 tokens
 
-This run: 24 documents ingested, 0 unchanged documents skipped (hash check), 39.67 s.
+This run: 24 documents ingested, 0 unchanged documents skipped (hash check), 39.29 s.
 
 ## Corpus by format
 
@@ -79,7 +79,7 @@ Arm: Placebo (PLACEBO_COMPARATOR): Green, di..."
 | label | mentions | top canonical values |
 |---|---|---|
 | DRUG | 4782 | dapagliflozin (2028), placebo (1776), empagliflozin (878), sglt2_inhibitor (100) |
-| OUTCOME | 2383 | kccq (548), cv_death (398), hhf (379), egfr (310), nt_probnp (208) |
+| OUTCOME | 2570 | cv_death (398), hhf (379), egfr (310), kccq_tss (300), kccq (272) |
 | PERCENT | 2376 | 95% (479), 40% (89), 60% (57), 1% (55), 0.2% (54) |
 | DATE | 1859 | week 12 (147), 8 months (112), week 16 (82), daily (64), years (51) |
 | POPULATION | 788 | type2_diabetes (302), hfref (227), hfpef (164), post_mi (58), acute_hf (33) |
@@ -90,8 +90,8 @@ Arm: Placebo (PLACEBO_COMPARATOR): Green, di..."
 
 | predicate | count |
 |---|---|
+| reports_effect_on | 68 |
 | mentions_drug | 62 |
-| reports_effect_on | 59 |
 | has_secondary_outcome | 51 |
 | reported_in | 14 |
 | has_primary_outcome | 14 |
@@ -104,11 +104,12 @@ Arm: Placebo (PLACEBO_COMPARATOR): Green, di..."
 
 Five examples (check them against the source):
 
-- (NCT03448406, **compared_with**, placebo) · registry:NCT03448406 · "Placebo"
-- (NCT03448406, **enrolled**, post_mi) · registry:NCT03448406 · "conditions/eligibility"
-- (NCT00660907, **mentions_drug**, dapagliflozin) · fda:202293Orig1s020 · "Figure 3: Adjusted Mean Change from Baseline Over Time in HbA1c (%) in a 24-Week Placebo-Controlled Study of FARXIGA in Combination with Met"
-- (NCT03448406, **has_secondary_outcome**, Change From Baseline in Patient Global Impression of Severity (PGI-S) of Dyspnea Severity at Week 12) · registry:NCT03448406 · "Change From Baseline in Patient Global Impression of Severity (PGI-S) of Dyspnea Severity at Week 12"
-- (NCT03036124, **mentions_drug**, dapagliflozin) · publication:PMC10212584 · "DAPA-HF indicates Dapagliflozin and Prevention of Adverse Outcomes in Heart Failure trial; and eGFR, estimated glomerular filtration rate."
+- (NCT03448419, **mentions_drug**, empagliflozin) · publication:PMC8763045 · "The VITALITY-HFpEF trial (Patient-Reported Outcomes in Vericiguat-Treated Patients With HFpEF) showed no improvement in KCCQ with vericiguat"
+- (NCT04157751, **has_secondary_outcome**, hhf) · registry:NCT04157751 · "Number of Participants With Hospitalization for Heart Failure (HHF) Until 30 Days After Initial Hospital Discharge"
+- (NCT03057951, **enrolled**, post_mi) · registry:NCT03057951 · "conditions/eligibility"
+- (NCT00859898, **mentions_drug**, dapagliflozin) · fda:202293Orig1s026 · "Initial Combination Therapy with Metformin XR
+A total of 1236 treatment-naive patients with inadequately controlled type 2 diabetes mellitus"
+- (NCT03057951, **mentions_drug**, empagliflozin) · publication:PMC9890225 · "This analysis of EMPEROR-Preserved shows that empagliflozin can be used safely and effectively without blood pressure being a meaningful mod"
 
 ## Evidence Frames
 
@@ -116,25 +117,25 @@ Five examples (check them against the source):
 |---|---|---|---|---|
 | publication | regex_sentence | 56 | 39 | 56 |
 | publication | regex_sentence+previous_sentence_outcome | 7 | 7 | 7 |
-| registry | registry_structured | 67 | 40 | 67 |
-| regulatory_review | regex_sentence | 45 | 39 | 30 |
+| registry | registry_structured | 67 | 48 | 67 |
+| regulatory_review | regex_sentence | 45 | 42 | 30 |
 | regulatory_review | regex_sentence+previous_sentence_outcome | 5 | 5 | 4 |
 
 Five registry_structured frames:
 
-- NCT03057977 · hhf · hazard_ratio 0.7 (0.58–0.85) p 0.0003 · pop – · set Randomised Set (RS): All randomised pati · time From randomisation until completion of t · registry:NCT03057977
-- NCT03036124 · cv_death_or_hhf · hazard_ratio 0.75 (0.65–0.85) p <0.0001 · pop – · set – · time Up to 27.8 months. · registry:NCT03036124
-- NCT03448406 · Change From Baseline to Week 12 in Exercise Capacity as Meas · median_difference_hl_estimate 4.0 (-5.0–13.0) p 0.3660 · pop – · set Randomised Set: All participants that we · time At baseline and at Week 12 · registry:NCT03448406
-- NCT03057977 · egfr · hazard_ratio 0.5 (0.32–0.77) p 0.0019 · pop – · set Randomised Set: All randomised patients. · time From randomisation until completion of t · registry:NCT03057977
-- NCT04157751 · kccq · odds_ratio 1.522 (0.927–2.501) p 0.0970 · pop – · set Randomised Set (RS), including all rando · time At baseline and at day 90. · registry:NCT04157751
+- NCT03057951 · Time to Onset of Diabetes Mellitus (DM) in Patients With Pre · hazard_ratio 0.84 (0.65–1.07) p 0.1539 · pop – · set Randomised Set (RS), including all rando · time From randomization until completion of t · registry:NCT03057951
+- NCT04157751 · Change From Baseline in Log-transformed N-Terminal Pro-Brain · adjusted_geometric_mean_ratio 0.9 (0.82–0.98) p 0.0176 · pop – · set Patients included the randomised set (RS · time From baseline to day 30. · registry:NCT04157751
+- NCT04157751 · kccq_tss · difference_of_adjusted_mean 4.45 (0.32–8.59) p 0.0347 · pop – · set Patients in the randomised set (RS) and  · time At baseline, at day 15, 30 and at day 90 · registry:NCT04157751
+- NCT03448406 · Change From Baseline to Week 12 in Chronic Heart Failure Que · median_difference_hl_estimate -0.07 (-0.35–0.2) p 0.5512 · pop – · set Participants in the randomised set (RS)  · time At baseline and at Week 12 · registry:NCT03448406
+- NCT03877224 · physical_activity · hodges_lehmann_median_diff_vs_placebo 0.19 (-0.06–0.48) p 0.12523 · pop – · set itt · time At baseline and at end of study or death · registry:NCT03877224
 
 Five regex_sentence frames:
 
-- NCT03619213 · ? · hazard_ratio 0.73 (0.41–1.29) p – · pop – · set – · time – · publication:PMC9800271
-- NCT03619213 · cv_death_or_worsening_hf · hazard_ratio 0.74 (0.56–0.97) p – · pop – · set – · time – · publication:PMC9800271
-- NCT03619213 · cv_death · hazard_ratio 0.38 (0.17–0.87) p – · pop – · set – · time – · publication:PMC9800271
-- NCT03036124 · kccq · win_ratio 1.18 (1.11–1.26) p – · pop – · set – · time – · fda:202293Orig1s020
-- NCT03619213 · cv_death_or_worsening_hf · hazard_ratio 1.01 (0.84–1.21) p – · pop – · set – · time – · publication:PMC9800271
+- NCT03036124 · egfr · hazard_ratio 0.71 (0.44–1.16) p =0.1681 · pop – · set – · time – · fda:202293Orig1s020
+- NCT03619213 · cv_death_or_worsening_hf · hazard_ratio 1.39 (0.94–2.06) p – · pop – · set – · time – · publication:PMC9800271
+- NCT03619213 · cv_death_or_worsening_hf · relative_risk 0.98 (0.82–1.17) p – · pop – · set – · time – · publication:PMC9800271
+- ? · egfr · hazard_ratio 0.61 (0.51–0.72) p <0.0001 · pop – · set – · time – · fda:202293Orig1s026
+- NCT03619213 · kccq · mean_difference 2.78 (1.75–3.81) p =0.10 · pop – · set – · time – · publication:PMC9800271
 
 ## Registry primary outcomes → canonical outcome id (CHECK EACH ROW BY EYE)
 
@@ -142,47 +143,47 @@ Requirement 4E compares frames by this id, so a wrong mapping produces a wrong c
 
 | trial | registry outcome title | canonical id | estimate |
 |---|---|---|---|
-| NCT03036124 | Subjects Included in the Composite Endpoint of CV Death, Hospitalization Due to Heart Failure or Urgent Visit  | **cv_death_or_hhf** | hazard_ratio 0.74 (0.65–0.85) |
-| NCT03057951 | Time to First Event of Adjudicated Cardiovascular (CV) Death or Adjudicated Hospitalisation for Heart Failure  | **hhf** | hazard_ratio 0.79 (0.69–0.9) |
-| NCT03057977 | Time to the First Event of Adjudicated Cardiovascular (CV) Death or Adjudicated Hospitalisation for Heart Fail | **hhf** | hazard_ratio 0.75 (0.65–0.86) |
-| NCT03448406 | Change From Baseline to Week 12 in Exercise Capacity as Measured by the Distance Walked in 6 Minutes in Standa | **(none)** | median_difference_hl_estimate 4.0 (-5.0–13.0) |
+| NCT03036124 | Subjects Included in the Composite Endpoint of CV Death, Hospitalization Due to Heart Failure or Urgent Visit  | **cv_death_or_worsening_hf** | hazard_ratio 0.74 (0.65–0.85) |
+| NCT03057951 | Time to First Event of Adjudicated Cardiovascular (CV) Death or Adjudicated Hospitalisation for Heart Failure  | **cv_death_or_hhf** | hazard_ratio 0.79 (0.69–0.9) |
+| NCT03057977 | Time to the First Event of Adjudicated Cardiovascular (CV) Death or Adjudicated Hospitalisation for Heart Fail | **cv_death_or_hhf** | hazard_ratio 0.75 (0.65–0.86) |
+| NCT03448406 | Change From Baseline to Week 12 in Exercise Capacity as Measured by the Distance Walked in 6 Minutes in Standa | **six_min_walk** | median_difference_hl_estimate 4.0 (-5.0–13.0) |
 | NCT03448419 | Change From Baseline to Week 12 in Exercise Capacity as Measured by the 6-Minutes-Walking-Test (6MWT) Distance | **six_min_walk** | median_difference_hl_estimate -4.0 (-16.0–6.0) |
-| NCT03619213 | Subjects Included in the Composite Endpoint of CV Death, Hospitalization Due to Heart Failure or Urgent Visit  | **cv_death_or_hhf** | hazard_ratio 0.82 (0.73–0.92) |
-| NCT03619213 | Subjects Included in the Composite Endpoint of CV Death, Hospitalization Due to Heart Failure or Urgent Visit  | **cv_death_or_hhf** | hazard_ratio 0.83 (0.73–0.95) |
-| NCT03877224 | Change From Baseline in Kansas-City Cardiomyopathy Questionnaire-Physical Limitation Score (KCCQ-PLS) at Week  | **(none)** | hodges_lehmann_median_diff_vs_placebo 3.12 (-0.09–5.37) |
-| NCT03877224 | Change From Baseline in Kansas-City Cardiomyopathy Questionnaire-Total Symptom Score (KCCQ-TSS) at Week 16 (Hi | **kccq** | hodges_lehmann_median_diff_vs_placebo 3.16 (0.36–6.01) |
+| NCT03619213 | Subjects Included in the Composite Endpoint of CV Death, Hospitalization Due to Heart Failure or Urgent Visit  | **cv_death_or_worsening_hf** | hazard_ratio 0.82 (0.73–0.92) |
+| NCT03619213 | Subjects Included in the Composite Endpoint of CV Death, Hospitalization Due to Heart Failure or Urgent Visit  | **cv_death_or_worsening_hf** | hazard_ratio 0.83 (0.73–0.95) |
+| NCT03877224 | Change From Baseline in Kansas-City Cardiomyopathy Questionnaire-Physical Limitation Score (KCCQ-PLS) at Week  | **kccq_pls** | hodges_lehmann_median_diff_vs_placebo 3.12 (-0.09–5.37) |
+| NCT03877224 | Change From Baseline in Kansas-City Cardiomyopathy Questionnaire-Total Symptom Score (KCCQ-TSS) at Week 16 (Hi | **kccq_tss** | hodges_lehmann_median_diff_vs_placebo 3.16 (0.36–6.01) |
 | NCT03877224 | Change From Baseline in 6-minute Walk Distance (6MWD) at Week 16 (Larger Distances Represent Better Functional | **six_min_walk** | hodges_lehmann_median_diff_vs_placebo 1.6 (-5.9–9.0) |
-| NCT03877237 | Change From Baseline in Kansas-City Cardiomyopathy Questionnaire-Physical Limitation Score (KCCQ-PLS) at Week  | **(none)** | hodges_lehmann_median_diff_vs_placebo 4.17 (0.03–8.33) |
-| NCT03877237 | Change From Baseline in Kansas-City Cardiomyopathy Questionnaire-Total Symptom Score (KCCQ-TSS) at Week 16 (Hi | **kccq** | hodges_lehmann_median_diff_vs_placebo 4.23 (0.96–8.22) |
+| NCT03877237 | Change From Baseline in Kansas-City Cardiomyopathy Questionnaire-Physical Limitation Score (KCCQ-PLS) at Week  | **kccq_pls** | hodges_lehmann_median_diff_vs_placebo 4.17 (0.03–8.33) |
+| NCT03877237 | Change From Baseline in Kansas-City Cardiomyopathy Questionnaire-Total Symptom Score (KCCQ-TSS) at Week 16 (Hi | **kccq_tss** | hodges_lehmann_median_diff_vs_placebo 4.23 (0.96–8.22) |
 | NCT03877237 | Change From Baseline in 6-minute Walk Distance (6MWD) at Week 16 (Larger Distances Represent Better Functional | **six_min_walk** | hodges_lehmann_median_diff_vs_placebo 3.2 (-6.5–13.0) |
 | NCT04157751 | Percentage of Pairwise Comparisons With Wins of Clinical Benefit, a Composite of Death, Number of Heart Failur | **clinical_benefit** | win_ratio 1.36 (1.09–1.68) |
-| NCT04564742 | Analysis of the Hierarchical Primary Composite Endpoint (Full Analysis Set) | **(none)** | win_ratio 1.34 (1.2–1.5) |
+| NCT04564742 | Analysis of the Hierarchical Primary Composite Endpoint (Full Analysis Set) | **clinical_benefit** | win_ratio 1.34 (1.2–1.5) |
 
 ## Ingestion time per document (this run)
 
 | document | status | chunks | seconds | slowest step |
 |---|---|---|---|---|
-| registry:NCT03057977 | ok | 22 | 3.996 | entities |
-| registry:NCT03057951 | ok | 22 | 0.685 | entities |
-| registry:NCT03619213 | ok | 20 | 0.541 | entities |
-| registry:NCT04157751 | ok | 27 | 0.742 | entities |
-| registry:NCT03877224 | ok | 20 | 0.535 | entities |
-| registry:NCT03877237 | ok | 19 | 0.52 | entities |
-| registry:NCT03448406 | ok | 27 | 0.793 | entities |
-| registry:NCT03448419 | ok | 26 | 0.786 | entities |
-| registry:NCT03036124 | ok | 20 | 0.448 | entities |
-| registry:NCT04564742 | ok | 14 | 0.369 | entities |
-| publication:PMC8599073 | ok | 32 | 0.986 | entities |
-| publication:PMC8599078 | ok | 34 | 0.994 | entities |
-| publication:PMC8763045 | ok | 24 | 0.57 | entities |
-| publication:PMC9890225 | ok | 33 | 0.896 | entities |
-| publication:PMC9800271 | ok | 32 | 0.961 | entities |
-| publication:PMC9815819 | ok | 33 | 0.782 | entities |
-| publication:PMC9311476 | ok | 31 | 0.716 | entities |
-| publication:PMC8938265 | ok | 30 | 0.837 | entities |
-| publication:PMC11472896 | ok | 35 | 0.821 | entities |
-| publication:PMC6774309 | ok | 22 | 0.584 | entities |
-| publication:PMC9508991 | ok | 41 | 0.985 | entities |
-| publication:PMC10212584 | ok | 37 | 0.907 | entities |
-| fda:202293Orig1s026 | ok | 275 | 10.065 | entities |
-| fda:202293Orig1s020 | ok | 315 | 9.834 | entities |
+| registry:NCT03057977 | ok | 22 | 3.106 | entities |
+| registry:NCT03057951 | ok | 22 | 0.694 | entities |
+| registry:NCT03619213 | ok | 20 | 0.551 | entities |
+| registry:NCT04157751 | ok | 27 | 0.762 | entities |
+| registry:NCT03877224 | ok | 20 | 0.546 | entities |
+| registry:NCT03877237 | ok | 19 | 0.527 | entities |
+| registry:NCT03448406 | ok | 27 | 0.813 | entities |
+| registry:NCT03448419 | ok | 26 | 0.805 | entities |
+| registry:NCT03036124 | ok | 20 | 0.459 | entities |
+| registry:NCT04564742 | ok | 14 | 0.374 | entities |
+| publication:PMC8599073 | ok | 32 | 1.018 | entities |
+| publication:PMC8599078 | ok | 34 | 1.0 | entities |
+| publication:PMC8763045 | ok | 24 | 0.577 | entities |
+| publication:PMC9890225 | ok | 33 | 0.904 | entities |
+| publication:PMC9800271 | ok | 32 | 1.045 | entities |
+| publication:PMC9815819 | ok | 33 | 0.783 | entities |
+| publication:PMC9311476 | ok | 31 | 0.731 | entities |
+| publication:PMC8938265 | ok | 30 | 0.833 | entities |
+| publication:PMC11472896 | ok | 35 | 0.826 | entities |
+| publication:PMC6774309 | ok | 22 | 0.59 | entities |
+| publication:PMC9508991 | ok | 41 | 1.007 | entities |
+| publication:PMC10212584 | ok | 37 | 0.921 | entities |
+| fda:202293Orig1s026 | ok | 275 | 10.161 | entities |
+| fda:202293Orig1s020 | ok | 315 | 9.937 | entities |

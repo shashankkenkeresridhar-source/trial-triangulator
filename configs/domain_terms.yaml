@@ -39,7 +39,7 @@ outcomes:
     - CV death or worsening HF
   cv_death: [cardiovascular death, death from cardiovascular causes, CV death]
   worsening_hf: [worsening heart failure, worsening HF, worsening heart failure event, worsening heart failure events,
-                 urgent heart failure visit, urgent HF visit, urgent visit for heart failure]
+                 urgent heart failure visit, urgent HF visit, urgent visit for heart failure, urgent visit]
   hhf: [hospitalization for heart failure, hospitalisation for heart failure, heart failure hospitalization, HHF, HF hospitalization,
         hospitalization due to heart failure, hospitalisation due to heart failure, hospitalizations due to heart failure,
         hospitalisations due to heart failure, heart failure hospitalisation, hospitalization for HF, HF hospitalisation]
@@ -47,11 +47,17 @@ outcomes:
               recurrent hospitalizations for heart failure, recurrent hospitalizations due to heart failure,
               recurrent hospitalisations due to heart failure, total worsening heart failure events]
   all_cause_death: [all-cause mortality, death from any cause, all-cause death]
-  kccq: [Kansas City Cardiomyopathy Questionnaire, KCCQ, KCCQ-TSS, KCCQ-CSS, KCCQ clinical summary score, KCCQ total symptom score]
-  six_min_walk: [6-minute walk distance, six-minute walk distance, 6-minute walk test, 6MWD, 6MWT, 6-min walk]
+  # KCCQ subscales are DIFFERENT outcomes (comparing TSS with PLS is a scope difference, not a contradiction)
+  kccq_tss: [KCCQ-TSS, KCCQ total symptom score, total symptom score]
+  kccq_pls: [KCCQ-PLS, KCCQ physical limitation score, physical limitation score, physical limitation]
+  kccq_css: [KCCQ-CSS, KCCQ clinical summary score, clinical summary score]
+  kccq_oss: [KCCQ-OSS, KCCQ overall summary score, overall summary score]
+  kccq: [Kansas City Cardiomyopathy Questionnaire, Kansas-City Cardiomyopathy Questionnaire, KCCQ]
+  six_min_walk: [6-minute walk distance, six-minute walk distance, 6-minute walk test, 6MWD, 6MWT, 6-min walk,
+                 distance walked in 6 minutes, distance walked in six minutes, 6-minutes-walking-test, 6-minute walk]
   egfr: [estimated glomerular filtration rate, eGFR slope, eGFR]
   nt_probnp: [NT-proBNP, N-terminal pro-B-type natriuretic peptide, N-terminal pro b-type natriuretic peptide]
-  clinical_benefit: [clinical benefit, win ratio, hierarchical composite]
+  clinical_benefit: [clinical benefit, win ratio, hierarchical composite, hierarchical primary composite]
   physical_activity: [accelerometer, physical activity, step count]
 
 populations:

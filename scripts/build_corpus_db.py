@@ -101,7 +101,11 @@ def main() -> int:
                 p.unlink()
         for p in resolve_path(config, "models_dir").glob("ingest_*.joblib"):
             p.unlink()
-        logger.info("Rebuild: database, texts and ingest models removed")
+        if resolve_path(config, "index_dir").exists():
+            # chunk ids are re-assigned on a rebuild, so old retrieval indexes would point to the wrong chunks
+            shutil.rmtree(resolve_path(config, "index_dir"))
+        logger.info("Rebuild: database, texts, ingest models and retrieval indexes removed "
+                    "(run scripts.build_index afterwards)")
     resolve_path(config, "models_dir").mkdir(parents=True, exist_ok=True)
 
     ing = Ingestor(config)
