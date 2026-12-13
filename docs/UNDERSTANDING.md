@@ -197,10 +197,28 @@ Mixing them up is a classic error: a 2021 paper can report 12-week results.
 ### Limitations
 - The router rules are hand-made. Their weights are starting values, tuned later on the dev set only.
 - The stop-word list includes "trial", "study" and "patients", because they're in nearly every chunk of this corpus. That's a corpus-specific choice.
-- Synonym expansion is only as good as the hand-made term map.
+- Synonym expansion is only as good as the hand-made term map. Multi-word synonyms are split into single words, so generic words ("test", "min") are added with weight 0.5.
+- FDA review headings are detected from the PDF layout and are sometimes wrong (a numbered objective became a heading "1 To compare the effect of…").
+- Names of FDA reviewers can still appear in FDA review text outside the excluded sections; they are public officials in a public document, and the NER never stores PERSON entities.
+
+### P3c: what the real output showed, and the fixes
+Reviewed `results/p3_retrieval/examples.md` (5 development queries, real corpus):
+- **Back-matter ranked #1.** For "EMPEROR-Preserved primary outcome hazard ratio" the router's top hit was "Article Information > Sources of Funding"; for the HFpEF paraphrase, an FDA reviewer roster ("Approach to the Review") and two "Disclosures" chunks were in the top 5. They contain the right words but no evidence, and disclosures list author names, which this project says it does not index. **Fix:** headings like disclosures, funding, acknowledgements, author contributions, article information, approach to the review, and table-of-contents chunks (dot leaders "....... 37") are no longer searchable. They stay in the database, so the documents remain complete.
+- **The chunk that holds the answer could not be found by name.** The EMPEROR-Preserved registry results chunk (with the HR) never contains "EMPEROR-Preserved": the indexed title was cut at 150 characters, and the long official title puts the acronym at the end. **Fix:** a trial context header "[EMPEROR-Preserved NCT03057951]" in front of every registry chunk and every chunk of a publication about one or two trials (not FDA reviews: they cover several trials). Only the indexed text changes, not the displayed text. This is the "contextual chunk header" idea.
+- **Named trials were only a soft hint.** **Fix (router only):** for each trial named in the query, one extra BM25 ranking restricted to that trial's chunks is added to the RRF (weight 0.5 each). For relational queries, the trials found by graph expansion count as named.
+- **"Compare DAPA-HF and DELIVER" returned mostly one source.** **Fix (router only):** for relational / multi-hop queries with 2+ focus trials, the top-k first takes the best chunk of each trial, then fills up by score ("coverage guarantee").
+- `hybrid` gets none of the router-only fixes, so "router vs hybrid" in 4G stays a clean ablation.
+- **Not fixed on purpose:** "does the drug help people whose heart still pumps normally" fails for every strategy (no lay-language synonyms, MiniLM misses the paraphrase). Adding "pumps normally" to the term map would just be fitting one dev query. It stays as a documented failure, and P9 compares the three embedding models on it (`compare_retrievers --dense-models all`).
+- What worked already: the temporal router (top 3 = the EMPERIAL week-12 results), graph paths (the 5 dapagliflozin trials, the 4 six-minute-walk trials), and BM25 expansion (it fixed the 6MWD query that plain BM25 got wrong). Latency: every strategy under 12 ms on 1140 chunks.
+- Test: `python tests/test_p3c_retrieval.py` rebuilds the three failures on invented data and checks the fixes.
 
 ### Likely questions
 1. **Why implement BM25 yourself?** The brief requires one algorithm from scratch, and BM25 is the standard lexical baseline. Implementing it means I can explain every term and show per-term contributions in the UI.
 2. **Why RRF instead of adding normalised scores?** Ranks are comparable across retrievers; scores aren't. RRF needs no score calibration, and k = 60 keeps one retriever from dominating.
 3. **Why does dense retrieval need the document title and heading in the embedded text?** A chunk such as "HR 0.79 (0.69–0.90)" means nothing alone; with "EMPEROR-Preserved | Results > Primary outcome" in front it becomes findable.
 4. **When does the graph retriever beat BM25?** When the question names a drug or population but not the trial: "which trials tested dapagliflozin" needs the drug → trial edges.
+
+**P3c questions**
+- **Why not just filter to the named trial?** A hard filter loses evidence that names the trial in another way (an FDA review table). A per-trial ranking inside RRF boosts the trial's chunks without removing the rest.
+- **Why is the coverage guarantee only for relational / multi-hop?** Those questions are about several trials by definition. For a single-trial question it would change nothing.
+- **Isn't changing retrieval after looking at results overfitting?** The 5 queries are development examples, not evaluation queries. The fixes are general (back-matter, missing names, trial coverage), and the one query whose fix would only be a dictionary hack was left as a failure. The evaluation set is written separately in P5 and never used for tuning.

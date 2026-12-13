@@ -88,6 +88,8 @@ retrieval:
       relational: {bm25: 0.2, dense: 0.3, graph: 0.5}
       multi_hop:  {bm25: 0.35, dense: 0.35, graph: 0.3}   # decomposed into sub-questions in P7
       default:    {bm25: 0.4, dense: 0.4, graph: 0.2}
+    trial_filter_weight: 0.5        # P3c: weight of each per-trial BM25 ranking (router only; dev queries only)
+    max_focus_trials: 6             # more trials than this in one query = no per-trial focus
 
 # ---------------------------------------------------------------------
 # 4C NLU

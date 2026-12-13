@@ -47,8 +47,8 @@ Every requirement in brief Sections 4A–4G, 5 and 6 is mandatory. **The PDF ove
 | P0 | Setup: venv, pinned deps, config, logging, CLAUDE.md, .gitignore, .env.example, check_env → results/hardware.json | done |
 | P0b | Data Lab setup: `scripts/setup_datalab.sh`, `requirements-linux.txt`, CUDA-aware check_env | done (0 FAIL on A6000 node) |
 | P1 | Done: 24 documents (10 registry, 12 publications, 2 FDA reviews), DAPA-HF added; EMPEROR-Reduced FDA review verified as not published (known gap); EMPEROR-Preserved review (SUPPL-33) exists, re-checked with PDF fallback in P2 | done |
-| P2 | Ingestion (4A) done on the real corpus (24 docs); P2.1 fixes (classifier masking, composite outcomes, GPE noise, trial fallback, overview section, s033 gap) | rebuild pending |
-| P3 | Retrieval (4B): `src/retrieval/` (BM25 from scratch, dense+FAISS, graph, temporal, RRF, router), `scripts/build_index.py`, `scripts/compare_retrievers.py` | built, awaiting run |
+| P2 | Ingestion (4A) done on the real corpus (24 docs); P2.1 fixes (classifier masking, composite outcomes, GPE noise, trial fallback, overview section, s033 gap); P3b outcome map (14/14 primary outcomes correct) | done |
+| P3 | Retrieval (4B): `src/retrieval/` (BM25 from scratch, dense+FAISS, graph, temporal, RRF, router), `scripts/build_index.py`, `scripts/compare_retrievers.py`; P3c: back-matter excluded, trial context header, per-trial focus + coverage (from review of the 5 dev queries) | P3 run done; P3c index rebuild pending |
 | P4+P5 | UI v1 + 50–52 test queries, ~15 dev queries, VERIFICATION_CHECKLIST.md | – |
 | P6 | NLU (4C) | – |
 | P7 | Planner + contradiction engine + Triangulation tab (4D, 4E) | – |

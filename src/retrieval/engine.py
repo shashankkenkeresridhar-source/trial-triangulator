@@ -11,9 +11,26 @@ Strategies
 
 Only chunks that are not duplicates are searchable ("index once"). Every result has an `explain` dict that
 the UI shows: the BM25 term contributions, the graph path, the router decision.
+
+P3c (fixes found by reviewing the real P3 output on the 5 development queries):
+  * Back-matter is not searchable: disclosures, funding, acknowledgements, author contributions, article
+    information, FDA "approach to the review" (reviewer roster), tables of contents. These chunks ranked #1
+    for two queries, and disclosures contain author names, which the project promises not to index.
+  * Trial context header: every registry chunk (and every chunk of a publication about <= 2 trials) is
+    indexed as "[EMPEROR-Preserved NCT03057951] <title> | <heading> <text>". Before, the registry results
+    chunk that holds the HR never contained the trial's name (the long official title was cut at 150
+    characters before the acronym), so "EMPEROR-Preserved ... hazard ratio" could not find it.
+    The header is only in the indexed text; the stored and displayed chunk text is unchanged.
+  * Trial focus (router only): for every trial named in the query (or found by graph expansion for a
+    relational query), one extra BM25 ranking restricted to that trial's chunks is fused with RRF.
+  * Coverage guarantee (router, relational / multi_hop with >= 2 focus trials): the top-k first takes the
+    best fused chunk of EACH focus trial, then fills up by score. "Compare DAPA-HF and DELIVER" then always
+    shows evidence from both trials.
+  `hybrid` keeps none of the router-only parts, so router vs hybrid remains a clean ablation.
 """
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -32,6 +49,18 @@ STRATEGIES = ["bm25", "bm25_expanded", "dense", "graph", "hybrid", "router"]
 EXPANSION_WEIGHT = 0.5
 TIMEPOINT_BOOST = 0.5          # +50 % fused score for chunks that mention the asked timepoint
 CANDIDATES = 50                # each retriever contributes its top-50 to the fusion
+
+# Back-matter headings that never answer an evidence question (matched against the full heading path).
+BACKMATTER_RE = re.compile(
+    r"disclosure|conflicts? of interest|competing interests?|sources? of funding|(^|>\s*)funding\s*$|acknowledg|"
+    r"author contributions?|\bcontributors\b|article information|data (sharing|availability)|"
+    r"approach to the review|review team|signatures?\b|table of contents|list of (figures|tables)|"
+    r"corresponding author|affiliations", re.I)
+TOC_LEADER_RE = re.compile(r"\.{5,}\s*\d{1,3}\b")      # "Figure 4 Subgroup Analysis ........ 37"
+
+
+def is_backmatter(heading: str, text: str) -> bool:
+    return bool(BACKMATTER_RE.search(heading or "")) or len(TOC_LEADER_RE.findall(text or "")) >= 3
 
 
 @dataclass
@@ -63,6 +92,9 @@ class RetrievalEngine:
             self.dense = DenseIndex(self.index_dir / model_slug(enc.name), enc, d["index_type"], d["hnsw_m"], d["hnsw_ef_search"])
         self._synonyms = self._build_synonyms()
         self._meta_cache: dict[int, dict] = {}
+        self._trial_names = {nct: (syns[0] if syns else nct) for nct, syns in (load_terms().get("trials") or {}).items()}
+        self._searchable: set[int] | None = None
+        self._trial_chunks: dict[str, set[int]] = {}
 
     # ------------------------------------------------------------------ setup helpers
     def _sponsor_ids(self) -> dict[str, list[str]]:
@@ -83,12 +115,46 @@ class RetrievalEngine:
                 out[canonical] = list(syns)
         return out
 
+    def _doc_trial_header(self, source_type: str, trial_ids: str | None) -> str:
+        """'[EMPEROR-Preserved NCT03057951] ' for registry docs and publications about <= 2 trials.
+        FDA reviews cover several trials and many non-trial topics, so they get no header."""
+        trials = [t for t in (trial_ids or "").split(";") if t]
+        if not trials or source_type == "fda" or len(trials) > 2:
+            return ""
+        return "[" + "; ".join(f"{self._trial_names.get(t, t)} {t}" for t in trials) + "] "
+
     def searchable_chunks(self) -> list[tuple[int, str]]:
-        """(chunk_id, text to index) for all non-duplicate chunks: '<doc title> | <heading>\\n<text>'."""
+        """(chunk_id, text to index) for all non-duplicate, non-back-matter chunks:
+        '[<trial name> <NCT>] <doc title> | <heading>\\n<text>'."""
         rows = self.conn.execute(
-            "SELECT c.chunk_id, d.title, c.heading, c.text FROM chunks c JOIN documents d ON d.doc_id=c.doc_id "
-            "WHERE c.duplicate_of IS NULL ORDER BY c.chunk_id")
-        return [(r[0], f"{(r[1] or '')[:150]} | {r[2]}\n{r[3]}") for r in rows]
+            "SELECT c.chunk_id, d.title, c.heading, c.text, d.source_type, d.trial_ids FROM chunks c "
+            "JOIN documents d ON d.doc_id=c.doc_id WHERE c.duplicate_of IS NULL ORDER BY c.chunk_id")
+        out = []
+        for cid, title, heading, text, stype, trials in rows:
+            if is_backmatter(heading, text):
+                continue
+            out.append((cid, f"{self._doc_trial_header(stype, trials)}{(title or '')[:150]} | {heading}\n{text}"))
+        return out
+
+    def searchable_ids(self) -> set[int]:
+        if self._searchable is None:
+            self._searchable = {c for c, _ in self.searchable_chunks()}
+        return self._searchable
+
+    def trial_chunk_ids(self, nct: str) -> set[int]:
+        """Searchable chunks that belong to one trial: all chunks of documents linked ONLY to this trial
+        (or to it and one other), plus any chunk that names the trial (entities table, e.g. FDA reviews)."""
+        if nct not in self._trial_chunks:
+            ids: set[int] = set()
+            for cid, trials in self.conn.execute(
+                    "SELECT c.chunk_id, d.trial_ids FROM chunks c JOIN documents d ON d.doc_id=c.doc_id"):
+                tl = [t for t in (trials or "").split(";") if t]
+                if nct in tl and len(tl) <= 2:
+                    ids.add(cid)
+            ids |= {r[0] for r in self.conn.execute(
+                "SELECT DISTINCT chunk_id FROM entities WHERE label='TRIAL' AND canonical=?", (nct,))}
+            self._trial_chunks[nct] = ids & self.searchable_ids()
+        return self._trial_chunks[nct]
 
     # ------------------------------------------------------------------ query helpers
     def query_terms(self, query: str, expand: bool) -> tuple[list[tuple[str, float]], list[str]]:
@@ -143,7 +209,7 @@ class RetrievalEngine:
         elif strategy == "dense":
             res = self._results(self.dense.search(query, k) if self.dense else [], k)
         elif strategy == "graph":
-            ranked, ginfo = self.graph.search(query, k)
+            ranked, ginfo = self.graph.search(query, k, allowed=self.searchable_ids())
             info["graph"] = {kk: v for kk, v in ginfo.items() if kk != "targets"}
             res = self._results(ranked, k)
         elif strategy in ("hybrid", "router"):
@@ -159,7 +225,7 @@ class RetrievalEngine:
         rankings = {"bm25": [c for c, _ in self.bm25.search(terms, CANDIDATES)]}
         if self.dense:
             rankings["dense"] = [c for c, _ in self.dense.search(query, CANDIDATES)]
-        g_ranked, ginfo = self.graph.search(query, CANDIDATES)
+        g_ranked, ginfo = self.graph.search(query, CANDIDATES, allowed=self.searchable_ids())
         rankings["graph"] = [c for c, _ in g_ranked]
         info: dict = {"graph": {kk: v for kk, v in ginfo.items() if kk != "targets"}, "expansion_terms": added}
         if use_router:
@@ -168,8 +234,16 @@ class RetrievalEngine:
             info["router"] = {"intent": decision["intent"], "weights": weights, "features": decision["features"],
                               "temporal": {"date_from": temporal.date_from, "date_to": temporal.date_to,
                                            "timepoints": temporal.timepoints, "phases": temporal.phases}}
+            focus = self._focus_trials(decision["intent"], ginfo)
+            if focus:
+                weights = dict(weights)
+                tw = self.rcfg["router"].get("trial_filter_weight", 0.5)
+                for t in focus:
+                    rankings[f"trial:{t}"] = [c for c, _ in self.bm25.search(terms, CANDIDATES, allowed=self.trial_chunk_ids(t))]
+                    weights[f"trial:{t}"] = tw
+                info["router"]["focus_trials"] = focus
         else:
-            weights, temporal = self.rcfg["router"]["weights"]["default"], None
+            weights, temporal, focus = self.rcfg["router"]["weights"]["default"], None, []
         fused = rrf(rankings, weights, self.rcfg["rrf"]["k"])
         per: dict[int, dict] = {}
         if temporal is not None and temporal.is_temporal:
@@ -185,7 +259,32 @@ class RetrievalEngine:
                     per[cid] = {"timepoint_match": True}
                 adjusted.append((cid, score))
             fused = sorted(adjusted, key=lambda x: -x[1])
+        if use_router and len(focus) >= 2 and info["router"]["intent"] in ("relational", "multi_hop"):
+            fused, covered = self._cover_trials(fused, focus, k)
+            info["router"]["coverage"] = covered
+            for cid, t in covered.items():
+                per.setdefault(cid, {})["coverage_for"] = t
         for name, ids in rankings.items():
             for rank, cid in enumerate(ids, start=1):
                 per.setdefault(cid, {}).setdefault("ranks", {})[name] = rank
         return self._results(fused, k, per_chunk=per), info
+
+    def _focus_trials(self, intent: str, ginfo: dict) -> list[str]:
+        """Trials named in the query; for relational queries also the trials found by graph expansion
+        ("which trials tested dapagliflozin" -> the 5 dapagliflozin trials). Too many = no focus."""
+        named = list(ginfo.get("entities", {}).get("TRIAL", []))
+        focus = named if named else (list(ginfo.get("target_trials", [])) if intent == "relational" else [])
+        return focus if len(focus) <= self.rcfg["router"].get("max_focus_trials", 6) else []
+
+    def _cover_trials(self, fused: list[tuple[int, float]], focus: list[str], k: int):
+        """Put the best fused chunk of each focus trial first (in score order), then the rest by score."""
+        first: dict[int, str] = {}
+        for t in focus:
+            ids = self.trial_chunk_ids(t)
+            for cid, _ in fused:
+                if cid in ids and cid not in first:
+                    first[cid] = t
+                    break
+        head = [(c, s) for c, s in fused if c in first][:k]
+        rest = [(c, s) for c, s in fused if c not in first]
+        return head + rest, {c: first[c] for c, _ in head}

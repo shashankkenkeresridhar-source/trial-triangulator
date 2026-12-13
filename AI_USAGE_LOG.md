@@ -153,3 +153,26 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **Still to handle (P7):** DELIVER has two primary-outcome analyses (HR 0.82 and 0.83), most likely full population vs a subgroup: a scope difference.
 
 **By me:** *[TO FILL IN: table re-checked after the rebuild]*
+
+---
+
+## P3c: Retrieval fixes after reviewing the real P3 output (2026-12-14, 00:00)
+
+**What I asked**
+- Uploaded `results/p3_retrieval/examples.md` (5 development queries × 6 strategies, real corpus) and asked the AI to review it.
+
+**What the review found**
+- Back-matter ranked #1: "Sources of Funding" for the EMPEROR-Preserved HR query; "Disclosures" and an FDA reviewer roster for the HFpEF paraphrase. Disclosures contain author names, which conflicts with the project's privacy claim.
+- The EMPEROR-Preserved registry results chunk (the one with the HR) was never retrieved: the trial name was not in the indexed text (title cut at 150 characters before the acronym).
+- Multi-trial questions: "compare DAPA-HF and DELIVER" was dominated by one FDA label section; "which trials tested dapagliflozin" listed mostly DETERMINE chunks.
+- The lay-language HFpEF query failed for every strategy.
+
+**Fix (AI-written code, reviewed by me)**
+- Back-matter and table-of-contents chunks excluded from search (`is_backmatter` in `src/retrieval/engine.py`).
+- Trial context header "[name NCT]" added to the indexed text of registry chunks and single/two-trial publications.
+- Router only: one trial-restricted BM25 ranking per named trial in the RRF; coverage guarantee (one chunk per trial first) for relational / multi-hop queries. Config: `retrieval.router.trial_filter_weight`, `max_focus_trials`.
+- `compare_retrievers --dense-models all` shows dense results of all three embedding models.
+- Regression test on invented data: `tests/test_p3c_retrieval.py`.
+- Deliberately NOT fixed: the lay-language query (would be fitting one dev query). Kept as a documented failure for P9.
+
+**By me:** *[TO FILL IN: re-ran build_index --rebuild and compare_retrievers; what changed in examples.md]*
