@@ -41,7 +41,24 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 
 **How it was verified**
 - By the AI: the Linux lock resolves from prebuilt wheels; the setup script's steps 1–3 (system info, uv, Python 3.11 venv) ran in its test environment; step 4 (PyTorch download) could not be tested there because download.pytorch.org is blocked in its sandbox.
-- By me: *[TO FILL IN: setup_datalab.sh output and check_env summary on the Data Lab]*
+- By me: ran `setup_datalab.sh` and `check_env` on the Data Lab: 32 checks, 0 FAIL, 2 WARN (no Anthropic key, Ollama not installed); NVIDIA RTX A6000 active, torch 2.15.0+cu132 (2026-12-13).
 
 **What was corrected**
 - *[TO FILL IN]*
+
+---
+
+## P1a: Candidate discovery (2026-12-13)
+
+**What I asked**
+- A script that measures, for several candidate evidence spaces, which trials have registry results, an open-access publication and an FDA review, so I can choose the trials from data.
+
+**What the AI generated**
+- `src/utils/http.py` (rate-limited, retrying, caching HTTP client), `configs/evidence_spaces.yaml` (3 candidate spaces + filters), `scripts/discover_candidates.py`.
+
+**How it was verified**
+- By the AI: an offline test with simulated API responses (filtering by phase/size/results, closed vs open-licensed article, FDA review before/after trial completion) produced the expected table. Real API behaviour is verified by running it on the Data Lab.
+- By me: *[TO FILL IN: summary.md counts per space]*
+
+**What was corrected**
+- Licence display changed to show the licence URL instead of only its type.

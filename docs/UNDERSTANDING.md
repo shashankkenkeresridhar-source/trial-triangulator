@@ -33,3 +33,27 @@ Plain-English explanations of every component, for the demo and the professor's 
 2. **Why YAML instead of constants in the code?** So experiments change one value at a time without editing code, and so the final configuration sits in one place that the report justifies.
 3. **What happens if there's no API key?** The provider order falls back to the local Ollama model, then to extractive answers; previously generated answers are replayed from `cache/llm/`.
 4. **Why record hardware?** Latency and memory are only meaningful together with the CPU and RAM they were measured on.
+
+---
+
+## P1a: Finding trials that have all three source types
+
+### What it does
+`python -m scripts.discover_candidates` measures, for each candidate *evidence space* (one drug class in one condition, listed in `configs/evidence_spaces.yaml`), how many trials have:
+1. **Registry results.** ClinicalTrials.gov API v2: completed phase-3 trials with ≥300 participants and posted results (`hasResults`).
+2. **A usable open-access publication.** The registry record lists PubMed ids. NCBI E-utilities `elink` maps each PubMed id to a PMC id, and `efetch` downloads the PMC record. It's usable only if the full text (`<body>`) is there **and** it carries an open licence (e.g. Creative Commons).
+3. **An FDA review that could cover the trial.** openFDA's `drugsfda` endpoint lists the FDA applications for the drug and their "Review" documents. A review dated *after* the trial finished could contain it; P1b confirms by searching the review text for the trial id.
+
+### Why this way
+- **Decide with data, not guesses.** Large trials are often published in paywalled journals, so we measure availability before committing.
+- **Legal use.** NCBI allows only E-utilities, OAI-PMH, BioC and the PMC Cloud Service for automated PMC retrieval, and licences vary per article, so the licence is recorded for every article.
+- **Politeness and traceability.** `src/utils/http.py` limits the request rate, retries temporary errors and caches every raw response in `data/raw/http_cache/`.
+
+### Weaknesses
+- "Review after completion" is a heuristic; it is confirmed in P1b.
+- The registry's PubMed links are entered by sponsors (RESULT) or linked automatically (DERIVED); some RESULT links are secondary papers, not the main results paper.
+
+### Likely questions
+1. **Why these three sources?** They are independent views of the same trial: what the sponsor reported to the registry, what was published, and what the regulator concluded. Differences between them are exactly what requirement 4E asks us to explain.
+2. **Why only open-access articles?** The brief requires a legally usable dataset; only open-licensed articles may be stored and processed.
+3. **How do you know the FDA review covers the trial?** At this step we don't; P1b searches the review text for the trial's NCT id or acronym.

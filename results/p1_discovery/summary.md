@@ -1,0 +1,62 @@
+# P1 candidate evidence spaces
+
+Run: 2026-12-13T19:47:28 · config hash 1e6d5e9f8d · filters: {"overall_status": ["COMPLETED"], "phases": ["PHASE3"], "min_enrollment": 300, "require_posted_results": true, "max_studies_per_space": 300}
+
+| Space | Trials passing filters | with posted results | with usable OA publication | with FDA review after completion | **all three** |
+|---|---|---|---|---|---|
+| sglt2_heart_failure | 12 | 12 | 11 | 11 | **10** |
+| glp1_weight_management | 30 | 30 | 22 | 10 | **9** |
+| doac_atrial_fibrillation | 15 | 15 | 12 | 10 | **7** |
+
+## sglt2_heart_failure: top candidates
+
+| status | NCT | acronym | drug | N | primary completion | OA publications (licence) | FDA reviews after completion |
+|---|---|---|---|---|---|---|---|
+| ALL THREE | NCT03087773 | EMMY | empagliflozin | 476 | 2022-05-03 | PMC9622301(RESULT);PMC10324245(RESULT);PMC10357596(RESULT);PMC10544140(RESULT);PMC12058928(DERIVED) (https://creativecommons.org/licenses/by-nc/4.0/ This is an O;https://creativecommons.org/licenses/by/4.0/ Open Access  Th) | 1 (first 2023-02-16) |
+| ALL THREE | NCT03619213 | DELIVER | dapagliflozin | 6263 | 2022-03-27 | PMC12704667(DERIVED);PMC10809142(DERIVED);PMC10641768(DERIVED);PMC10664793(DERIVED);PMC10290876(DERIVED);PMC10484057(DERIVED);PMC10200027(DERIVED);PMC10134044(DERIVED);PMC9947801(DERIVED);PMC9800271(DERIVED);PMC9531091(DERIVED);PMC9531084(DERIVED);PMC9815819(DERIVED) (https://creativecommons.org/licenses/by-nc-nd/4.0/ Circulati;https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a;https://creativecommons.org/licenses/by-nc/4.0/ This is an O;https://creativecommons.org/licenses/by/4.0/ Open Access  Th) | 1 (first 2023-08-01) |
+| ALL THREE | NCT03057951 |  | empagliflozin | 5988 | 2021-04-26 | PMC10834334(DERIVED);PMC10516173(DERIVED);PMC10209829(DERIVED);PMC9890225(DERIVED);PMC9494272(DERIVED);PMC9528945(DERIVED);PMC9769969(DERIVED);PMC9422757(DERIVED);PMC9375711(DERIVED);PMC8763045(DERIVED) (https://creativecommons.org/licenses/by-nc-nd/4.0/ Circulati;https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a;https://creativecommons.org/licenses/by-nc/4.0/ This is an O;https://creativecommons.org/licenses/by/4.0/ Circulation  is) | 8 (first 2021-09-24) |
+| ALL THREE | NCT03036124 | DAPA-HF | dapagliflozin | 4744 | 2019-07-17 | PMC12704667(DERIVED);PMC12138801(DERIVED);PMC10290876(DERIVED);PMC10212584(DERIVED);PMC9947801(DERIVED);PMC9627879(DERIVED);PMC9531084(DERIVED);PMC9805158(DERIVED);PMC9508991(DERIVED);PMC9354593(DERIVED);PMC8455345(DERIVED);PMC9292627(DERIVED);PMC8126492(DERIVED);PMC8247863(DERIVED);PMC7834909(DERIVED);PMC7580857(DERIVED);PMC7550197(DERIVED);PMC7664959(DERIVED);PMC6964869(DERIVED) (https://creativecommons.org/licenses/by-nc-nd/4.0/ Circulati;https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a;https://creativecommons.org/licenses/by-nc/4.0/ This is an O;https://creativecommons.org/licenses/by-nc/4.0/ This is an o;https://creativecommons.org/licenses/by/4.0/ Circulation  is;https://creativecommons.org/licenses/by/4.0/ This is an Open;https://creativecommons.org/licenses/by/4.0/ This is an open;open-access) | 4 (first 2021-09-24) |
+| ALL THREE | NCT03057977 |  | empagliflozin | 3730 | 2020-05-01 | PMC10516173(DERIVED);PMC9973606(DERIVED);PMC9494272(DERIVED);PMC9769969(DERIVED);PMC9375711(DERIVED);PMC9303456(DERIVED);PMC8522627(DERIVED);PMC8599073(DERIVED);PMC8599078(DERIVED);PMC8014525(DERIVED);PMC7834911(DERIVED);PMC7834910(DERIVED);PMC7834905(DERIVED) (https://creativecommons.org/licenses/by-nc-nd/4.0/ Circulati;https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a;https://creativecommons.org/licenses/by-nc/4.0/ This is an O;https://creativecommons.org/licenses/by-nc/4.0/ This is an o;https://creativecommons.org/licenses/by/4.0/ Circulation  is;open-access) | 10 (first 2020-10-05) |
+| ALL THREE | NCT04157751 |  | empagliflozin | 530 | 2021-05-28 | PMC9311476(DERIVED);PMC8938265(DERIVED) (https://creativecommons.org/licenses/by/4.0/ Circulation  is;https://creativecommons.org/licenses/by/4.0/ Open Access  Th) | 8 (first 2021-09-24) |
+| ALL THREE | NCT03877224 |  | dapagliflozin | 504 | 2020-07-09 | PMC11472896(DERIVED) (https://creativecommons.org/licenses/by/4.0/ Circulation: He) | 4 (first 2021-09-24) |
+| ALL THREE | NCT03448406 |  | empagliflozin | 315 | 2019-10-04 | PMC6774309(DERIVED) (creativeCommonsBy-nc) | 10 (first 2020-10-05) |
+| ALL THREE | NCT03877237 |  | dapagliflozin | 313 | 2020-03-07 | PMC11472896(DERIVED) (https://creativecommons.org/licenses/by/4.0/ Circulation: He) | 4 (first 2021-09-24) |
+| ALL THREE | NCT03448419 |  | empagliflozin | 312 | 2019-09-30 | PMC6774309(DERIVED) (creativeCommonsBy-nc) | 10 (first 2020-10-05) |
+| two of three | NCT04509674 |  | empagliflozin | 6522 | 2023-11-05 | PMC11115458(DERIVED) (https://creativecommons.org/licenses/by/4.0/ Circulation  is) | 0 (first –) |
+| two of three | NCT04564742 | DAPA-MI | dapagliflozin | 4017 | 2023-07-05 | –  | 1 (first 2023-08-01) |
+
+## glp1_weight_management: top candidates
+
+| status | NCT | acronym | drug | N | primary completion | OA publications (licence) | FDA reviews after completion |
+|---|---|---|---|---|---|---|---|
+| ALL THREE | NCT01272219 |  | liraglutide | 3731 | 2013-03-18 | PMC5084798(RESULT);PMC5069304(RESULT);PMC5129670(RESULT);PMC5069568(RESULT);PMC6084344(RESULT);PMC5655710(RESULT);PMC5836948(RESULT);PMC5813214(RESULT);PMC11480186(DERIVED);PMC9354511(DERIVED) (OpenAccess;ali:free_to_read;creativeCommonsBy-nc;creativeCommonsBy-nc-nd;https://creativecommons.org/licenses/by-nc/4.0/ Open Access ) | 5 (first 2015-10-01) |
+| ALL THREE | NCT01272232 |  | liraglutide | 846 | 2013-01-01 | PMC5069304(RESULT);PMC5129670(RESULT);PMC6084344(RESULT);PMC5069568(RESULT);PMC5655710(RESULT);PMC5836948(RESULT) (OpenAccess;creativeCommonsBy-nc;creativeCommonsBy-nc-nd) | 5 (first 2015-10-01) |
+| ALL THREE | NCT01557166 |  | liraglutide | 359 | 2013-06-01 | PMC4973216(RESULT);PMC5655710(RESULT);PMC5836948(RESULT) (creativeCommonsBy-nc;creativeCommonsBy-nc-nd;http://creativecommons.org/licenses/by-nc-nd/4.0/) | 5 (first 2015-10-01) |
+| ALL THREE | NCT00781937 |  | liraglutide | 422 | 2010-09-01 | PMC5655710(RESULT);PMC5836948(RESULT) (creativeCommonsBy-nc;creativeCommonsBy-nc-nd) | 5 (first 2015-10-01) |
+| ALL THREE | NCT03548935 | STEP 1 | semaglutide | 1961 | 2020-03-30 | PMC12447996(DERIVED);PMC11480186(DERIVED);PMC11372653(DERIVED);PMC10092593(DERIVED);PMC9542252(DERIVED) (https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a;https://creativecommons.org/licenses/by-nc/4.0/ Open Access ;https://creativecommons.org/licenses/by-nc/4.0/ This is an o;https://creativecommons.org/licenses/by/4.0/ This is an open) | 1 (first 2020-06-10) |
+| ALL THREE | NCT03552757 | STEP 2 | semaglutide | 1210 | 2020-03-24 | PMC12447996(DERIVED);PMC11372653(DERIVED) (https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a;https://creativecommons.org/licenses/by/4.0/ This is an open) | 1 (first 2020-06-10) |
+| ALL THREE | NCT03548987 | STEP 4 | semaglutide | 902 | 2020-02-22 | PMC10092593(DERIVED) (https://creativecommons.org/licenses/by-nc/4.0/ This is an o) | 1 (first 2020-06-10) |
+| ALL THREE | NCT03611582 | STEP 3 | semaglutide | 611 | 2020-03-18 | PMC11372653(DERIVED) (https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a) | 1 (first 2020-06-10) |
+| ALL THREE | NCT04074161 | STEP 8 | liraglutide,semaglutide | 338 | 2021-03-27 | PMC9805145(DERIVED) (https://creativecommons.org/licenses/by-nc/4.0/ This is an o) | 1 (first 2025-03-04) |
+| two of three | NCT03574597 | SELECT | semaglutide | 17604 | 2023-06-21 | PMC13574348(DERIVED);PMC13190271(DERIVED);PMC12728728(DERIVED);PMC12006245(DERIVED);PMC11271413(DERIVED);PMC11271387(DERIVED) (https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a;https://creativecommons.org/licenses/by-nc/4.0/ Open Access ;https://creativecommons.org/licenses/by/4.0/ Circulation  is;https://creativecommons.org/licenses/by/4.0/ Open Access  Th) | 0 (first –) |
+| two of three | NCT04184622 | SURMOUNT-1 | tirzepatide | 2539 | 2022-04-01 | PMC13634289(DERIVED);PMC13448863(DERIVED);PMC13022736(DERIVED);PMC12933229(DERIVED);PMC12933222(DERIVED);PMC12724063(DERIVED);PMC12381612(DERIVED);PMC12326891(DERIVED);PMC12532576(DERIVED);PMC12591676(DERIVED);PMC12096058(DERIVED);PMC11701187(DERIVED);PMC11420724(DERIVED);PMC10956672(DERIVED) (https://creativecommons.org/licenses/by-nc-nd/4.0/ Hypertens;https://creativecommons.org/licenses/by-nc-nd/4.0/ Open Acce;https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a;https://creativecommons.org/licenses/by-nc/4.0/ This is an o;https://creativecommons.org/licenses/by/4.0/ This is an open) | 0 (first –) |
+| two of three | NCT05646706 | STEP UP | semaglutide | 1407 | 2024-10-30 | PMC13731004(DERIVED) (https://creativecommons.org/licenses/by/4.0/ This is an open) | 0 (first –) |
+
+## doac_atrial_fibrillation: top candidates
+
+| status | NCT | acronym | drug | N | primary completion | OA publications (licence) | FDA reviews after completion |
+|---|---|---|---|---|---|---|---|
+| ALL THREE | NCT00781391 | EngageAFTIMI48 | edoxaban | 21105 | 2013-04-01 | PMC12054501(DERIVED);PMC7758931(DERIVED);PMC5586476(DERIVED);PMC5586309(DERIVED);PMC5015407(DERIVED);PMC4889207(DERIVED);PMC4802446(DERIVED) (OpenAccess;creativeCommonsBy-nc;creativeCommonsBy-nc-nd;https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a) | 2 (first 2015-02-13) |
+| ALL THREE | NCT00412984 | ARISTOTLE | apixaban | 20976 | 2011-05-25 | PMC9618533(DERIVED);PMC9302885(DERIVED);PMC7986788(DERIVED);PMC7955358(DERIVED);PMC7726979(DERIVED);PMC6522998(DERIVED);PMC6242013(DERIVED);PMC6388910(DERIVED);PMC5850246(DERIVED);PMC5837352(DERIVED);PMC5669148(DERIVED);PMC5523640(DERIVED);PMC5529964(DERIVED);PMC4908974(DERIVED);PMC4875560(DERIVED);PMC4845276(DERIVED) (creativeCommonsBy;creativeCommonsBy-nc;creativeCommonsBy-nc-nd;http://creativecommons.org/licenses/by-nc/4.0/;https://creativecommons.org/licenses/by-nc/4.0/ Open Access ;https://creativecommons.org/licenses/by/4.0/ This is an Open;https://creativecommons.org/licenses/by/4.0/ This is an open;open-access) | 4 (first 2013-02-13) |
+| ALL THREE | NCT00262600 |  | dabigatran | 18113 | 2009-04-01 | PMC8376053(DERIVED);PMC9302885(DERIVED);PMC7986788(DERIVED);PMC7955358(DERIVED);PMC6497355(DERIVED);PMC5837352(DERIVED);PMC5834147(DERIVED) (creativeCommonsBy-nc;http://creativecommons.org/licenses/by-nc/4.0/;https://creativecommons.org/licenses/by/4.0/ This is an Open;https://creativecommons.org/licenses/by/4.0/ This is an open) | 5 (first 2010-11-30) |
+| ALL THREE | NCT00403767 |  | rivaroxaban | 14269 | 2010-09-01 | PMC12053352(DERIVED);PMC6828909(DERIVED);PMC6201450(DERIVED);PMC5669143(DERIVED);PMC4943233(DERIVED);PMC4941167(DERIVED);PMC4392426(DERIVED);PMC3603243(DERIVED) (creative-commons;creativeCommonsBy-nc;creativeCommonsBy-nc-nd;http://creativecommons.org/licenses/by/2.5/;https://creativecommons.org/licenses/by-nc/4.0/ Open Access ;open-access) | 2 (first 2013-09-05) |
+| ALL THREE | NCT00496769 | AVERROES | apixaban | 6421 | 2010-11-30 | PMC9618533(DERIVED);PMC6524853(DERIVED) (https://creativecommons.org/licenses/by-nc/4.0/ Open Access ;https://creativecommons.org/licenses/by/4.0/) | 4 (first 2013-02-13) |
+| ALL THREE | NCT02164864 |  | dabigatran | 2725 | 2017-06-05 | PMC7320045(DERIVED) (OpenAccess) | 1 (first 2022-04-01) |
+| ALL THREE | NCT01830543 | PIONEER AF-PCI | rivaroxaban | 2124 | 2016-07-28 | PMC5266420(DERIVED) (open-access) | 1 (first 2022-05-06) |
+| two of three | NCT00808067 |  | dabigatran | 5897 | 2012-12-01 | –  | 3 (first 2013-04-10) |
+| two of three | NCT02072434 | ENSURE-AF | edoxaban | 2199 | 2016-02-03 | PMC6275467(DERIVED) (http://creativecommons.org/licenses/by-nc/4.0/) | 0 (first –) |
+| two of three | NCT02866175 | ENTRUST-AF-PCI | edoxaban | 1506 | 2019-06-06 | PMC8166657(DERIVED) (https://creativecommons.org/licenses/by/4.0/ Open Access Thi) | 0 (first –) |
+| two of three | NCT01674647 | X-VERT | rivaroxaban | 1504 | 2014-01-01 | –  | 1 (first 2022-05-06) |
+| two of three | NCT02943785 |  | edoxaban | 1426 | 2021-02-28 | PMC12805168(DERIVED);PMC12184617(DERIVED) (https://creativecommons.org/licenses/by-nc-nd/4.0/ This is a;https://creativecommons.org/licenses/by/4.0/ This is an open) | 0 (first –) |
+
+FDA 'review after completion' only shows that a review COULD cover the trial; P1b confirms it by searching the review text for the NCT id / acronym.

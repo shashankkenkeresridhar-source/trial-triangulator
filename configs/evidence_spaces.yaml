@@ -1,0 +1,42 @@
+# Candidate evidence spaces for P1. The discovery script measures each one; the student picks ONE.
+# An evidence space = one drug class in one condition, so the trials are comparable and
+# cross-document questions (same outcome, different trial/source) make sense.
+#
+# Fields:
+#   condition:      ClinicalTrials.gov condition search (query.cond)
+#   interventions:  generic drug names (query.intr, and used to find FDA applications)
+#   why:            why this space is interesting for the exam (requirement E especially)
+
+spaces:
+  sglt2_heart_failure:
+    condition: heart failure
+    interventions: [dapagliflozin, empagliflozin, sotagliflozin]
+    why: >
+      Several large phase-3 outcome trials of the same drug class, label extensions through FDA
+      efficacy supplements, composite outcomes whose components get named differently across
+      sources, and different populations (reduced vs preserved ejection fraction): natural
+      scope / entity / terminology traps.
+
+  glp1_weight_management:
+    condition: obesity
+    interventions: [semaglutide, tirzepatide, liraglutide]
+    why: >
+      Many recent trials with posted results, several doses per trial (entity = arm/dose),
+      percent vs absolute weight change (statistic type), different treatment-policy vs
+      on-treatment estimands (scope), and FDA reviews for new indications.
+
+  doac_atrial_fibrillation:
+    condition: atrial fibrillation
+    interventions: [apixaban, rivaroxaban, edoxaban, dabigatran]
+    why: >
+      Classic pivotal trials behind FDA approvals with detailed public FDA reviews, where the
+      regulator re-analysed data (e.g. different analysis sets / follow-up), so registry,
+      publication and FDA numbers can genuinely differ.
+
+# Filters applied to every space (all can be changed and re-run)
+filters:
+  overall_status: [COMPLETED]
+  phases: [PHASE3]          # pivotal trials; PHASE2/PHASE3 combos also count if listed here
+  min_enrollment: 300
+  require_posted_results: true
+  max_studies_per_space: 300
