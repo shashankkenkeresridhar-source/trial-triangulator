@@ -14,7 +14,9 @@ For a query:
      A query naming several of these keeps the INTERSECTION when it is non-empty
      ("empagliflozin trials in HFpEF" -> EMPEROR-Preserved, EMPERIAL-Preserved).
   3. Score chunks by how many of the target entities they mention (weighted by type), with a bonus for
-     chunks that carry an Evidence Frame for a target trial + outcome.
+     chunks that carry an Evidence Frame for a target trial + outcome. A chunk also counts as mentioning a
+     trial when its document is about that trial (`members`, P3d): registry results chunks never repeat the
+     trial's name, so text mentions alone missed exactly the chunks that hold the numbers.
 Each result carries its graph path, e.g. "empagliflozin -tested_in-> NCT03057951", shown in the UI.
 """
 from __future__ import annotations
@@ -73,7 +75,8 @@ class GraphRetriever:
         return {"entities": {k: sorted(v) for k, v in by_label.items() if v}, "target_trials": sorted(targets["TRIAL"]),
                 "targets": targets, "paths": paths[:20]}
 
-    def search(self, query: str, k: int = 10, allowed: set[int] | None = None) -> tuple[list[tuple[int, float]], dict]:
+    def search(self, query: str, k: int = 10, allowed: set[int] | None = None,
+               members=None) -> tuple[list[tuple[int, float]], dict]:
         info = self.analyse(query)
         targets = info["targets"]
         if not any(targets.values()):
@@ -81,6 +84,15 @@ class GraphRetriever:
         scores: dict[int, float] = defaultdict(float)
         for label, values in targets.items():
             if label not in TYPE_WEIGHT or not values:
+                continue
+            if label == "TRIAL":             # per trial: mentioned in the text OR document about it (counted once)
+                for t in values:
+                    hit = {r[0] for r in self.conn.execute(
+                        "SELECT DISTINCT chunk_id FROM entities WHERE label='TRIAL' AND canonical=?", (t,))}
+                    if members is not None:
+                        hit |= members(t)
+                    for cid in hit:
+                        scores[cid] += TYPE_WEIGHT["TRIAL"]
                 continue
             q = f"SELECT chunk_id, COUNT(DISTINCT canonical) FROM entities WHERE label=? AND canonical IN ({','.join('?' * len(values))}) GROUP BY chunk_id"
             for cid, n in self.conn.execute(q, (label, *values)):

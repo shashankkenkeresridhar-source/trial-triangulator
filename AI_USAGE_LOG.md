@@ -176,3 +176,22 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - Deliberately NOT fixed: the lay-language query (would be fitting one dev query). Kept as a documented failure for P9.
 
 **By me:** *[TO FILL IN: re-ran build_index --rebuild and compare_retrievers; what changed in examples.md]*
+
+---
+
+## P3d: Second review of real retrieval output (2026-12-14, 00:15)
+
+**What I asked**
+- Uploaded the new `results/p3_retrieval/examples.md` after P3c and asked for a review.
+
+**What the review found**
+- Worked: back-matter gone from all top 5; relational query now shows all 5 dapagliflozin trials; bge-small finds the EMPEROR-Preserved summary for the lay-language query.
+- Did not work: the EMPEROR-Preserved registry HR chunk still not in the top 5 (the publications have the same trial header and repeat the query words more often); the DAPA-HF vs DELIVER comparison was "covered" by FDA chunks naming both trials, so the router top 5 was 5 FDA chunks.
+- The AI's P3c synthetic test had passed because its data was too easy. The AI rebuilt the test so it fails without the fix (checked by switching the fixes off).
+
+**Fix (AI-written code, reviewed by me)**
+- Evidence Frame ranking added to the router (uses the P2 frames); trial-specific per-trial lists; graph counts document membership, not only text mentions.
+- Ingestion bug: registry frames were linked to the first chunk of a split outcome, not the chunk with the HR line. Fixed; needs a DB rebuild.
+- New failure-analysis script `scripts/explain_rank.py`.
+
+**By me:** *[TO FILL IN: result of the rebuild + explain_rank on the EMPEROR-Preserved query]*

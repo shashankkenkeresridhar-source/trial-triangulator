@@ -27,6 +27,17 @@ P3c (fixes found by reviewing the real P3 output on the 5 development queries):
     best fused chunk of EACH focus trial, then fills up by score. "Compare DAPA-HF and DELIVER" then always
     shows evidence from both trials.
   `hybrid` keeps none of the router-only parts, so router vs hybrid remains a clean ablation.
+
+P3d (second real run): the P3c header did NOT bring the EMPEROR-Preserved registry HR chunk into the top 5, and
+the DAPA-HF vs DELIVER comparison was "covered" by FDA chunks that mention both trials. Fixes:
+  * Evidence Frame ranking (router only): when focus trials are known and the query asks for a result
+    (a statistic word such as "hazard ratio", or a named outcome), the chunks that carry an Evidence Frame
+    of those trials form one more RRF list: matching outcome first, then primary/secondary as asked, then
+    registry > publication > FDA review. This uses the structured extraction from P2 instead of word overlap.
+  * Trial-specific lists: with 2+ focus trials, a chunk that belongs to several focus trials is left out of
+    the per-trial lists and the coverage step, so "evidence for DAPA-HF" must be about DAPA-HF alone.
+  * Graph: a chunk also counts as "about trial X" when its DOCUMENT is X's registry record (or a publication
+    about X), not only when its text names X. Registry results chunks never repeat the trial name.
 """
 from __future__ import annotations
 
@@ -47,6 +58,17 @@ from src.utils.config import resolve_path
 
 STRATEGIES = ["bm25", "bm25_expanded", "dense", "graph", "hybrid", "router"]
 EXPANSION_WEIGHT = 0.5
+STAT_RE = re.compile(r"hazard ratio|odds ratio|risk ratio|relative risk|rate ratio|win ratio|mean difference|"
+                     r"difference|effect|p[- ]value|confidence interval|\bresults?\b|\breduc|how (much|many)|number of",
+                     re.I)
+STAT_ABBR_RE = re.compile(r"\b(HR|OR|RR|CI)\b")   # case-sensitive: "or" in a sentence is not an odds ratio
+
+
+def asks_for_result(query: str) -> bool:
+    return bool(STAT_RE.search(query) or STAT_ABBR_RE.search(query))
+
+
+SOURCE_ORDER = {"registry": 0, "publication": 1, "fda": 2}
 TIMEPOINT_BOOST = 0.5          # +50 % fused score for chunks that mention the asked timepoint
 CANDIDATES = 50                # each retriever contributes its top-50 to the fusion
 
@@ -141,20 +163,58 @@ class RetrievalEngine:
             self._searchable = {c for c, _ in self.searchable_chunks()}
         return self._searchable
 
-    def trial_chunk_ids(self, nct: str) -> set[int]:
-        """Searchable chunks that belong to one trial: all chunks of documents linked ONLY to this trial
-        (or to it and one other), plus any chunk that names the trial (entities table, e.g. FDA reviews)."""
-        if nct not in self._trial_chunks:
+    def trial_doc_chunk_ids(self, nct: str) -> set[int]:
+        """Searchable chunks of documents about this trial: its registry record, publications about it (and at
+        most one other trial). FDA reviews are excluded (they cover several trials and other topics)."""
+        key = "doc:" + nct
+        if key not in self._trial_chunks:
             ids: set[int] = set()
-            for cid, trials in self.conn.execute(
-                    "SELECT c.chunk_id, d.trial_ids FROM chunks c JOIN documents d ON d.doc_id=c.doc_id"):
+            for cid, trials, stype in self.conn.execute(
+                    "SELECT c.chunk_id, d.trial_ids, d.source_type FROM chunks c JOIN documents d ON d.doc_id=c.doc_id"):
                 tl = [t for t in (trials or "").split(";") if t]
-                if nct in tl and len(tl) <= 2:
+                if nct in tl and len(tl) <= 2 and stype != "fda":
                     ids.add(cid)
-            ids |= {r[0] for r in self.conn.execute(
+            self._trial_chunks[key] = ids & self.searchable_ids()
+        return self._trial_chunks[key]
+
+    def trial_chunk_ids(self, nct: str) -> set[int]:
+        """trial_doc_chunk_ids + every chunk whose text names the trial (entities table, e.g. FDA reviews)."""
+        if nct not in self._trial_chunks:
+            ids = {r[0] for r in self.conn.execute(
                 "SELECT DISTINCT chunk_id FROM entities WHERE label='TRIAL' AND canonical=?", (nct,))}
-            self._trial_chunks[nct] = ids & self.searchable_ids()
+            self._trial_chunks[nct] = (ids & self.searchable_ids()) | self.trial_doc_chunk_ids(nct)
         return self._trial_chunks[nct]
+
+    def specific_chunk_ids(self, nct: str, focus: list[str]) -> set[int]:
+        """Chunks of `nct` that do NOT also belong to another focus trial (falls back to all of them if none)."""
+        ids = self.trial_chunk_ids(nct)
+        others = set().union(*(self.trial_chunk_ids(t) for t in focus if t != nct)) if len(focus) > 1 else set()
+        return (ids - others) or ids
+
+    def frame_ranking(self, query: str, focus: list[str], outcomes: list[str]) -> list[int]:
+        """Chunks carrying an Evidence Frame of the focus trials, best match first (see module docstring).
+        All chunks of the same registry outcome section are included (a long outcome is split into chunks,
+        and the statistical analysis line is in the last one)."""
+        q = query.lower()
+        want_type = "primary" if "primary" in q else ("secondary" if "secondary" in q else None)
+        rows = self.conn.execute(
+            f"SELECT f.chunk_id, f.outcome_canonical, f.outcome_type, f.source_type, c.doc_id, c.heading FROM frames f "
+            f"JOIN chunks c ON c.chunk_id=f.chunk_id WHERE f.trial_id IN ({','.join('?' * len(focus))})", focus).fetchall()
+        scored = {}
+        for cid, oc, otype, stype, doc_id, heading in rows:
+            key = (0 if (outcomes and oc in outcomes) else 1,
+                   0 if (want_type and otype == want_type) else 1,
+                   SOURCE_ORDER.get(stype, 3))
+            siblings = [cid]
+            if stype == "registry":
+                siblings = [r[0] for r in self.conn.execute(
+                    "SELECT chunk_id FROM chunks WHERE doc_id=? AND heading=? ORDER BY ord", (doc_id, heading))][::-1]
+            for i, sc in enumerate(siblings):
+                k = key + (i, sc)
+                if sc not in scored or k < scored[sc]:
+                    scored[sc] = k
+        ok = self.searchable_ids()
+        return [c for c, _ in sorted(scored.items(), key=lambda x: x[1]) if c in ok]
 
     # ------------------------------------------------------------------ query helpers
     def query_terms(self, query: str, expand: bool) -> tuple[list[tuple[str, float]], list[str]]:
@@ -209,7 +269,7 @@ class RetrievalEngine:
         elif strategy == "dense":
             res = self._results(self.dense.search(query, k) if self.dense else [], k)
         elif strategy == "graph":
-            ranked, ginfo = self.graph.search(query, k, allowed=self.searchable_ids())
+            ranked, ginfo = self.graph.search(query, k, allowed=self.searchable_ids(), members=self.trial_doc_chunk_ids)
             info["graph"] = {kk: v for kk, v in ginfo.items() if kk != "targets"}
             res = self._results(ranked, k)
         elif strategy in ("hybrid", "router"):
@@ -225,7 +285,7 @@ class RetrievalEngine:
         rankings = {"bm25": [c for c, _ in self.bm25.search(terms, CANDIDATES)]}
         if self.dense:
             rankings["dense"] = [c for c, _ in self.dense.search(query, CANDIDATES)]
-        g_ranked, ginfo = self.graph.search(query, CANDIDATES, allowed=self.searchable_ids())
+        g_ranked, ginfo = self.graph.search(query, CANDIDATES, allowed=self.searchable_ids(), members=self.trial_doc_chunk_ids)
         rankings["graph"] = [c for c, _ in g_ranked]
         info: dict = {"graph": {kk: v for kk, v in ginfo.items() if kk != "targets"}, "expansion_terms": added}
         if use_router:
@@ -239,12 +299,18 @@ class RetrievalEngine:
                 weights = dict(weights)
                 tw = self.rcfg["router"].get("trial_filter_weight", 0.5)
                 for t in focus:
-                    rankings[f"trial:{t}"] = [c for c, _ in self.bm25.search(terms, CANDIDATES, allowed=self.trial_chunk_ids(t))]
+                    rankings[f"trial:{t}"] = [c for c, _ in self.bm25.search(terms, CANDIDATES, allowed=self.specific_chunk_ids(t, focus))]
                     weights[f"trial:{t}"] = tw
                 info["router"]["focus_trials"] = focus
+                outcomes = ginfo.get("entities", {}).get("OUTCOME", [])
+                if asks_for_result(query) or outcomes:
+                    rankings["frames"] = self.frame_ranking(query, focus, outcomes)[:CANDIDATES]
+                    weights["frames"] = self.rcfg["router"].get("frame_weight", 0.5)
+                    info["router"]["frame_list"] = len(rankings["frames"])
         else:
             weights, temporal, focus = self.rcfg["router"]["weights"]["default"], None, []
         fused = rrf(rankings, weights, self.rcfg["rrf"]["k"])
+        self.last_rankings, self.last_weights = rankings, weights      # for scripts/explain_rank.py
         per: dict[int, dict] = {}
         if temporal is not None and temporal.is_temporal:
             meta = self._meta([c for c, _ in fused])
@@ -264,6 +330,7 @@ class RetrievalEngine:
             info["router"]["coverage"] = covered
             for cid, t in covered.items():
                 per.setdefault(cid, {})["coverage_for"] = t
+        self.last_fused = fused
         for name, ids in rankings.items():
             for rank, cid in enumerate(ids, start=1):
                 per.setdefault(cid, {}).setdefault("ranks", {})[name] = rank
@@ -280,7 +347,7 @@ class RetrievalEngine:
         """Put the best fused chunk of each focus trial first (in score order), then the rest by score."""
         first: dict[int, str] = {}
         for t in focus:
-            ids = self.trial_chunk_ids(t)
+            ids = self.specific_chunk_ids(t, focus)
             for cid, _ in fused:
                 if cid in ids and cid not in first:
                     first[cid] = t

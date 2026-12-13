@@ -82,6 +82,9 @@ Report: `results/p2_ingestion/report.md`.
 python -m scripts.build_index                # P3: BM25 + dense index for NEW chunks only
 python -m scripts.build_index --models all   # also the other embedding models (4G experiment)
 python -m scripts.compare_retrievers         # same queries through all 6 strategies -> results/p3_retrieval/examples.md
+python -m scripts.compare_retrievers --dense-models all          # + dense results of every built embedding model
+python -m scripts.explain_rank --query "..." --doc registry:NCT03057951 --heading "primary outcome"   # why a chunk ranks where it does
+python tests/test_p3c_retrieval.py           # retrieval regression test (invented data, no models needed)
 ```
 
 ## 5. Run the application

@@ -42,6 +42,19 @@ PROVENANCE_PRED = {"registry": "registered_as", "publication": "reported_in", "r
                    "upload": "mentioned_in"}
 
 
+def _frame_chunk(cands: list[tuple[int, str]], value) -> int | None:
+    """A long registry outcome is split over several chunks; link the frame to the chunk that holds its
+    statistical-analysis line (P3d fix: it used to be the first chunk, so citations pointed at the wrong text)."""
+    if not cands:
+        return None
+    stat = [(c, t) for c, t in cands if "Statistical analysis" in t]
+    if value is not None:
+        for c, t in stat:
+            if f"{value:g}" in t:
+                return c
+    return (stat or cands)[-1 if stat else 0][0]
+
+
 def safe_name(doc_id: str) -> str:
     return doc_id.replace(":", "__").replace("/", "_")
 
@@ -194,11 +207,12 @@ class Ingestor:
         # --- frames + relations ---
         frames = []
         if doc.source_type == "registry" and doc.structured:
-            heading_to_chunk = {}
+            by_heading: dict[str, list[tuple[int, str]]] = {}
             for cid, ch in zip(chunk_ids, chunks):
-                heading_to_chunk.setdefault(ch.heading, cid)
+                by_heading.setdefault(ch.heading, []).append((cid, ch.text))
             for fr in registry_frames(doc.structured, doc_id, self.tagger, registry_outcome_text):
-                fr.chunk_id = next((c for h, c in heading_to_chunk.items() if fr.outcome[:60] in h), None)
+                cands = next((v for h, v in by_heading.items() if fr.outcome[:60] in h), [])
+                fr.chunk_id = _frame_chunk(cands, fr.value)
                 frames.append(fr)
         else:
             for cid, x, d_e in zip(chunk_ids, texts, dict_ents):
