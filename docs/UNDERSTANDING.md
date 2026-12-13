@@ -57,3 +57,29 @@ Plain-English explanations of every component, for the demo and the professor's 
 1. **Why these three sources?** They are independent views of the same trial: what the sponsor reported to the registry, what was published, and what the regulator concluded. Differences between them are exactly what requirement 4E asks us to explain.
 2. **Why only open-access articles?** The brief requires a legally usable dataset; only open-licensed articles may be stored and processed.
 3. **How do you know the FDA review covers the trial?** At this step we don't; P1b searches the review text for the trial's NCT id or acronym.
+
+---
+
+## P1b: Building the corpus
+
+### What it does
+`python -m scripts.fetch_corpus` downloads the approved trials (`configs/corpus.yaml`):
+1. **Registry records** (ClinicalTrials.gov JSON). Before saving, it **deletes the fields that can hold personal data**: contact persons, investigators, site contacts, and the results point-of-contact.
+2. **Publications.** For each trial it takes the open-licensed PMC papers found in P1a, scores them, and keeps the best 2. Scoring prefers registry "RESULT" links, the trial name in the title, mentions of the primary outcome and hazard ratios, and CC BY over No-Derivatives licences. A paper shared by two trials is stored once and tagged with both.
+3. **FDA reviews.** It finds review PDFs (Integrated / Multidiscipline / Summary / Medical / Statistical review) in the FDA approval packages and extracts their text. It keeps a PDF only if the text mentions a corpus trial by NCT id, the sponsor's study number, or the trial name. Scanned PDFs without a text layer are excluded.
+4. It writes `data/manifest.csv` (URL, date, licence, SHA-256 per document), `data/DATASET_CARD.md` and `results/p1_corpus/corpus_report.md`.
+
+### Why this way
+- **Personal data** (brief Section 3): removed at the moment of storage, so it can never reach the index.
+- **FDA reviews name trials by the sponsor's study number** (e.g. "D169CE00001") more often than by NCT id, so we search for both.
+- **Case-sensitive names:** "DELIVER" and "DETERMINE" are also ordinary English words; trial names are written in capitals, so names are matched case-sensitively and ids case-insensitively.
+- **SHA-256 in the manifest:** anyone who re-downloads can prove they got byte-identical files (or see that a source was updated).
+
+### Weaknesses
+- A review that only refers to "the trial" or a different spelling is missed (false negative).
+- The publication score is a hand-made heuristic, not a learned model; the choice is shown in the report so a person can check it.
+
+### Likely questions
+1. **Why is raw data not in GitHub?** Licences (No-Derivatives, terms of use) and size. The manifest + scripts rebuild it, and the hashes prove it's the same data.
+2. **How do you know a FDA review belongs to a trial?** Its text contains the trial's NCT id, the sponsor's study number or the trial name; the counts are in the report and the manifest.
+3. **What personal data could there be in public trial data?** Names, phone numbers and emails of contact persons and investigators in the registry. We delete those fields before saving.

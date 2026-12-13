@@ -1,0 +1,49 @@
+# The approved corpus (student decision, 2026-12-13): SGLT2 inhibitors in heart failure.
+# Selected from results/p1_discovery/ (P1a). Changing this file + re-running
+# `python -m scripts.fetch_corpus` rebuilds the corpus.
+
+evidence_space: sglt2_heart_failure
+
+trials:
+  - {nct: NCT03057977, name: EMPEROR-Reduced,     drug: empagliflozin, population: "HF with reduced EF"}
+  - {nct: NCT03057951, name: EMPEROR-Preserved,   drug: empagliflozin, population: "HF with preserved EF"}
+  - {nct: NCT03619213, name: DELIVER,             drug: dapagliflozin, population: "HF with mildly reduced or preserved EF"}
+  - {nct: NCT04157751, name: EMPULSE,             drug: empagliflozin, population: "acute HF (hospitalised)"}
+  - {nct: NCT03877224, name: DETERMINE-Reduced,   drug: dapagliflozin, population: "HF with reduced EF"}
+  - {nct: NCT03877237, name: DETERMINE-Preserved, drug: dapagliflozin, population: "HF with preserved EF"}
+  - {nct: NCT03448406, name: EMPERIAL-Reduced,    drug: empagliflozin, population: "HF with reduced EF"}
+  - {nct: NCT03448419, name: EMPERIAL-Preserved,  drug: empagliflozin, population: "HF with preserved EF"}
+  # Added after P1b check: the pivotal dapagliflozin HFrEF trial (P1a search missed it; registry has results + 54 PubMed links)
+  - {nct: NCT03036124, name: DAPA-HF,             drug: dapagliflozin, population: "HF with reduced EF"}
+  # Deliberate gap: registry + FDA but no open-access publication -> demonstrates "Missing information" (4E)
+  - {nct: NCT04564742, name: DAPA-MI,             drug: dapagliflozin, population: "after acute myocardial infarction", role: missing_publication_example}
+
+# Checked and reported, NOT added automatically (student decides after seeing the report)
+check_only: []
+
+publications:
+  per_trial_max: 2               # cap: some trials have 10+ secondary papers
+  discovery_csv: results/p1_discovery/sglt2_heart_failure.csv
+
+fda:
+  # FDA approval-package files are named <application><submission><Type>.pdf. Clinical review types, in priority order:
+  review_file_markers: [IntegratedR, MultidisciplineR, SumR, MedR, StatR, CrossR, OtherR]
+  max_pdfs_per_drug: 12
+  max_pdf_megabytes: 60
+  min_chars_per_page: 200        # below this average the PDF is probably a scan without a text layer
+
+# Registry fields removed at ingestion because they can contain personal data (names, phone numbers, emails).
+registry_pii_paths:
+  - protocolSection.contactsLocationsModule.centralContacts
+  - protocolSection.contactsLocationsModule.overallOfficials
+  - protocolSection.contactsLocationsModule.locations[].contacts
+  - protocolSection.sponsorCollaboratorsModule.responsibleParty.investigatorFullName
+  - protocolSection.sponsorCollaboratorsModule.responsibleParty.investigatorTitle
+  - protocolSection.sponsorCollaboratorsModule.responsibleParty.investigatorAffiliation
+  - resultsSection.moreInfoModule.pointOfContact
+
+# Gaps checked by hand on the Drugs@FDA page for NDA 204629 (2026-12-13). Shown in the report and dataset card,
+# and used later as ground truth for "Missing information" answers.
+known_gaps:
+  - "EMPEROR-Reduced: FDA approved the HFrEF indication as NDA 204629 SUPPL-26 (Efficacy-New Indication, 08/18/2021), but Drugs@FDA lists no review document for that supplement (checked 2026-12-13), so there is no FDA review in the corpus."
+  - "DAPA-MI: no open-access publication linked from the registry (deliberate gap)."

@@ -31,7 +31,7 @@ Every requirement in brief Sections 4A–4G, 5 and 6 is mandatory. **The PDF ove
 ## Fixed decisions (change only with the student's approval)
 | Area | Decision |
 |---|---|
-| Corpus | 5–8 clinical trials (~15–24 documents), each with registry + PMC OA publication + Drugs@FDA review PDF. Trials proposed in P1, approved by the student. |
+| Corpus | SGLT2 inhibitors in heart failure (approved 2026-12-13): EMPEROR-Reduced, EMPEROR-Preserved, DELIVER, EMPULSE, DETERMINE-Reduced/-Preserved, EMPERIAL-Reduced/-Preserved + DAPA-MI (deliberate missing-publication case). ≤2 OA papers per trial. See `configs/corpus.yaml`. |
 | Sources / formats | ClinicalTrials.gov API v2 (JSON); PMC Open Access Subset via official NCBI services (JATS XML, licence per article); Drugs@FDA approval-package review PDFs. UI upload also accepts HTML/TXT. |
 | Central structure | Evidence Frame: `trial_id \| population/analysis_set \| intervention (arm/dose) \| comparator \| outcome \| timepoint/cutoff \| statistic_type \| value \| CI \| p \| unit \| source_ref (doc, section/page, char offsets)` |
 | Storage | SQLite (metadata, entities, relations, frames, claims) + files on disk + FAISS |
@@ -45,8 +45,8 @@ Every requirement in brief Sections 4A–4G, 5 and 6 is mandatory. **The PDF ove
 | Phase | Content | Status |
 |---|---|---|
 | P0 | Setup: venv, pinned deps, config, logging, CLAUDE.md, .gitignore, .env.example, check_env → results/hardware.json | done |
-| P0b | Data Lab setup: `scripts/setup_datalab.sh`, `requirements-linux.txt`, CUDA-aware check_env | built, awaiting student verification |
-| P1 | Propose 5–8 trials with all three sources → approval → fetch scripts, manifest.csv, DATASET_CARD.md | – |
+| P0b | Data Lab setup: `scripts/setup_datalab.sh`, `requirements-linux.txt`, CUDA-aware check_env | done (0 FAIL on A6000 node) |
+| P1 | P1a discovery done (SGLT2/HF chosen: 8 trials + DAPA-MI gap, `configs/corpus.yaml`); P1b `scripts/fetch_corpus.py` built, awaiting run | in progress |
 | P2 | Ingestion (4A) | – |
 | P3 | Retrieval (4B) + BM25 worked example | – |
 | P4+P5 | UI v1 + 50–52 test queries, ~15 dev queries, VERIFICATION_CHECKLIST.md | – |

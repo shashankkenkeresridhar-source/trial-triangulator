@@ -62,3 +62,24 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 
 **What was corrected**
 - Licence display changed to show the licence URL instead of only its type.
+
+---
+
+## P1 decision + P1b: corpus download (2026-12-13)
+
+**What I asked**
+- Reviewed the P1a table with the AI. Chose the SGLT2 / heart-failure space: 10 of 12 trials had all three source types, the FDA reviews are recent text PDFs, and the space contains natural scope/entity/statistic differences. Approved 8 trials + DAPA-MI as a deliberate "missing publication" case, with a maximum of 2 papers per trial.
+- Asked for a download script that strips personal data and confirms each FDA review mentions the trial.
+
+**What the AI generated**
+- `configs/corpus.yaml`, `scripts/fetch_corpus.py` (registry download + PII removal, publication scoring, FDA review discovery + text matching, manifest, dataset card, corpus report).
+
+**How it was verified**
+- By the AI: a simulated end-to-end run (fake records containing names/emails/phones; shared paper; FDA table-of-contents page; generated PDFs) confirmed that the PII was removed, the shared paper was stored once, and the review was matched via the sponsor study number while lowercase "deliver" was ignored.
+- By me: *[TO FILL IN: corpus_report.md checked; spot-checked 2 registry JSON files for leftover personal data]*
+
+**What was corrected**
+- Trial-name matching changed to case-sensitive after the AI noticed that DELIVER and DETERMINE are ordinary English words.
+- First real run (2026-12-13 21:05): 20 documents, but only 1 FDA review matched (DELIVER). Diagnosis with the AI: the script had selected the OLDEST review documents (openFDA document dates are posting dates, not approval dates) and included combination products (empagliflozin + metformin). Fix: single-ingredient applications only, efficacy supplements first, newest first, cap raised to 12 PDFs per drug; every considered submission is listed in the report.
+- The first run showed that DAPA-HF (NCT03036124), the pivotal dapagliflozin trial, has posted results and 54 PubMed links but was missed by the P1a search. Added to the corpus; its open-access papers are now discovered directly from its registry record.
+- Second run: DAPA-HF and DELIVER reached 3/3 (dapagliflozin reviews SUPPL-20 and SUPPL-26 matched via NCT id, sponsor study id and name). Empagliflozin still 0 matches. The AI checked the Drugs@FDA page for NDA 204629: the HFpEF supplement (SUPPL-33, 02/24/2022) has a review PDF, which our run had downloaded but not matched, so the text matching was at fault; the HFrEF supplement (SUPPL-26, 08/18/2021) has no published review at all. Fix: PDF text is normalised before matching (Unicode dashes, soft hyphens, names and study ids broken over lines), excluded PDFs now show diagnostic counts, and the EMPEROR-Reduced gap is recorded as a verified "known gap" in `configs/corpus.yaml`, the report and the dataset card.
