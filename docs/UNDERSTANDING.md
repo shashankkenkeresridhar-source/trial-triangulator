@@ -244,6 +244,13 @@ Reviewed `results/p3_retrieval/examples.md` (5 development queries, real corpus)
   - **Fix:** both config files corrected; `scripts/check_trial_names.py` compares every id with the registry record's acronym and titles, and `build_corpus_db` refuses to build if any id/name pair disagrees. The two generated reports (DATASET_CARD.md, corpus_report.md) are corrected with `--fix-reports`.
   - **Lesson for the report:** hand-written mappings are data too and need the same validation as extracted data. The check now runs automatically.
 
+### P3f: what the rebuild report showed (2026-12-14)
+- **Check passed:** all 10 trial ids match their registry titles; DATASET_CARD and corpus_report corrected (4 lines each). 24 documents in 40 s; 1068 searchable chunks (72 back-matter chunks no longer searchable). The registry primary-outcome table is unchanged and correct, now under the right names (e.g. EMPERIAL-Reduced = NCT03448419, 6MWD median difference −4.0 m (−16 to 6)).
+- **Cross-trial "duplicates" were hiding evidence.** The report listed DETERMINE-Reduced arm text as an exact duplicate of DETERMINE-Preserved, and the EMPERIAL-Reduced planned-outcome chunk as a near-duplicate (0.85) of EMPERIAL-Preserved. Marking them as duplicates removed them from search, so a question about EMPERIAL-Reduced's planned outcome could only find EMPERIAL-Preserved's chunk: correct-looking text, wrong trial. **New rule:** a chunk is a duplicate only if both documents share at least one trial. Twin-trial copies are still detected and listed in the report ("cross-trial twins"), but stay searchable. FDA s026 repeating the s020 label text is still a duplicate (both are about DAPA-HF).
+- **Back-matter still produced relations.** Report example: (DAPA-HF, mentions_drug, empagliflozin) from a disclosure sentence about the EMPEROR-Reduced committee. The back-matter rule now lives in `src/ingest/backmatter.py` and ingestion extracts no entities, frames or relations from those chunks.
+- **Classifier shortcut, again:** "dapa xnumx" was a top registry feature: registry arm labels write "Dapa 10 mg", which the masking missed. "Dapa" and "Empa" are now drug synonyms (case-sensitive), so they are tagged and masked.
+- Cosmetic: the report printed `np.str_('discussion')`; fixed.
+
 **P3c questions**
 - **Why not just filter to the named trial?** A hard filter loses evidence that names the trial in another way (an FDA review table). A per-trial ranking inside RRF boosts the trial's chunks without removing the rest.
 - **Why is the coverage guarantee only for relational / multi-hop?** Those questions are about several trials by definition. For a single-trial question it would change nothing.
@@ -252,3 +259,6 @@ Reviewed `results/p3_retrieval/examples.md` (5 development queries, real corpus)
 **P3d questions**
 - **Isn't "registry first" a bias?** Yes, a stated one. The registry result covers the full randomised population and is the sponsor's structured submission; secondary publications are often subgroup analyses. For a question about "the primary outcome HR", that is the right default. For a subgroup question, the outcome/subgroup words still pull the publication chunks up through BM25 and dense.
 - **Why was the frame linked to the wrong chunk?** The pipeline took the first chunk whose heading matched the outcome title. A long outcome is split into several chunks with the same heading, and the HR is in the last one. It's now matched by the statistical-analysis line and the value.
+
+**P3f question**
+- **Isn't keeping cross-trial duplicates against "index once"?** "Index once" is about the same evidence appearing twice. A sentence in the EMPERIAL-Reduced record and the same sentence in the EMPERIAL-Preserved record are statements about two different trials. Detection still finds them (and the report lists them); only the decision to hide one changed.

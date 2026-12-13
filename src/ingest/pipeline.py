@@ -31,6 +31,7 @@ from src.ingest.chunking import build_full_text, chunk_document
 from src.ingest.classify import weak_section_label
 from src.ingest.dedup import NearDupIndex, exact_hash
 from src.ingest.entities import DictionaryTagger, SpacyTagger, canonical_outcome, sentences
+from src.ingest.backmatter import is_backmatter
 from src.ingest.frames import registry_frames, text_frames
 from src.ingest.loaders import Document, _dig, load_any, load_jats, load_pdf, load_registry, registry_outcome_text
 from src.storage.db import connect, delete_document, doc_exists_by_hash
@@ -78,6 +79,15 @@ class Ingestor:
         self.doctype_model = self._load_model("ingest_doc_type.joblib")
 
     # ---------------------------------------------------------------- helpers
+    def _shares_trial(self, other_chunk_id: int, my_trials: list[str]) -> bool:
+        """True if the other chunk's document is about at least one of the same trials (or either side has no trial
+        link, e.g. an upload before trial detection). Only then is the other chunk a real duplicate."""
+        row = self.conn.execute("SELECT d.trial_ids FROM chunks c JOIN documents d ON d.doc_id=c.doc_id WHERE c.chunk_id=?",
+                                (other_chunk_id,)).fetchone()
+        theirs = {t for t in ((row[0] if row else "") or "").split(";") if t}
+        mine = set(my_trials or [])
+        return not theirs or not mine or bool(theirs & mine)
+
     def _sponsor_ids(self) -> dict[str, list[str]]:
         """Sponsor study numbers from registry documents already in the database -> extra TRIAL synonyms."""
         out: dict[str, list[str]] = {}
@@ -153,7 +163,7 @@ class Ingestor:
                 (doc_id, sp.ord, sp.heading, weak_section_label(sp.heading, sp.kind_hint), sp.page_start, sp.page_end,
                  sp.char_start, sp.char_end))
             section_ids[sp.ord] = cur.lastrowid
-        chunk_ids, n_exact, n_near, dup_ids = [], 0, 0, set()
+        chunk_ids, n_exact, n_near, n_twin, dup_ids = [], 0, 0, 0, set()
         for ch in chunks:
             h = exact_hash(ch.text)
             cur = self.conn.execute(
@@ -165,6 +175,13 @@ class Ingestor:
             chunk_ids.append(cid)
             twin = self.conn.execute("SELECT chunk_id FROM chunks WHERE chunk_hash=? AND chunk_id<? ORDER BY chunk_id LIMIT 1",
                                      (h, cid)).fetchone()
+            if twin and not self._shares_trial(twin[0], doc.trial_ids):
+                # P3f: same text in the record of a DIFFERENT trial (twin trials such as DETERMINE-Reduced/-Preserved
+                # share arm descriptions) is detected and reported, but stays searchable: it is evidence about
+                # another trial, so hiding it would hide that trial's evidence.
+                self.conn.execute("UPDATE chunks SET duplicate_kind=? WHERE chunk_id=?", (f"twin_exact:{twin[0]}", cid))
+                twin = None
+                n_twin += 1
             if twin:
                 self.conn.execute("UPDATE chunks SET duplicate_of=?, duplicate_kind='exact' WHERE chunk_id=?", (twin[0], cid))
                 n_exact += 1
@@ -172,6 +189,10 @@ class Ingestor:
                 continue
             near, jac, blob = self.neardup.check_and_add(cid, ch.text)
             self.conn.execute("UPDATE chunks SET minhash=? WHERE chunk_id=?", (blob, cid))
+            if near is not None and not self._shares_trial(near, doc.trial_ids):
+                self.conn.execute("UPDATE chunks SET duplicate_kind=? WHERE chunk_id=?", (f"twin_near:{jac:.2f}:{near}", cid))
+                near = None
+                n_twin += 1
             if near is not None:
                 self.conn.execute("UPDATE chunks SET duplicate_of=?, duplicate_kind=? WHERE chunk_id=?",
                                   (near, f"near:{jac:.2f}", cid))
@@ -191,9 +212,12 @@ class Ingestor:
                               (label, float(proba.max()), doc_id))
         t = lap("classify", t)
 
-        # --- entities ---
-        dict_ents = [self.tagger.tag(x) for x in texts]
+        # --- entities (none from back-matter: disclosures, funding, ...; P3f) ---
+        backmatter = [is_backmatter(c.heading, c.text) for c in chunks]
+        dict_ents = [[] if bm else self.tagger.tag(x) for x, bm in zip(texts, backmatter)]
         spacy_ents = self.spacy.tag_many(texts) if texts else []
+        spacy_ents = [[] if bm else e for e, bm in zip(spacy_ents, backmatter)]
+        skip_ids = dup_ids | {cid for cid, bm in zip(chunk_ids, backmatter) if bm}
         if not doc.trial_ids:          # uploads: link to trials mentioned most often
             counts = Counter(e.canonical for ents in dict_ents for e in ents if e.label == "TRIAL")
             doc.trial_ids = [k for k, _ in counts.most_common(3)]
@@ -216,7 +240,7 @@ class Ingestor:
                 frames.append(fr)
         else:
             for cid, x, d_e in zip(chunk_ids, texts, dict_ents):
-                if cid in dup_ids:          # index once: a duplicate chunk adds no new evidence
+                if cid in skip_ids:         # index once (duplicates) and no evidence from back-matter
                     continue
                 for fr in text_frames(x, d_e, doc_id, doc.source_type, doc.trial_ids, self.tagger):
                     fr.chunk_id = cid
@@ -225,7 +249,7 @@ class Ingestor:
             cols = list(frames[0].row().keys())
             self.conn.executemany(f"INSERT INTO frames ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
                                   [tuple(f.row().values()) for f in frames])
-        rels = self._relations(doc, chunk_ids, texts, dict_ents, frames, dup_ids)
+        rels = self._relations(doc, chunk_ids, texts, dict_ents, frames, skip_ids)
         self.conn.executemany("INSERT INTO relations (subj, pred, obj, doc_id, chunk_id, evidence, method) VALUES (?,?,?,?,?,?,?)", rels)
         t = lap("frames_relations", t)
 
@@ -238,6 +262,7 @@ class Ingestor:
             self.tagger = DictionaryTagger(self._sponsor_ids())
         return {"doc_id": doc_id, "status": "ok", "source_type": doc.source_type, "file_format": doc.file_format,
                 "sections": len(spans), "chunks": len(chunks), "exact_dup_chunks": n_exact, "near_dup_chunks": n_near,
+                "twin_trial_chunks": n_twin,
                 "entities": len(rows), "frames": len(frames), "relations": len(rels), "trial_ids": doc.trial_ids,
                 "meta": doc.meta, "seconds": total, "timings": timings}
 

@@ -81,7 +81,7 @@ def train_classifiers(ing: Ingestor, seed: int) -> dict:
                                "accuracy_vs_weak_labels": round(cv["accuracy"], 4), "macro_f1": round(cv["macro_f1"], 4),
                                "excluded_from_cv": cv["excluded_classes"],
                                "report": cv["report"], "label_distribution": dict(Counter(s_labels)),
-                               "predicted_for_unlabelled": dict(Counter(unlabeled)), "top_features": top_features(model)}
+                               "predicted_for_unlabelled": {str(k): v for k, v in Counter(unlabeled).items()}, "top_features": top_features(model)}
     conn.commit()
     return out
 
@@ -190,6 +190,9 @@ def write_report(ing: Ingestor, metrics: dict, results: list[dict], config: dict
                "FROM chunks c JOIN chunks o ON o.chunk_id=c.duplicate_of ORDER BY (c.doc_id = o.doc_id), c.chunk_id LIMIT 3"):
         L += [f"- chunk {r['chunk_id']} ({r['doc_id']}) is **{r['duplicate_kind']}** duplicate of chunk {r['oid']} ({r['odoc']})",
               f"  - this: \"{r['text'][:160]}...\"", f"  - first: \"{r['otext'][:160]}...\""]
+    twins = q("SELECT c.chunk_id, c.doc_id, c.duplicate_kind FROM chunks c WHERE c.duplicate_kind LIKE 'twin%' ORDER BY c.chunk_id")
+    L += ["", f"Cross-trial twins (same text in records of DIFFERENT trials; detected, but kept searchable): {len(twins)}"]
+    L += [f"- chunk {r['chunk_id']} ({r['doc_id']}): {r['duplicate_kind']}" for r in twins[:5]]
     L += ["", "## Entities", "", "| label | mentions | top canonical values |", "|---|---|---|"]
     for r in q("SELECT label, COUNT(*) n FROM entities GROUP BY label ORDER BY n DESC"):
         top = q("SELECT canonical, COUNT(*) n FROM entities WHERE label=? GROUP BY canonical ORDER BY n DESC LIMIT 5", r["label"])

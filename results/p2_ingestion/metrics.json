@@ -1,20 +1,20 @@
 {
-  "run": "2026-12-13T23:00:38",
+  "run": "2026-12-13T23:07:02",
   "config_hash": "cec2cc99d5",
   "chunk_size_tokens": 256,
   "chunk_overlap_tokens": 32,
   "documents_processed_this_run": 24,
   "documents_skipped_unchanged": 0,
-  "ingest_seconds_this_run": 40.3,
+  "ingest_seconds_this_run": 39.98,
   "classifiers": {
     "doc_type": {
       "chunks": 1191,
       "documents": 24,
       "cv_folds": 2,
-      "chunk_accuracy": 0.9118,
-      "chunk_macro_f1": 0.9142,
+      "chunk_accuracy": 0.9127,
+      "chunk_macro_f1": 0.9144,
       "document_accuracy_majority_vote": 1.0,
-      "report": "                   precision    recall  f1-score   support\n\n      publication       0.88      0.90      0.89       384\n         registry       0.95      0.93      0.94       217\nregulatory_review       0.92      0.92      0.92       590\n\n         accuracy                           0.91      1191\n        macro avg       0.92      0.91      0.91      1191\n     weighted avg       0.91      0.91      0.91      1191\n",
+      "report": "                   precision    recall  f1-score   support\n\n      publication       0.88      0.89      0.89       384\n         registry       0.94      0.93      0.93       217\nregulatory_review       0.92      0.92      0.92       590\n\n         accuracy                           0.91      1191\n        macro avg       0.92      0.91      0.91      1191\n     weighted avg       0.91      0.91      0.91      1191\n",
       "excluded_from_cv": [],
       "top_features": {
         "publication": [
@@ -22,10 +22,10 @@
           "figure",
           "trials",
           "outcomes",
-          "iron",
           "cardiovascular death",
+          "iron",
           "et xnumx",
-          "supplementary"
+          "xnumx xnumx"
         ],
         "registry": [
           "xentityx xnumx",
@@ -35,15 +35,15 @@
           "participants",
           "time frame",
           "frame",
-          "dapa xnumx"
+          "participants xentityx"
         ],
         "regulatory_review": [
           "snda",
           "snda xnumx",
+          "xentityx xentityx",
           "review",
           "none",
           "cv",
-          "xentityx xentityx",
           "dose",
           "cv death"
         ]
@@ -75,9 +75,9 @@
       },
       "predicted_for_unlabelled": {
         "discussion": 122,
-        "methods": 106,
-        "background": 37,
-        "efficacy_results": 85,
+        "methods": 105,
+        "background": 36,
+        "efficacy_results": 87,
         "safety": 78,
         "population": 5
       },
@@ -123,13 +123,13 @@
           "protocol"
         ],
         "population": [
-          "overall study",
           "total xnumx",
+          "overall study",
+          "completed xentityx",
           "xnumx total",
+          "xentityx xnumx",
           "prior",
           "completed",
-          "xnumx overall",
-          "xentityx xnumx",
           "prior to"
         ],
         "safety": [

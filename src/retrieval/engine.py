@@ -46,6 +46,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from src.ingest.backmatter import is_backmatter  # noqa: F401  (re-exported for tests)
 from src.ingest.entities import DictionaryTagger, load_terms
 from src.retrieval.bm25 import BM25
 from src.retrieval.dense import DenseIndex, Encoder, model_slug
@@ -71,19 +72,6 @@ def asks_for_result(query: str) -> bool:
 SOURCE_ORDER = {"registry": 0, "publication": 1, "fda": 2}
 TIMEPOINT_BOOST = 0.5          # +50 % fused score for chunks that mention the asked timepoint
 CANDIDATES = 50                # each retriever contributes its top-50 to the fusion
-
-# Back-matter headings that never answer an evidence question (matched against the full heading path).
-BACKMATTER_RE = re.compile(
-    r"disclosure|conflicts? of interest|competing interests?|sources? of funding|(^|>\s*)funding\s*$|acknowledg|"
-    r"author contributions?|\bcontributors\b|article information|data (sharing|availability)|"
-    r"approach to the review|review team|signatures?\b|table of contents|list of (figures|tables)|"
-    r"corresponding author|affiliations", re.I)
-TOC_LEADER_RE = re.compile(r"\.{5,}\s*\d{1,3}\b")      # "Figure 4 Subgroup Analysis ........ 37"
-
-
-def is_backmatter(heading: str, text: str) -> bool:
-    return bool(BACKMATTER_RE.search(heading or "")) or len(TOC_LEADER_RE.findall(text or "")) >= 3
-
 
 @dataclass
 class Result:

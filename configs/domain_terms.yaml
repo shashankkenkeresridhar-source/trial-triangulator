@@ -21,8 +21,8 @@ trials:   # canonical = registry NCT id; synonyms = names and sponsor study numb
   NCT04564742: [DAPA-MI]
 
 drugs:
-  empagliflozin: [empagliflozin, Jardiance, BI 10773]
-  dapagliflozin: [dapagliflozin, Farxiga, Forxiga]
+  empagliflozin: [empagliflozin, Jardiance, BI 10773, Empa]   # 'Empa'/'Dapa': registry arm labels ('Dapa 10 mg'); case-sensitive (<= 5 chars)
+  dapagliflozin: [dapagliflozin, Farxiga, Forxiga, Dapa]
   placebo: [placebo]
   sglt2_inhibitor: [SGLT2 inhibitor, SGLT2 inhibitors, sodium-glucose cotransporter 2 inhibitor, sodium-glucose cotransporter-2 inhibitor, SGLT2i]
 

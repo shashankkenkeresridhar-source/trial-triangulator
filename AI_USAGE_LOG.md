@@ -213,3 +213,23 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - Both configs corrected. New `scripts/check_trial_names.py` checks every id against its registry acronym/titles; `build_corpus_db` refuses to build on a mismatch. `--fix-reports` corrects DATASET_CARD.md and corpus_report.md.
 
 **By me:** *[TO FILL IN: check_trial_names output (all ok?), rebuild done]*
+
+---
+
+## P3f: Review of the P3e rebuild report (2026-12-14, 00:15)
+
+**What I asked**
+- Sent screenshots of check_trial_names (10/10 ok), the ingestion report and build_index.
+
+**What the review found**
+- The swap fix worked; outcome table correct under the right names.
+- Twin trials' identical registry text (DETERMINE arms, EMPERIAL planned outcomes) was marked as duplicate and hidden from search, so a question about one trial could only find its twin's chunk.
+- A disclosure sentence still produced a relation (DAPA-HF, mentions_drug, empagliflozin): back-matter was excluded from search but not from extraction.
+- Document classifier used "dapa" (registry arm label) as a shortcut feature.
+
+**Fix (AI-written, reviewed by me)**
+- Duplicate only if both documents share a trial; cross-trial twins are reported but stay searchable.
+- `src/ingest/backmatter.py` shared by ingestion and retrieval; no entities/frames/relations from back-matter.
+- "Dapa"/"Empa" added as case-sensitive drug synonyms. Report prints plain labels.
+
+**By me:** *[TO FILL IN: twin count in the new report; relation examples checked]*

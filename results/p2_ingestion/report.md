@@ -1,15 +1,15 @@
 # P2 ingestion report
 
-Run 2026-12-13T23:00:38 · config hash cec2cc99d5 · chunk size 256 / overlap 32 tokens
+Run 2026-12-13T23:07:02 · config hash cec2cc99d5 · chunk size 256 / overlap 32 tokens
 
-This run: 24 documents ingested, 0 unchanged documents skipped (hash check), 40.3 s.
+This run: 24 documents ingested, 0 unchanged documents skipped (hash check), 39.98 s.
 
 ## Corpus by format
 
 | source type | format | documents | sections | chunks | exact-dup chunks | near-dup chunks |
 |---|---|---|---|---|---|---|
 | publication | xml | 12 | 235 | 384 | 2 | 0 |
-| registry | json | 10 | 158 | 217 | 2 | 2 |
+| registry | json | 10 | 158 | 217 | 0 | 0 |
 | regulatory_review | pdf | 2 | 288 | 590 | 31 | 14 |
 
 ## PDF text extraction
@@ -21,13 +21,13 @@ This run: 24 documents ingested, 0 unchanged documents skipped (hash check), 40.
 
 ## Document-type classifier (TF-IDF + Logistic Regression)
 
-Grouped 2-fold CV (whole documents held out): chunk accuracy **0.9118**, macro-F1 0.9142, document accuracy by majority vote **1.0** (24 documents).
+Grouped 2-fold CV (whole documents held out): chunk accuracy **0.9127**, macro-F1 0.9144, document accuracy by majority vote **1.0** (24 documents).
 
 ```
                    precision    recall  f1-score   support
 
-      publication       0.88      0.90      0.89       384
-         registry       0.95      0.93      0.94       217
+      publication       0.88      0.89      0.89       384
+         registry       0.94      0.93      0.93       217
 regulatory_review       0.92      0.92      0.92       590
 
          accuracy                           0.91      1191
@@ -35,14 +35,14 @@ regulatory_review       0.92      0.92      0.92       590
      weighted avg       0.91      0.91      0.91      1191
 
 ```
-Most indicative n-grams: **publication**: and, figure, trials, outcomes, iron, cardiovascular death, et xnumx, supplementary; **registry**: xentityx xnumx, mg xentityx, xnumx mg, mg, participants, time frame, frame, dapa xnumx; **regulatory_review**: snda, snda xnumx, review, none, cv, xentityx xentityx, dose, cv death
+Most indicative n-grams: **publication**: and, figure, trials, outcomes, cardiovascular death, iron, et xnumx, xnumx xnumx; **registry**: xentityx xnumx, mg xentityx, xnumx mg, mg, participants, time frame, frame, participants xentityx; **regulatory_review**: snda, snda xnumx, xentityx xentityx, review, none, cv, dose, cv death
 
 ## Section-type classifier (weak labels from headings)
 
 Weak-label coverage: 0.6364 of chunks (758). Grouped 3-fold CV accuracy against the WEAK labels: **0.8285**, macro-F1 0.8078. These numbers measure agreement with the heading rules, not human-verified truth.
 
 Weak label distribution: {'background': 63, 'methods': 148, 'population': 60, 'efficacy_results': 254, 'safety': 98, 'discussion': 135}
-Predicted types for chunks without a weak label: {np.str_('discussion'): 122, np.str_('methods'): 106, np.str_('background'): 37, np.str_('efficacy_results'): 85, np.str_('safety'): 78, np.str_('population'): 5}
+Predicted types for chunks without a weak label: {'discussion': 122, 'methods': 105, 'background': 36, 'efficacy_results': 87, 'safety': 78, 'population': 5}
 
 ```
                   precision    recall  f1-score   support
@@ -62,36 +62,42 @@ efficacy_results       0.94      0.87      0.90       254
 
 ## Duplicate examples
 
-- chunk 113 (registry:NCT03877237) is **exact** duplicate of chunk 93 (registry:NCT03877224)
-  - this: "Arm: Dapagliflozin (EXPERIMENTAL): Green, diamond shaped, film coated tablets 10 mg administered orally, once daily
-Arm: Placebo (PLACEBO_COMPARATOR): Green, di..."
-  - first: "Arm: Dapagliflozin (EXPERIMENTAL): Green, diamond shaped, film coated tablets 10 mg administered orally, once daily
-Arm: Placebo (PLACEBO_COMPARATOR): Green, di..."
-- chunk 130 (registry:NCT03877237) is **exact** duplicate of chunk 111 (registry:NCT03877224)
-  - this: "In this study, a subset of participants received wearable activity monitors to wear at home for 3 periods of 7 days. Data collection from the wearable device wa..."
-  - first: "In this study, a subset of participants received wearable activity monitors to wear at home for 3 periods of 7 days. Data collection from the wearable device wa..."
-- chunk 160 (registry:NCT03448419) is **near:0.85** duplicate of chunk 133 (registry:NCT03448406)
-  - this: "Primary outcome: Change From Baseline to Week 12 in Exercise Capacity as Measured by the 6-Minutes-Walking-Test (6MWT) Distance. Time frame: At baseline and at ..."
-  - first: "Primary outcome: Change From Baseline to Week 12 in Exercise Capacity as Measured by the Distance Walked in 6 Minutes in Standardised Conditions (6MWTD). Time f..."
+- chunk 283 (publication:PMC8599078) is **exact** duplicate of chunk 247 (publication:PMC8599073)
+  - this: "Supplementary material is available at European Heart Journal online...."
+  - first: "Supplementary material is available at European Heart Journal online...."
+- chunk 568 (publication:PMC10212584) is **exact** duplicate of chunk 527 (publication:PMC9508991)
+  - this: "URL: https://www.clinicaltrials.gov ; Unique identifier: NCT03036124 ...."
+  - first: "URL: https://www.clinicaltrials.gov ; Unique identifier: NCT03036124 ...."
+- chunk 886 (fda:202293Orig1s020) is **exact** duplicate of chunk 611 (fda:202293Orig1s026)
+  - this: "Secretagogues
+5.5 Necrotizing Fasciitis of the Perineum (Fournier’s Gangrene)..."
+  - first: "Secretagogues
+5.5 Necrotizing Fasciitis of the Perineum (Fournier’s Gangrene)..."
+
+Cross-trial twins (same text in records of DIFFERENT trials; detected, but kept searchable): 4
+- chunk 113 (registry:NCT03877237): twin_near:1.00:93
+- chunk 130 (registry:NCT03877237): twin_near:1.00:111
+- chunk 160 (registry:NCT03448419): twin_near:0.85:133
+- chunk 164 (registry:NCT03448419): twin_near:0.90:137
 
 ## Entities
 
 | label | mentions | top canonical values |
 |---|---|---|
-| DRUG | 4782 | dapagliflozin (2028), placebo (1776), empagliflozin (878), sglt2_inhibitor (100) |
-| OUTCOME | 2570 | cv_death (398), hhf (379), egfr (310), kccq_tss (300), kccq (272) |
-| PERCENT | 2376 | 95% (479), 40% (89), 60% (57), 1% (55), 0.2% (54) |
-| DATE | 1859 | week 12 (147), 8 months (112), week 16 (82), daily (64), years (51) |
-| POPULATION | 788 | type2_diabetes (302), hfref (227), hfpef (164), post_mi (58), acute_hf (33) |
-| TRIAL | 722 | NCT03036124 (265), NCT03619213 (226), NCT03057977 (63), NCT03057951 (40), NCT04157751 (29) |
-| ANALYSIS_SET | 305 | itt (191), safety_set (72), on_treatment (42) |
+| DRUG | 5206 | dapagliflozin (2460), placebo (1770), empagliflozin (876), sglt2_inhibitor (100) |
+| OUTCOME | 2526 | cv_death (380), hhf (370), egfr (308), kccq_tss (297), kccq (269) |
+| PERCENT | 2360 | 95% (479), 40% (87), 1% (55), 0.1% (52), 0.2% (52) |
+| DATE | 1836 | week 12 (147), 8 months (106), week 16 (82), daily (64), years (51) |
+| POPULATION | 776 | type2_diabetes (300), hfref (222), hfpef (159), post_mi (58), acute_hf (33) |
+| TRIAL | 598 | NCT03036124 (206), NCT03619213 (173), NCT03057977 (57), NCT03057951 (37), NCT04157751 (26) |
+| ANALYSIS_SET | 239 | itt (163), safety_set (42), on_treatment (34) |
 
 ## Relations
 
 | predicate | count |
 |---|---|
 | reports_effect_on | 68 |
-| mentions_drug | 62 |
+| mentions_drug | 59 |
 | has_secondary_outcome | 51 |
 | reported_in | 14 |
 | has_primary_outcome | 14 |
@@ -104,13 +110,12 @@ Arm: Placebo (PLACEBO_COMPARATOR): Green, di..."
 
 Five examples (check them against the source):
 
-- (NCT03036124, **mentions_drug**, empagliflozin) · publication:PMC8763045 · "He is a member of the scientific excellence committee of the EMPEROR-Reduced trial (Empagliflozin Outcome Trial in Patients with Chronic Hea"
+- (NCT03057951, **sponsored_by**, Boehringer Ingelheim) · registry:NCT03057951 · "Boehringer Ingelheim"
+- (NCT03619213, **reports_effect_on**, cv_death_or_worsening_hf) · publication:PMC9800271 · "Results were consistent after adjustment for age, sex and geographical region (adjusted HR = 0.99, 95% CI = 0.85-1.15, P = 0.92)."
+- (NCT03057977, **reports_effect_on**, all_cause_death) · registry:NCT03057977 · "Outcome measure (secondary): Time to All-cause Mortality
+Time frame: From randomisation until completion of the planned treatment period, up"
 - (empagliflozin, **tested_in**, NCT03448419) · registry:NCT03448419 · "Empagliflozin"
-- (NCT03057977, **has_secondary_outcome**, egfr) · registry:NCT03057977 · "Time to First Event in Composite Renal Endpoint: Chronic Dialysis, Renal Transplant or Sustained Reduction of eGFR(CKD-EPI)cr"
-- (NCT03448419, **reports_effect_on**, kccq_tss) · registry:NCT03448419 · "Outcome measure (secondary): Change From Baseline to Week 12 in Kansas City Cardiomyopathy Questionnaire (KCCQ) Total Symptom Score (TSS)
-Ti"
-- (NCT03619213, **reports_effect_on**, kccq_tss) · registry:NCT03619213 · "Outcome measure (secondary): Change From Baseline in the KCCQ Total Symptom Score at 8 Months
-Time frame: Baseline and 8 months or death bef"
+- (NCT03448406, **mentions_drug**, empagliflozin) · publication:PMC6774309 · "EMPERIAL-Preserved and EMPERIAL-Reduced are randomised, placebo-controlled trials designed to investigate the effects of empagliflozin on ex"
 
 ## Evidence Frames
 
@@ -124,19 +129,19 @@ Time frame: Baseline and 8 months or death bef"
 
 Five registry_structured frames:
 
-- NCT03036124 · cv_death_or_hhf · hazard_ratio 0.75 (0.65–0.85) p <0.0001 · pop – · set – · time Up to 27.8 months. · registry:NCT03036124
-- NCT03057951 · cv_death_or_hhf · hazard_ratio 0.79 (0.69–0.9) p 0.0003 · pop – · set Randomised Set (RS), including all rando · time From randomization until completion of t · registry:NCT03057951
-- NCT04157751 · kccq_tss · difference_of_adjusted_mean 4.45 (0.32–8.59) p 0.0347 · pop – · set Patients in the randomised set (RS) and  · time At baseline, at day 15, 30 and at day 90 · registry:NCT04157751
-- NCT03619213 · cv_death · hazard_ratio 0.88 (0.74–1.05) p 0.1678 · pop – · set itt · time Up to 42.1 months · registry:NCT03619213
-- NCT03057951 · cv_death · hazard_ratio 0.91 (0.76–1.09) p 0.2951 · pop – · set Randomised Set (RS), including all rando · time From randomization until completion of t · registry:NCT03057951
+- NCT03057951 · Time to Onset of Diabetes Mellitus (DM) in Patients With Pre · hazard_ratio 0.84 (0.65–1.07) p 0.1539 · pop – · set Randomised Set (RS), including all rando · time From randomization until completion of t · registry:NCT03057951
+- NCT03057951 · kccq_css · mean_difference 1.32 (0.45–2.19) p 0.0028 · pop – · set safety_set · time At baseline and at week 12, week 32 and  · registry:NCT03057951
+- NCT03057977 · cv_death_or_hhf · hazard_ratio 0.75 (0.65–0.86) p <0.0001 · pop – · set Randomised Set: All randomised patients. · time From randomisation until completion of t · registry:NCT03057977
+- NCT03877224 · kccq_pls · hodges_lehmann_median_diff_vs_placebo 3.12 (-0.09–5.37) p 0.23215 · pop – · set itt · time At baseline and at week 16 or death befo · registry:NCT03877224
+- NCT03036124 · cv_death_or_worsening_hf · hazard_ratio 0.74 (0.65–0.85) p <0.0001 · pop – · set – · time Up to 27.8 months. · registry:NCT03036124
 
 Five regex_sentence frames:
 
-- NCT03036124 · ? · hazard_ratio 3.23 (2.18–4.79) p – · pop – · set – · time 12 months · publication:PMC10212584
-- NCT03036124 · cv_death_or_worsening_hf · hazard_ratio 0.74 (0.65–0.85) p <0.0001 · pop – · set – · time – · fda:202293Orig1s020
-- NCT03619213 · worsening_hf · hazard_ratio 0.84 (0.61–1.14) p – · pop – · set – · time – · publication:PMC9800271
-- NCT03619213 · cv_death · hazard_ratio 0.83 (0.74–0.93) p =0.001 · pop – · set itt · time – · fda:202293Orig1s026
-- NCT03619213 · cv_death · hazard_ratio 0.63 (0.41–0.97) p – · pop – · set – · time – · publication:PMC9800271
+- NCT03057977 · nt_probnp · hazard_ratio 3.52 (2.69–4.59) p – · pop – · set – · time – · publication:PMC8599073
+- NCT04157751 · kccq_tss · mean_difference 5.35 (1.51–9.19) p <0.01 · pop – · set – · time 15 days · publication:PMC9311476
+- NCT03036124 · cv_death_or_hhf · hazard_ratio 0.95 (0.91–0.99) p – · pop hfpef · set – · time – · fda:202293Orig1s020
+- NCT03057977 · ? · hazard_ratio 0.59 (0.4–0.89) p – · pop – · set – · time – · publication:PMC8599073
+- NCT03036124 · kccq_tss · win_ratio 1.18 (1.11–1.26) p <0.0001 · pop – · set – · time – · fda:202293Orig1s020
 
 ## Registry primary outcomes → canonical outcome id (CHECK EACH ROW BY EYE)
 
@@ -164,27 +169,27 @@ Requirement 4E compares frames by this id, so a wrong mapping produces a wrong c
 
 | document | status | chunks | seconds | slowest step |
 |---|---|---|---|---|
-| registry:NCT03057977 | ok | 22 | 4.105 | entities |
-| registry:NCT03057951 | ok | 22 | 0.696 | entities |
-| registry:NCT03619213 | ok | 20 | 0.552 | entities |
-| registry:NCT04157751 | ok | 27 | 0.761 | entities |
-| registry:NCT03877224 | ok | 20 | 0.551 | entities |
-| registry:NCT03877237 | ok | 19 | 0.532 | entities |
-| registry:NCT03448406 | ok | 27 | 0.81 | entities |
-| registry:NCT03448419 | ok | 26 | 0.803 | entities |
-| registry:NCT03036124 | ok | 20 | 0.457 | entities |
-| registry:NCT04564742 | ok | 14 | 0.371 | entities |
-| publication:PMC8599073 | ok | 32 | 1.009 | entities |
-| publication:PMC8599078 | ok | 34 | 0.997 | entities |
-| publication:PMC8763045 | ok | 24 | 0.576 | entities |
-| publication:PMC9890225 | ok | 33 | 0.897 | entities |
-| publication:PMC9800271 | ok | 32 | 1.043 | entities |
-| publication:PMC9815819 | ok | 33 | 0.788 | entities |
-| publication:PMC9311476 | ok | 31 | 0.728 | entities |
-| publication:PMC8938265 | ok | 30 | 0.833 | entities |
-| publication:PMC11472896 | ok | 35 | 0.825 | entities |
-| publication:PMC6774309 | ok | 22 | 0.589 | entities |
-| publication:PMC9508991 | ok | 41 | 1.011 | entities |
-| publication:PMC10212584 | ok | 37 | 0.917 | entities |
-| fda:202293Orig1s026 | ok | 275 | 10.197 | entities |
-| fda:202293Orig1s020 | ok | 315 | 9.932 | entities |
+| registry:NCT03057977 | ok | 22 | 4.148 | entities |
+| registry:NCT03057951 | ok | 22 | 0.7 | entities |
+| registry:NCT03619213 | ok | 20 | 0.558 | entities |
+| registry:NCT04157751 | ok | 27 | 0.766 | entities |
+| registry:NCT03877224 | ok | 20 | 0.538 | entities |
+| registry:NCT03877237 | ok | 19 | 0.519 | entities |
+| registry:NCT03448406 | ok | 27 | 0.808 | entities |
+| registry:NCT03448419 | ok | 26 | 0.797 | entities |
+| registry:NCT03036124 | ok | 20 | 0.441 | entities |
+| registry:NCT04564742 | ok | 14 | 0.356 | entities |
+| publication:PMC8599073 | ok | 32 | 0.99 | entities |
+| publication:PMC8599078 | ok | 34 | 0.985 | entities |
+| publication:PMC8763045 | ok | 24 | 0.551 | entities |
+| publication:PMC9890225 | ok | 33 | 0.896 | entities |
+| publication:PMC9800271 | ok | 32 | 1.041 | entities |
+| publication:PMC9815819 | ok | 33 | 0.752 | entities |
+| publication:PMC9311476 | ok | 31 | 0.704 | entities |
+| publication:PMC8938265 | ok | 30 | 0.831 | entities |
+| publication:PMC11472896 | ok | 35 | 0.799 | entities |
+| publication:PMC6774309 | ok | 22 | 0.575 | entities |
+| publication:PMC9508991 | ok | 41 | 0.982 | entities |
+| publication:PMC10212584 | ok | 37 | 0.895 | entities |
+| fda:202293Orig1s026 | ok | 275 | 10.117 | entities |
+| fda:202293Orig1s020 | ok | 315 | 9.912 | entities |

@@ -49,7 +49,8 @@ Every requirement in brief Sections 4A–4G, 5 and 6 is mandatory. **The PDF ove
 | P1 | Done: 24 documents (10 registry, 12 publications, 2 FDA reviews), DAPA-HF added; EMPEROR-Reduced FDA review verified as not published (known gap); EMPEROR-Preserved review (SUPPL-33) exists, re-checked with PDF fallback in P2 | done |
 | P2 | Ingestion (4A) done on the real corpus (24 docs); P2.1 fixes (classifier masking, composite outcomes, GPE noise, trial fallback, overview section, s033 gap); P3b outcome map (14/14 primary outcomes correct) | done |
 | P3 | Retrieval (4B): `src/retrieval/` (BM25 from scratch, dense+FAISS, graph, temporal, RRF, router), `scripts/build_index.py`, `scripts/compare_retrievers.py`; P3c: back-matter excluded, trial context header, per-trial focus + coverage; P3d: Evidence Frame ranking, trial-specific lists, graph doc membership, registry frame→chunk link fix, explain_rank | done (P3d run reviewed; tuning stops, P9 decides on dev set) |
-| P3e | Trial id↔name swap fixed (DETERMINE, EMPERIAL pairs) + `scripts/check_trial_names.py` (runs before every DB build) | DB + index rebuild pending |
+| P3e | Trial id↔name swap fixed (DETERMINE, EMPERIAL pairs) + `scripts/check_trial_names.py` (runs before every DB build) | done (10/10 ok) |
+| P3f | Cross-trial twins stay searchable; no entities/frames/relations from back-matter; Dapa/Empa synonyms | DB + index rebuild pending |
 | P4+P5 | UI v1 + 50–52 test queries, ~15 dev queries, VERIFICATION_CHECKLIST.md | – |
 | P6 | NLU (4C) | – |
 | P7 | Planner + contradiction engine + Triangulation tab (4D, 4E) | – |
