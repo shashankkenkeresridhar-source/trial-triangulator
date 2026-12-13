@@ -1,0 +1,149 @@
+# =====================================================================
+# TrialTriangulator: central configuration
+# Every tunable number lives here (no magic numbers in code).
+# "initial" = starting value, tuned on eval/dev_queries.jsonl only (never on the test set)
+# and justified from results/ in the report.
+# =====================================================================
+
+project:
+  name: trial-triangulator
+  seed: 42                          # one seed for every random operation
+
+paths:                              # relative to the repository root
+  raw_data: data/raw                # downloaded source files (gitignored)
+  processed_data: data/processed    # parsed docs, SQLite, indexes (gitignored)
+  manifest: data/manifest.csv       # committed: source URL, retrieval date, licence, SHA-256, size
+  sqlite_db: data/processed/triangulator.sqlite
+  index_dir: data/processed/index
+  models_dir: models                # fine-tuned weights (gitignored)
+  llm_cache_dir: cache/llm          # committed: enables zero-key examiner mode
+  results_dir: results
+  logs_dir: logs
+
+logging:
+  level: INFO
+  to_file: true                     # also writes logs/run_<timestamp>.log
+
+# ---------------------------------------------------------------------
+# Data sources (P1). Exact trials are chosen and approved in P1; nothing is hard-coded yet.
+# ---------------------------------------------------------------------
+sources:
+  registry:
+    name: ClinicalTrials.gov API v2
+    base_url: https://clinicaltrials.gov/api/v2
+    requests_per_second: 2          # polite rate, checked against current guidance in P1
+  publications:
+    name: PMC Open Access Subset (NCBI E-utilities / OA web service only)
+    eutils_base_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils
+    email_env: NCBI_EMAIL           # NCBI asks automated users to identify themselves
+    api_key_env: NCBI_API_KEY       # optional; raises NCBI rate limit
+    requests_per_second: 2
+  regulator:
+    name: Drugs@FDA approval-package review PDFs
+    requests_per_second: 1
+  openfda:
+    base_url: https://api.fda.gov
+    api_key_env: OPENFDA_API_KEY    # optional
+  timeout_seconds: 30
+  retries: 3
+  target_trials: [5, 8]             # min / max trials in the evidence space (approved in P1)
+
+# ---------------------------------------------------------------------
+# 4A Ingestion
+# ---------------------------------------------------------------------
+ingest:
+  supported_extensions: [".json", ".xml", ".pdf", ".html", ".htm", ".txt"]
+  chunk_size_tokens: 512            # initial; grid {256, 512} in 4G
+  chunk_overlap_tokens: 64          # initial
+  pii_fields_to_strip:              # registry contact/investigator fields removed at ingestion (confirmed in P2)
+    - contactsLocationsModule.centralContacts
+    - contactsLocationsModule.overallOfficials
+    - contactsLocationsModule.locations.contacts
+  dedup:
+    shingle_size_words: 5
+    minhash_num_perm: 128
+    near_duplicate_jaccard: 0.8     # initial; justified with real examples in P2
+  classifier:
+    test_size: 0.2
+
+# ---------------------------------------------------------------------
+# 4B Retrieval
+# ---------------------------------------------------------------------
+retrieval:
+  top_k: 5                          # initial; grid {3, 5, 10} in 4G
+  bm25:
+    k1: 1.5                         # term-frequency saturation (common default)
+    b: 0.75                         # length normalisation (common default)
+  dense:
+    embedding_model: sentence-transformers/all-MiniLM-L6-v2     # vs NeuML/pubmedbert-base-embeddings in 4G
+    index_type: flat                # flat = IndexFlatIP (exact) | hnsw = IndexHNSWFlat (approximate)
+    hnsw_m: 32
+    hnsw_ef_search: 64
+    batch_size: 16                  # kept small for 8 GB memory
+  synonym_expansion: true           # switchable for the ablation
+  rrf:
+    k: 60                           # RRF constant (value from Cormack et al. 2009; cited in P3)
+  router:
+    weights:                        # initial; tuned on dev queries only
+      exact:      {bm25: 0.7, dense: 0.2, graph: 0.1}
+      semantic:   {bm25: 0.2, dense: 0.7, graph: 0.1}
+      temporal:   {bm25: 0.4, dense: 0.4, graph: 0.2}
+      relational: {bm25: 0.2, dense: 0.3, graph: 0.5}
+      default:    {bm25: 0.4, dense: 0.4, graph: 0.2}
+
+# ---------------------------------------------------------------------
+# 4C NLU
+# ---------------------------------------------------------------------
+nlu:
+  intent:
+    labels: [exact, semantic, temporal, relational, multi_hop, unanswerable]
+    base_model: distilbert-base-uncased
+    train_examples_target: [300, 400]
+    max_length: 64
+    epochs: 4
+    learning_rate: 5.0e-5
+    batch_size: 16
+    eval_overlap_max_cosine: 0.85   # training query too similar to a test query -> removed
+  nli:
+    model: cross-encoder/nli-deberta-v3-small
+  similarity:
+    model: NeuML/pubmedbert-base-embeddings   # outcome-name normalisation
+
+# ---------------------------------------------------------------------
+# 4E / 4F Contradictions and verification
+# ---------------------------------------------------------------------
+contradictions:
+  numeric_relative_tolerance: 0.01  # 1%: absorbs rounding (e.g. 0.74 vs 0.736)
+verification:
+  entailment_threshold: 0.5         # initial; tuned on dev only
+  max_retries: 2
+  retry_top_k_multiplier: 2
+
+# ---------------------------------------------------------------------
+# LLM: claude -> ollama -> extractive fallback (zero-key examiner mode)
+# ---------------------------------------------------------------------
+llm:
+  provider: auto                    # auto | claude | ollama | extractive
+  fallback_order: [claude, ollama, extractive]   # auto mode: first one that is available
+  claude:
+    api_key_env: ANTHROPIC_API_KEY
+    model: claude-sonnet-5-5        # cheaper alternative: claude-haiku-5-5
+  ollama:
+    host_env: OLLAMA_HOST           # default http://localhost:11434
+    model: qwen2.5:1.5b-instruct    # 4G size grid: qwen2.5:0.5b-instruct vs 1.5b-instruct vs Claude
+  temperature: 0.0
+  max_new_tokens: 500
+  timeout_seconds: 120
+  max_context_chunks: 6             # 4G grid {3, 6}
+
+# ---------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------
+eval:
+  queries: eval/queries.jsonl
+  dev_queries: eval/dev_queries.jsonl
+  verifier_set: eval/verifier_set.jsonl
+  snippet_match_min_ratio: 90       # rapidfuzz partial_ratio: chunk "contains" the evidence snippet
+  numeric_answer_tolerance: 0.01
+  recall_at: [1, 3, 5, 10]
+  model_size_subset: 15             # queries used for the LLM size experiment

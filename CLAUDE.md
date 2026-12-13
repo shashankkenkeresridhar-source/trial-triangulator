@@ -1,0 +1,61 @@
+# CLAUDE.md: standing rules for this repository
+
+Read this file and `docs/NLP_Examination_WS2026.pdf` (the official exam brief) before any work.
+Every requirement in brief Sections 4A–4G, 5 and 6 is mandatory. **The PDF overrides this file wherever the two disagree.**
+
+## Context
+- **TrialTriangulator**: an individual NLP exam project (WS2026, SRH Hochschule Heidelberg). Domain: healthcare research. It triangulates clinical-trial evidence across registry (JSON), publication (JATS XML) and regulator (PDF) sources.
+- **Deadline: live examination Tuesday 10:00 (a ~40-hour sprint starting Sunday evening).** Prioritise a clean, working, fully evaluated MVP. Cut only corpus size and experiment-grid depth, never a mandatory requirement.
+- The student mostly reads, runs and explains AI-written code (5–10 min live demo + Q&A). Code must be simple, modular and well-commented.
+- **Development machine: university Data Lab server** (JupyterHub, Linux). The home folder persists across restarts and image switches. Two images are used:
+  - "PyTorch (LLM Focus)": GPU node, NVIDIA A6000 48 GB, 32-core AMD EPYC, 256 GB RAM, 10 credits/hour
+  - "Data Analysis (No GPU)": CPU only, 32-core AMD EPYC, 256 GB RAM, 5 credits/hour
+  The project uses its own `.venv` (uv-managed Python 3.11, set up by `scripts/setup_datalab.sh`), never the image's preinstalled packages, so it runs on both images. torch uses CUDA when a GPU is present, CPU otherwise.
+- **Backup demo machine:** MacBook Air M2, 8 GB, macOS (`requirements.txt`). Code must keep working there (CPU/MPS, extractive or Claude mode).
+- English documents only. Any LLM allowed, including paid APIs.
+- **Workflow:** code is written by Claude in the Claude app and delivered as files; the student uploads them to the server, runs the given commands and pastes the output back.
+- Submission: accessible individual GitHub repo link via eCampus (source code + working app, dataset/access instructions, technical documentation + evaluation results, AI usage documentation, README with installation and execution instructions).
+
+## Ground rules (non-negotiable)
+1. **Never fabricate** data, metrics, models, licences or citations. Every report number comes from a script in this repo, saved in `results/` with a timestamp and config hash. Report failures honestly.
+2. **Verify before use**: confirm that every model, dataset, API and library exists and check its licence/terms. Log it in `docs/REFERENCES.md` with the URL and date.
+3. **Phase by phase.** After each phase stop and give: (a) what was built, (b) exact zsh commands + expected output, (c) what the student must check by eye, (d) deviations. Wait for OK.
+4. **Living docs, updated every phase:** `AI_USAGE_LOG.md` (prompts, generated components, verification, corrections) and `docs/UNDERSTANDING.md` (plain-English explanation of each component and of the underlying operations of external frameworks used, e.g. FAISS Flat/HNSW, DeBERTa cross-encoder, MinHash/LSH, SQLite; rejected alternatives; weaknesses; 3–5 likely examiner Q&As).
+5. **Strict eval separation**: test queries are never used for training, prompting or threshold tuning. Tune on `eval/dev_queries.jsonl` only. Never mark test entries as verified; only the student does.
+6. **Personal data**: strip investigator/contact PII from registry JSON at ingestion. Publication authors only in citation metadata, never in indexed text. Document this in `data/DATASET_CARD.md`.
+7. **Memory discipline**: free models after use; log peak RAM (psutil) and peak VRAM on GPU. 4G experiments are measured on the Data Lab with the hardware recorded per run. Keep the default configuration runnable on the 8 GB Mac backup.
+8. **Reproducibility & zero-key examiner mode**: Python 3.11 venv; `requirements.in` → pinned `requirements.txt` (macOS arm64); `configs/default.yaml` (no magic numbers); shared logging (`src/utils/logging_setup.py`); fixed seeds. All LLM calls are cached on disk in `cache/llm/` (committed). Unseen examiner queries must work without an API key: `llm.provider: auto` falls back Claude → Ollama → extractive when `ANTHROPIC_API_KEY` is unset.
+9. **Git**: commit after every phase. Never commit `.env`, raw downloads, model weights or `.venv`.
+10. **Session & credits**: the server can be stopped at any time, so run long jobs with `nohup` or `tmux`, logging to `logs/`, and commit + push at every checkpoint. Credits reset weekly (Sunday midnight). Until Sunday 24:00: GPU-heavy work and pre-download all models. From Monday 00:00: 200 credits until Tuesday 10:00, so do one planned GPU window, use the CPU image otherwise, stop the server when idle, and keep ≥20 credits for the demo.
+
+## Fixed decisions (change only with the student's approval)
+| Area | Decision |
+|---|---|
+| Corpus | 5–8 clinical trials (~15–24 documents), each with registry + PMC OA publication + Drugs@FDA review PDF. Trials proposed in P1, approved by the student. |
+| Sources / formats | ClinicalTrials.gov API v2 (JSON); PMC Open Access Subset via official NCBI services (JATS XML, licence per article); Drugs@FDA approval-package review PDFs. UI upload also accepts HTML/TXT. |
+| Central structure | Evidence Frame: `trial_id \| population/analysis_set \| intervention (arm/dose) \| comparator \| outcome \| timepoint/cutoff \| statistic_type \| value \| CI \| p \| unit \| source_ref (doc, section/page, char offsets)` |
+| Storage | SQLite (metadata, entities, relations, frames, claims) + files on disk + FAISS |
+| From scratch | BM25 (incremental updates + full maths docstrings) and Reciprocal Rank Fusion |
+| Fine-tuned (4C) | `distilbert-base-uncased` query-intent classifier (exact, semantic, temporal, relational, multi_hop, unanswerable) on ~300–400 template-generated clinical queries, disjoint from eval (cosine overlap check > 0.85). Baseline: TF-IDF + Logistic Regression. |
+| NLI | `cross-encoder/nli-deberta-v3-small` |
+| LLM | Provider abstraction: Claude API · Ollama Qwen2.5 instruct 0.5B / 1.5B · extractive. Graceful fallback without a key. |
+| UI | Streamlit |
+
+## Phase status
+| Phase | Content | Status |
+|---|---|---|
+| P0 | Setup: venv, pinned deps, config, logging, CLAUDE.md, .gitignore, .env.example, check_env → results/hardware.json | done |
+| P0b | Data Lab setup: `scripts/setup_datalab.sh`, `requirements-linux.txt`, CUDA-aware check_env | built, awaiting student verification |
+| P1 | Propose 5–8 trials with all three sources → approval → fetch scripts, manifest.csv, DATASET_CARD.md | – |
+| P2 | Ingestion (4A) | – |
+| P3 | Retrieval (4B) + BM25 worked example | – |
+| P4+P5 | UI v1 + 50–52 test queries, ~15 dev queries, VERIFICATION_CHECKLIST.md | – |
+| P6 | NLU (4C) | – |
+| P7 | Planner + contradiction engine + Triangulation tab (4D, 4E) | – |
+| P8 | LLM providers + cache + verifier + verifier eval (4F) | – |
+| P9 | 4G grids, baselines, ablations, failure analysis | – |
+| P10 | 10–14 page report (.md → .pdf), AI usage declaration, demo script, cheat sheet, fresh-clone test, tag v1.0 | – |
+
+## Conventions
+- Run everything from the repo root as modules: `python -m scripts.<name>`, `python -m eval.run_all --config configs/default.yaml`.
+- Every results file records a timestamp and `config_hash(config)` from `src/utils/config.py`.

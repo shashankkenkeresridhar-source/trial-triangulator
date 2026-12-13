@@ -1,0 +1,36 @@
+# Direct dependencies. requirements.txt is the pinned lock generated from this file for macOS arm64 / Python 3.11.
+# Config, secrets, logging, hardware/memory measurement
+pyyaml
+python-dotenv
+psutil
+tqdm
+# Data acquisition + parsing (4A): registry JSON, PMC JATS XML, FDA PDFs, HTML/TXT uploads
+requests
+lxml
+beautifulsoup4
+pypdf
+python-dateutil
+# Data handling
+numpy
+pandas
+# Classic ML: TF-IDF + Logistic Regression (doc/section classifier, intent baseline)
+scikit-learn
+# Near-duplicate detection: MinHash + LSH (4A)
+datasketch
+# Rule-based NER support (4A)
+spacy>=3.8,<3.9
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+# Dense retrieval + exact/approximate vector indexes (4B, 4G)
+sentence-transformers
+faiss-cpu
+# Fine-tuning (4C) + NLI cross-encoder (4E, 4F); torch on macOS arm64 includes MPS (Apple GPU)
+torch
+transformers
+accelerate
+# LLM provider: Anthropic Claude API (Ollama is called over plain HTTP with requests)
+anthropic
+# Evaluation: fuzzy evidence-snippet matching
+rapidfuzz
+# UI and plots
+streamlit
+matplotlib

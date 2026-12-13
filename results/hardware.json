@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-13T19:20:57",
+  "os": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "macos_version": null,
+  "chip": "AMD EPYC 9354P 32-Core Processor",
+  "gpu": {
+    "name": "NVIDIA RTX A6000",
+    "vram_total_gb": 47.4,
+    "count": 1
+  },
+  "physical_cores": 20,
+  "logical_cores": 20,
+  "ram_total_gb": 196.5,
+  "disk_free_gb": 353.3,
+  "python": "3.11.14"
+}
