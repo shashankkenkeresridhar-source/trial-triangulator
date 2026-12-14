@@ -120,25 +120,54 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5) -> dict:
     def key(f):
         return (0 if f.get("outcome_canonical") in outcomes else 1, 0 if f.get("trial_id") in focus else 1,
                 order.get(f.get("source_type"), 3))
-    facts = [{"trial": label_trial(f.get("trial_id")), "outcome": f.get("outcome") or f.get("outcome_canonical") or "?",
-              "outcome_id": f.get("outcome_canonical") or "", "type": f.get("outcome_type") or "",
-              "estimate": fmt_frame(f), "analysis set": (f.get("analysis_set") or "")[:60],
-              "timepoint": (f.get("timepoint") or "")[:50], "source": f"{f['doc_id']} · {(f.get('heading') or '')[:50]}",
-              "chunk_id": f["chunk_id"]} for f in sorted(frames, key=key)]
+    def row(f):
+        return {"trial": label_trial(f.get("trial_id")), "outcome (as written)": f.get("outcome") or "?",
+                "outcome id": f.get("outcome_canonical") or "", "type": f.get("outcome_type") or "",
+                "estimate": fmt_frame(f), "analysis set": (f.get("analysis_set") or "")[:40],
+                "timepoint": (f.get("timepoint") or "")[:50], "source": f"{f['doc_id']} · {(f.get('heading') or '')[:50]}",
+                "chunk_id": f["chunk_id"]}
+    # P4b: only registry frames count as "supported facts". Text-extracted frames (regex over publication/FDA
+    # sentences) were found to mislabel subgroup results as the primary outcome, mix statistics, and miss the
+    # trial: they are shown separately as candidates, with their sentence, until P7 fixes the extraction.
+    reg = sorted([f for f in frames if f.get("method") == "registry_structured"], key=key)
+    txt = sorted([f for f in frames if f.get("method") != "registry_structured" and f.get("trial_id")], key=key)
+    # Sibling analyses: the same trial + outcome + primary/secondary can have several registry analyses (DELIVER:
+    # full analysis set 0.82 and LVEF <60% subpopulation 0.83). If only one was retrieved, the table would show it
+    # alone as "the" result, so the other analyses are added from the database and marked.
+    seen = {f["frame_id"] for f in reg}
+    extra = []
+    with LOCK:
+        for t, oc, ot in {(f.get("trial_id"), f.get("outcome_canonical"), f.get("outcome_type")) for f in reg if f.get("outcome_canonical")}:
+            for f in engine.conn.execute(
+                    "SELECT f.*, c.heading FROM frames f JOIN chunks c ON c.chunk_id=f.chunk_id WHERE f.method='registry_structured' "
+                    "AND f.trial_id=? AND f.outcome_canonical=? AND f.outcome_type=?", (t, oc, ot)):
+                f = dict(f)
+                if f["frame_id"] not in seen:
+                    seen.add(f["frame_id"])
+                    extra.append(f)
+    reg_all = reg + extra
+    facts = [row(f) | {"retrieved": "yes"} for f in reg] + [row(f) | {"retrieved": "no: other analysis of the same outcome"} for f in extra]
+    candidates = [{**row(f), "sentence": " ".join((f.get("evidence") or "").split())[:220]} for f in txt]
     missing = []
-    for t in focus:
-        if asks_for_result(query) and not any(f.get("trial_id") == t for f in frames):
-            missing.append(f"No extracted result for {label_trial(t)} in the retrieved evidence.")
-    if not results:
-        missing.append("Nothing retrieved: the corpus may not cover this question.")
-    elif asks_for_result(query) and not frames:
-        missing.append("The retrieved passages contain no extracted effect estimate; read the passages, the answer may be missing.")
+    groups = defaultdict(list)
+    for f in reg_all:
+        groups[(f.get("trial_id"), f.get("outcome_canonical"), f.get("outcome_type"))].append(f)
+    for (t, oc, ot), fs in groups.items():
+        vals = sorted({fmt_frame(f) for f in fs})
+        if len(vals) > 1:
+            missing.append(f"{label_trial(t)} has {len(vals)} different {ot or ''} estimates for `{oc}`: {'; '.join(vals)}. "
+                           "Compare the outcome titles: they can differ in population, analysis or statistic "
+                           "(e.g. a subpopulation). Not yet classified (contradiction engine, P7).")
+    if candidates:
+        missing.append(f"{len(candidates)} estimate(s) were extracted from publication/FDA text. Their outcome and "
+                       "population labels are not reliable yet (subgroup results can appear as the main result): "
+                       "read the sentence before using them.")
     passages = [{"rank": x.rank, "chunk_id": x.chunk_id, "doc_id": x.doc_id, "source_type": x.source_type,
                  "heading": x.heading, "score": x.score, "snippet": highlight(x.text, query),
                  "ranks": x.explain.get("ranks", {}), "coverage_for": x.explain.get("coverage_for"),
                  "timepoint_match": x.explain.get("timepoint_match", False)} for x in results]
     return {"query": query, "router": r, "graph": info.get("graph", {}), "seconds": info.get("seconds"),
-            "facts": facts, "passages": passages, "missing": missing}
+            "facts": facts, "candidates": candidates, "passages": passages, "missing": missing}
 
 
 # ---------------------------------------------------------------------------------------------- compare

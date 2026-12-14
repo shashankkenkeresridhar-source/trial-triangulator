@@ -309,6 +309,11 @@ Plus **Triangulation (preview)**: all frames for one outcome across trials and s
 - **Threads:** Streamlit runs scripts in several threads and shares the cached engine, so the SQLite connection allows cross-thread use and every database access goes through one lock. Fine for a single-user demo; a multi-user service would need a connection per request.
 - **Dense retrieval is optional:** the app switches it off when no dense index or sentence-transformers is present, so it still starts (BM25 + graph) on a machine without the models.
 
+### P4b: what the first real use showed (Mac, query "the DELIVER hazard ratio one")
+- **The table showed DELIVER's 0.83 alone, as if it were the primary result.** The registry has two primary analyses: 0.82 (0.73–0.92) in the full analysis set, which matches the published result, and 0.83 (0.73–0.95) "for LVEF <60% Subpopulation". Only the 0.83 chunk was retrieved, so nothing showed that 0.82 exists. Not a registry/publication contradiction: a scope difference (it's test item T44). **Fix:** when a registry result is retrieved, all other registry analyses of the same trial + outcome + primary/secondary are added from the database (marked "not retrieved"), and the app warns that several estimates exist and the outcome titles must be compared.
+- **Text-extracted frames are not reliable yet.** In DELIVER's frames: HFimpEF subgroup HRs (0.74, 0.62, 0.38) labelled as the primary composite or CV death with no subgroup marker; a sentence with several estimates attaches the wrong outcome to each (the regex pairs a number with the nearest outcome words); FDA frames with no trial (16 of 113 text frames). **Fix for now:** only registry frames are "supported facts"; text frames appear separately as "candidates" with their sentence and a warning. The real fix (subgroup/population detection, one outcome per estimate, trial assignment) is P7, and P9 measures text-frame precision on a sample.
+- The earlier "No gaps detected" was wrong for this case; the checks now include several estimates for one outcome and the presence of text-extracted estimates.
+
 ### Known limits
 - Uploaded documents get the default embedding model only; the other models catch up at the next `build_index --models all`.
 - Sponsor study numbers of an uploaded registry record become synonyms only after a restart (the tagger is built at start-up).
@@ -317,3 +322,5 @@ Plus **Triangulation (preview)**: all frames for one outcome across trials and s
 ### Likely questions
 - **How do you show incremental indexing in the demo?** Upload a file, show the ingestion report (chunks, duplicates, frames, time), then search for it at once. Upload it again → "skipped_exact_duplicate".
 - **Why Streamlit?** The brief says a simple interface is enough; Streamlit keeps it in Python, so the UI calls exactly the code that is evaluated.
+
+- **(P4b) Isn't 0.82 vs 0.83 a contradiction between registry and paper?** No. Both numbers are in the registry: 0.82 for everyone randomised, 0.83 for the LVEF <60% subpopulation (a pre-specified dual primary analysis). The paper's headline 0.82 matches the registry's full-set result. The app now shows both and says why they differ.

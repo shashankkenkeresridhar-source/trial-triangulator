@@ -252,3 +252,19 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - Found while testing: text-extracted FDA frames show wrong outcome labels and no trial, so the triangulation preview shows registry frames by default and text frames only on request (to fix in P7).
 
 **By me:** *[TO FILL IN: app started on the Data Lab / Mac? tabs checked? what I changed]*
+
+---
+
+## P4b: First real use of the app (2026-12-14, 10:00)
+
+**What I did**
+- Ran the app on my Mac (Data Lab has no proxy for app ports: 404). Query "the DELIVER hazard ratio one". A second, separate Claude chat reviewed my screenshots and listed four issues: a frame with trial "?", HFimpEF subgroup results tagged as the primary outcome, a total-events rate ratio tagged as the primary composite, and "no gaps detected". It also asked whether the registry 0.83 vs the published 0.82 is a registry/publication difference.
+
+**What the AI found (checked in my database)**
+- 0.82 vs 0.83 is not a contradiction: the registry has two primary analyses (full set 0.82; "LVEF <60% Subpopulation" 0.83). Only the 0.83 chunk was retrieved, so it looked like the only result.
+- Text-extracted frames mislabel subgroups and outcomes; 16 of 113 have no trial.
+
+**Fix (AI-written, reviewed by me)**
+- Investigate tab: only registry frames are "supported facts"; other registry analyses of the same outcome are added and marked "not retrieved"; warnings for several estimates of one outcome and for text-extracted estimates; text frames shown separately as candidates with their sentence. Real extraction fix in P7.
+
+**By me:** *[TO FILL IN]*

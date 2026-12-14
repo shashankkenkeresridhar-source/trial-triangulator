@@ -92,17 +92,21 @@ with tab_inv:
         with st.expander("Router details: weights, focus trials, graph paths"):
             st.json({"weights": r.get("weights"), "focus_trials": r.get("focus_trials"), "frame_list": r.get("frame_list"),
                      "coverage": r.get("coverage"), "temporal": r.get("temporal"), "graph_paths": res["graph"].get("paths")})
-        st.subheader("Supported facts (extracted Evidence Frames)")
+        st.subheader("Supported facts (registry results in the retrieved evidence)")
         if res["facts"]:
             st.dataframe(pd.DataFrame(res["facts"]), hide_index=True, width="stretch")
         else:
-            st.info("No extracted effect estimates in the retrieved evidence.")
+            st.info("No structured registry result in the retrieved evidence.")
+        if res["candidates"]:
+            with st.expander(f"Candidate estimates extracted from publication/FDA text ({len(res['candidates'])}): not reliable yet, read the sentence"):
+                st.dataframe(pd.DataFrame(res["candidates"]), hide_index=True, width="stretch")
         st.subheader("Missing information / uncertainty")
         if res["missing"]:
             for m in res["missing"]:
                 st.warning(m)
         else:
-            st.caption("No gaps detected by the simple checks. (The full verifier comes in P8.)")
+            st.caption("No gaps found by the simple checks (missing result for a named trial, several estimates for one "
+                       "outcome, text-extracted estimates). The full verifier comes in P8.")
         st.subheader("Evidence passages")
         for p in res["passages"]:
             tags = [p["source_type"]] + (["timepoint match"] if p["timepoint_match"] else []) + \
