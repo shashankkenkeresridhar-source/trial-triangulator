@@ -126,12 +126,13 @@ verification:
 # ---------------------------------------------------------------------
 llm:
   # P8: generator = a small LOCAL instruction model (no API key). template = deterministic baseline/fallback.
-  generator: template               # template | hf:Qwen/Qwen2.5-0.5B-Instruct | -1.5B- | -3B- (final choice: P9, measured)
+  generator: auto:Qwen/Qwen2.5-1.5B-Instruct   # P9, chosen on DEV: template first, Qwen 1.5B only when the template has nothing
+                                               # alternatives: template | hf:Qwen/Qwen2.5-{0.5B,1.5B,3B}-Instruct
   models: [Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-3B-Instruct]   # 4G model-size experiment
   temperature: 0.0                  # greedy decoding -> repeatable
   max_new_tokens: 220
-  max_context_passages: 3           # 4G context-length grid: passages {1, 3, 6} x chars {300, 600, 1200}
-  context_chars: 600
+  max_context_passages: 3           # P9, chosen on DEV from the grid passages {1,3,6} x chars {300,600,1200}
+  context_chars: 300
 
 # ---------------------------------------------------------------------
 # Evaluation

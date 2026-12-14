@@ -34,3 +34,6 @@ logs_*.txt
 .vscode/
 .idea/
 *.zip
+ai_log_append_*.md
+*.whl
+demo_data.tgz

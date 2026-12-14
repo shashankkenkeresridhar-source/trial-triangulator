@@ -217,7 +217,8 @@ class HFGenerator:
             dev = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
             tok = AutoTokenizer.from_pretrained(self.model_name)
             model = AutoModelForCausalLM.from_pretrained(
-                self.model_name, dtype=torch.float16 if dev == "cuda" else torch.float32).to(dev).eval()
+                self.model_name, dtype=torch.float16 if dev in ("cuda", "mps") else torch.float32).to(dev).eval()
+            # float16 on Apple Silicon: Qwen 1.5B needs ~3 GB instead of ~6 GB (an 8 GB Mac otherwise swaps)
             self._loaded[self.model_name] = (tok, model, dev)
         return self._loaded[self.model_name]
 
@@ -251,8 +252,21 @@ def generate(generator: str, query: str, inv: dict, sources: list[Source], notes
         t0 = time.perf_counter()
         txt = template_answer(inv, sources)
         return Generation(txt, "template", time.perf_counter() - t0, None, None, prompt=prompt)
+    if generator.startswith("auto:"):
+        # P9 (decided on DEV): the template restates the verified extraction and was the most accurate on numeric
+        # questions; the LLM is only used when the template has nothing to say (open questions answered from passages).
+        t0 = time.perf_counter()
+        txt = template_answer(inv, sources)
+        if not txt.startswith("The sources do not contain"):
+            return Generation(txt, "auto→template", time.perf_counter() - t0, None, None, prompt=prompt)
+        generator = "hf:" + generator[5:]
     if generator.startswith("hf:"):
-        return HFGenerator(generator[3:], max_new_tokens).generate(prompt)
+        try:
+            return HFGenerator(generator[3:], max_new_tokens).generate(prompt)
+        except (ImportError, OSError) as e:      # no transformers / no model download possible: say so, use template
+            t0 = time.perf_counter()
+            return Generation(template_answer(inv, sources), f"template (model unavailable: {e.__class__.__name__})",
+                              time.perf_counter() - t0, None, None, prompt=prompt)
     raise ValueError(f"unknown generator {generator!r} (use 'template' or 'hf:<model>')")
 
 

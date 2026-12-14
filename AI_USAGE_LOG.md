@@ -425,3 +425,13 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **P9 (AI-written)**: `scripts/run_experiments.py` for all 4G experiments and section-5 metrics; every choice on dev, test only reported; system frozen before reading test results.
 **Seen in the sandbox preview, not fixed on purpose (test items)**: T51/T52 should abstain but get unrelated, correctly cited facts → the verifier checks support, not relevance. Also: T50 (partial_missing) and T51 (abstain) ask structurally the same thing (a source type that is missing for a trial) but have different expected behaviours → *[TO CHECK when verifying T50/T51]*.
 **By me:** *[TO FILL IN]*
+
+---
+
+## P10: Final configuration, report, documentation (2026-12-14, 13:30)
+
+**What I sent**: `p9_results.zip` (all P9 reports and per-item results).
+**Decisions made on DEV by the AI's pre-stated rules, checked by me**: generator = template first, Qwen 1.5B when the template has nothing (dev value accuracy 0.545 vs 0.455 template); context 3 passages × 300 chars; chunk size 256; MiniLM kept; flat index. *[TO FILL IN: I agree / changed …]*
+**What the AI generated**: `auto:` generator with a template fallback when no model can be loaded; float16 on Apple Silicon; `scripts/warmup.py`; `docs/REPORT.md` (all numbers from results/), `data/DATASET_CARD.md`, `docs/AI_USAGE_DECLARATION.md`, `docs/DEMO_SCRIPT.md`, `docs/CHEAT_SHEET.md`, new README; references completed (Qwen licences, DistilBERT, DeBERTa-v3, SBERT, MiniLM, BGE, Qwen2.5 report).
+**Corrections during writing**: removed report statements not backed by measurements (parameter totals, index sizes, the content of the T52 answer).
+**By me:** *[TO FILL IN: read the report; fill the student fields; verification status]*
