@@ -262,3 +262,58 @@ Reviewed `results/p3_retrieval/examples.md` (5 development queries, real corpus)
 
 **P3f question**
 - **Isn't keeping cross-trial duplicates against "index once"?** "Index once" is about the same evidence appearing twice. A sentence in the EMPERIAL-Reduced record and the same sentence in the EMPERIAL-Preserved record are statements about two different trials. Detection still finds them (and the report lists them); only the decision to hide one changed.
+
+## P5: Evaluation set
+
+### What it is
+- `eval/queries.jsonl`: **53 test queries**: exact 12, semantic 7, temporal 8, relational 7, multi-hop 9, conflict 6, unanswerable 4. Each has a reference answer, the numbers an answer must contain (with CI), the expected behaviour, and evidence snippets copied verbatim from corpus chunks, with source links.
+- `eval/dev_queries.jsonl`: **15 dev queries** (the 5 P3 examples + 10 more). Only these may be used for tuning (router weights, thresholds, prompts).
+- `eval/VERIFICATION_CHECKLIST.md`: the student checks every item against the original source and marks it with `eval.mark_verified`. The AI drafted, the student verifies: the brief's "independently verified reference answers".
+- `eval/check_registry_answers.py`: a second, mechanical check that reads the **raw** registry JSON (not the database, not the frames), so an ingestion bug can't make a wrong reference answer look right.
+
+### How the items were made
+- Drafted by the AI from the uploaded database (`eval/draft_items.py`); `eval/build_eval.py` refuses to write the files if any snippet is not found verbatim in the named document, if ids repeat, if a test query is too similar to a dev query (word-overlap Jaccard ≥ 0.6), or if there are fewer than 50 test items. The first build caught 8 snippets that didn't match (the registry gives "95.04% CI", not "95% CI": alpha-adjusted intervals) and one test query too close to a dev query.
+- The draft check also caught a wrong item: D13 was drafted as "unanswerable" (stroke in EMPEROR-Preserved), but the safety table lists ischaemic stroke as a serious adverse event (35/2989 vs 42/2996). It's now "partial_missing": counts exist, but no effect estimate.
+- Coverage of requirement 4E (conflicts): two primary HRs in DELIVER (full set vs LVEF <60%: scope); registry 0.79 vs SBP paper 0.80 in EMPEROR-Preserved (analysis population/model: scope); DELIVER KCCQ "Rate Ratio" in the registry vs "win ratio" in the FDA review (terminology); EMPULSE same win ratio with p 0.0027 vs 0.0054 (reporting); DELIVER planned ~11000 vs 6263 enrolled (planned vs actual); EMPEROR-Reduced overall vs Europe subgroup (scope). None is a genuine contradiction. That's realistic for well-reported trials, and it's what the system must recognise.
+- Missing information (4F): DAPA-MI has no OA publication; no FDA review for EMPEROR-Reduced; the EMPEROR-Preserved review is a scanned PDF; sotagliflozin is not in the corpus; DAPA-HF's registry has no CV-death-only outcome (FDA review only, dev item D05).
+
+### Extraction problems found while drafting (fix in P7, report in the failure analysis)
+1. **Effect direction:** the registry lists groups as "Placebo vs 10 mg Empagliflozin", and the frames copied that order into intervention/comparator. Direction must come from the outcome data, not the group order.
+2. **Statistic labels:** DELIVER's KCCQ analysis is stored as `rate_ratio` because the registry says "Rate Ratio (RR)", though the method is "Win Ratio".
+3. **Outcome mapping:** EMPULSE "CV death or heart failure event" was mapped to `cv_death`, and DAPA-HF "recurrent HF hospitalisations and CV death" (total events) to `cv_death_or_hhf`. Composites need the same care as the primary outcomes got in P3b.
+4. **Confidence level:** EMPEROR registry intervals are 95.04% / 95.03% (alpha spending), not 95%. Comparisons should keep the stated level.
+5. **Registry quirk:** EMPERIAL-Preserved's placebo arm is typed ACTIVE_COMPARATOR in the registry.
+
+### Likely questions
+- **Who verified the answers?** I did, against the original sources (links in the checklist). The AI drafted them from the corpus with verbatim snippets; the registry numbers are also cross-checked automatically against the raw registry JSON by code that doesn't share anything with the pipeline.
+- **Why so few "genuine contradictions"?** These trials are well reported; real conflicts between registry, paper and FDA review are rare. The hard part, and what the brief asks, is *not* calling scope, terminology and reporting differences contradictions. A system that flags 0.82 vs 0.83 in DELIVER as a contradiction is wrong.
+- **How do you keep test and dev apart?** Separate files; the build checks for identical or near-identical queries; only dev is used for tuning; the intent classifier's training templates are checked against both (P6, cosine > 0.85 = rejected).
+
+## P4: The application (Streamlit)
+
+### Brief requirement → tab
+| Brief (section 6) | Tab | What happens |
+|---|---|---|
+| upload new documents | Upload | file → P2 pipeline (format detection, classifier, exact/near-duplicate check, entities, relations, frames) → only its new chunks are added to BM25 and the dense index (no rebuild) |
+| submit unseen queries | Investigate | router retrieval; the extracted Evidence Frames of the retrieved chunks as "supported facts" with sources; simple missing-information checks; passages with query words in bold |
+| inspect evidence | Evidence inspector | the chunk highlighted inside its document text (character offsets from P2), predicted document/section type, trials, licence, duplicate status, entities, relations, frames |
+| compare retrieval strategies | Compare retrievers | the six strategies side by side, latency, and the overlap (Jaccard) of their top-k |
+
+Plus **Triangulation (preview)**: all frames for one outcome across trials and sources. By default only registry frames (structured, reliable); text-extracted frames on request, because their outcome/trial labels can be wrong (found while drafting P5). Classifying the differences is P7.
+
+### Design decisions
+- **Extractive first.** Without an LLM, the answer *is* the extracted evidence with its source. The UI says that conflict classification (P7) and verified generation (P8) come later, rather than faking them.
+- **All logic in `src/app/backend.py`**, the Streamlit file only draws. The back end is tested without a browser; `tests/test_app.py` runs the real app headless (Streamlit AppTest).
+- **Example queries come from the dev set only**, so a demo never shows a test query.
+- **Incremental indexing** is the same code path as `build_index` (only chunks not yet in BM25 are added). Tested: a new TXT note was ingested, linked to DELIVER by the trial tagger, got an Evidence Frame, was searchable immediately, and uploading the same file again was detected as an exact duplicate.
+- **Threads:** Streamlit runs scripts in several threads and shares the cached engine, so the SQLite connection allows cross-thread use and every database access goes through one lock. Fine for a single-user demo; a multi-user service would need a connection per request.
+- **Dense retrieval is optional:** the app switches it off when no dense index or sentence-transformers is present, so it still starts (BM25 + graph) on a machine without the models.
+
+### Known limits
+- Uploaded documents get the default embedding model only; the other models catch up at the next `build_index --models all`.
+- Sponsor study numbers of an uploaded registry record become synonyms only after a restart (the tagger is built at start-up).
+- The missing-information notes are simple checks (no frame for a focus trial, no estimate in the passages); the real verifier is P8.
+
+### Likely questions
+- **How do you show incremental indexing in the demo?** Upload a file, show the ingestion report (chunks, duplicates, frames, time), then search for it at once. Upload it again → "skipped_exact_duplicate".
+- **Why Streamlit?** The brief says a simple interface is enough; Streamlit keeps it in Python, so the UI calls exactly the code that is evaluated.

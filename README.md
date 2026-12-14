@@ -87,6 +87,34 @@ python -m scripts.explain_rank --query "..." --doc registry:NCT03057951 --headin
 python tests/test_p3c_retrieval.py           # retrieval regression test (invented data, no models needed)
 ```
 
+### Run the app (P4)
+```
+streamlit run app/streamlit_app.py
+```
+Tabs: **Investigate** (router retrieval + extracted Evidence Frames + missing-information notes), **Compare retrievers**
+(all six strategies, latency, overlap), **Evidence inspector** (chunk in its document, entities, relations, frames,
+metadata), **Upload** (new documents through the full pipeline, incremental indexing), **Triangulation (preview)**,
+**Corpus & evaluation**. Example queries in the app come from the dev set only.
+
+On the Data Lab (JupyterHub), start it in a terminal and open it through the Jupyter proxy:
+```
+streamlit run app/streamlit_app.py --server.port 8501 --server.headless true \
+  --server.enableCORS false --server.enableXsrfProtection false
+# then open https://compute.data-lab.site/user/<your-user>/proxy/8501/
+```
+Tests: `python tests/test_app.py` (headless, renders every tab and runs a query).
+
+### Evaluation set (P5)
+```
+python -m eval.build_eval                    # checks every evidence snippet against the DB, writes eval/queries.jsonl,
+                                             # eval/dev_queries.jsonl and eval/VERIFICATION_CHECKLIST.md
+python -m eval.check_registry_answers        # cross-checks registry numbers against the RAW registry JSON
+python -m eval.mark_verified --by "Name" T01 # the student marks items as verified after checking the source
+```
+53 test queries (exact 12, semantic 7, temporal 8, relational 7, multi-hop 9, conflict 6, unanswerable 4) and 15 dev
+queries. Test queries are never used for training, prompting or tuning; dev queries are.
+
+
 ## 5. Run the application
 *TBD (P4):* `streamlit run app/streamlit_app.py`
 

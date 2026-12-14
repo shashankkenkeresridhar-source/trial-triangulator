@@ -233,3 +233,22 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - "Dapa"/"Empa" added as case-sensitive drug synonyms. Report prints plain labels.
 
 **By me:** *[TO FILL IN: twin count in the new report; relation examples checked]*
+
+---
+
+## P4: Streamlit application (2026-12-14, 00:30)
+
+**What I asked**
+- "What about P4 then": build the UI the brief requires (upload, unseen queries, inspect evidence, compare strategies).
+
+**What the AI produced**
+- `app/streamlit_app.py` (drawing only) and `src/app/backend.py` (all logic, testable): tabs Investigate, Compare retrievers, Evidence inspector, Upload (incremental indexing), Triangulation (preview), Corpus & evaluation. Extractive mode, no LLM yet; the UI states what comes in P7/P8.
+- `tests/test_app.py`: runs the real app headless (Streamlit AppTest) on the database I uploaded.
+- SQLite connection now allows cross-thread use (Streamlit threads), guarded by one lock.
+
+**What the AI checked**
+- Headless app test passes on my real database (BM25 + graph; no dense models in the AI's sandbox).
+- Upload path tested on a copy of the database with an invented TXT note: ingested, linked to DELIVER, frame extracted, searchable at once, re-upload detected as exact duplicate.
+- Found while testing: text-extracted FDA frames show wrong outcome labels and no trial, so the triangulation preview shows registry frames by default and text frames only on request (to fix in P7).
+
+**By me:** *[TO FILL IN: app started on the Data Lab / Mac? tabs checked? what I changed]*
