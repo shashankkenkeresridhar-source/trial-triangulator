@@ -82,5 +82,284 @@
     "decomposed": 2
    }
   ]
+ },
+ "answer_level": {
+  "dev": {
+   "full (decomposed + lookup)": {
+    "per_item": [
+     {
+      "id": "D03",
+      "named": 5,
+      "covered": 5,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "D05",
+      "named": 2,
+      "covered": 1,
+      "decision": "partial",
+      "value_correct": 0.0
+     },
+     {
+      "id": "D10",
+      "named": 5,
+      "covered": 5,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "D11",
+      "named": 2,
+      "covered": 2,
+      "decision": "answer",
+      "value_correct": 1.0
+     }
+    ],
+    "trial_coverage": 0.929,
+    "all_trials_answered": 3,
+    "n": 4
+   },
+   "one retrieval": {
+    "per_item": [
+     {
+      "id": "D03",
+      "named": 5,
+      "covered": 5,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "D05",
+      "named": 2,
+      "covered": 1,
+      "decision": "partial",
+      "value_correct": 0.0
+     },
+     {
+      "id": "D10",
+      "named": 5,
+      "covered": 5,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "D11",
+      "named": 2,
+      "covered": 2,
+      "decision": "answer",
+      "value_correct": 1.0
+     }
+    ],
+    "trial_coverage": 0.929,
+    "all_trials_answered": 3,
+    "n": 4
+   },
+   "one passage (top-1)": {
+    "per_item": [
+     {
+      "id": "D03",
+      "named": 5,
+      "covered": 5,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "D05",
+      "named": 2,
+      "covered": 1,
+      "decision": "partial",
+      "value_correct": 0.0
+     },
+     {
+      "id": "D10",
+      "named": 5,
+      "covered": 5,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "D11",
+      "named": 2,
+      "covered": 1,
+      "decision": "partial",
+      "value_correct": 0.0
+     }
+    ],
+    "trial_coverage": 0.857,
+    "all_trials_answered": 2,
+    "n": 4
+   }
+  },
+  "test": {
+   "full (decomposed + lookup)": {
+    "per_item": [
+     {
+      "id": "T28",
+      "named": 5,
+      "covered": 5,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "T29",
+      "named": 4,
+      "covered": 4,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "T30",
+      "named": 3,
+      "covered": 3,
+      "decision": "answer",
+      "value_correct": 1.0
+     },
+     {
+      "id": "T32",
+      "named": 2,
+      "covered": 2,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "T35",
+      "named": 2,
+      "covered": 2,
+      "decision": "partial",
+      "value_correct": 1.0
+     },
+     {
+      "id": "T36",
+      "named": 3,
+      "covered": 3,
+      "decision": "answer",
+      "value_correct": 1.0
+     },
+     {
+      "id": "T39",
+      "named": 2,
+      "covered": 2,
+      "decision": "answer",
+      "value_correct": 1.0
+     }
+    ],
+    "trial_coverage": 1.0,
+    "all_trials_answered": 7,
+    "n": 7
+   },
+   "one retrieval": {
+    "per_item": [
+     {
+      "id": "T28",
+      "named": 5,
+      "covered": 5,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "T29",
+      "named": 4,
+      "covered": 4,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "T30",
+      "named": 3,
+      "covered": 3,
+      "decision": "answer",
+      "value_correct": 1.0
+     },
+     {
+      "id": "T32",
+      "named": 2,
+      "covered": 2,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "T35",
+      "named": 2,
+      "covered": 1,
+      "decision": "partial",
+      "value_correct": 1.0
+     },
+     {
+      "id": "T36",
+      "named": 3,
+      "covered": 0,
+      "decision": "abstain",
+      "value_correct": 0.0
+     },
+     {
+      "id": "T39",
+      "named": 2,
+      "covered": 2,
+      "decision": "answer",
+      "value_correct": 1.0
+     }
+    ],
+    "trial_coverage": 0.81,
+    "all_trials_answered": 5,
+    "n": 7
+   },
+   "one passage (top-1)": {
+    "per_item": [
+     {
+      "id": "T28",
+      "named": 5,
+      "covered": 5,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "T29",
+      "named": 4,
+      "covered": 4,
+      "decision": "partial",
+      "value_correct": null
+     },
+     {
+      "id": "T30",
+      "named": 3,
+      "covered": 3,
+      "decision": "partial",
+      "value_correct": 0.0
+     },
+     {
+      "id": "T32",
+      "named": 2,
+      "covered": 2,
+      "decision": "answer",
+      "value_correct": null
+     },
+     {
+      "id": "T35",
+      "named": 2,
+      "covered": 1,
+      "decision": "partial",
+      "value_correct": 1.0
+     },
+     {
+      "id": "T36",
+      "named": 3,
+      "covered": 0,
+      "decision": "abstain",
+      "value_correct": 0.0
+     },
+     {
+      "id": "T39",
+      "named": 2,
+      "covered": 1,
+      "decision": "partial",
+      "value_correct": 0.0
+     }
+    ],
+    "trial_coverage": 0.762,
+    "all_trials_answered": 4,
+    "n": 7
+   }
+  }
  }
 }

@@ -134,6 +134,10 @@ llm:
   max_context_passages: 3           # P9, chosen on DEV from the grid passages {1,3,6} x chars {300,600,1200}
   context_chars: 300
 
+planner:                            # 4D; both switches exist only for the ablation (scripts.run_experiments decomposition)
+  decompose: true                   # one retrieval step per named trial
+  structured_lookup: true           # look up the asked outcome in each trial's registry results
+
 # ---------------------------------------------------------------------
 # Evaluation
 # ---------------------------------------------------------------------

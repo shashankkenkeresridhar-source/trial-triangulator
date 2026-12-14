@@ -316,10 +316,63 @@ def exp_decomposition(config: dict) -> None:
                  "items_improved": sum(r["decomposed"] > r["single"] for r in res), "per_item": res}
             out[split] = s
             rows.append([split, s["items"], s["trials"], s["single_cov"], s["decomposed_cov"], s["items_improved"]])
-    md = ["# P9 ablation: multi-step retrieval (4D)", "", "Queries that name >= 2 trials. Coverage = share of the named trials with at "
-          "least one retrieved chunk about that trial in the top-k (k from config).", ""]
+    md = ["# P9 ablation: multi-step retrieval (4D)", "", "## Retrieval coverage", "", "Queries that name >= 2 trials. Coverage = share of "
+          "the named trials with at least one retrieved chunk about that trial in the top-k (k from config).", ""]
     md += md_table(["split", "queries", "trials named", "coverage: one retrieval", "coverage: decomposed plan", "queries improved"], rows)
+    md += answer_dependence(eng, config, out)
     write("decomposition", out, md)
+
+
+def answer_dependence(eng, config: dict, out: dict) -> list[str]:
+    """4D: does the FINAL ANSWER depend on the combined evidence? The same multi-trial questions are answered under
+    three conditions, with the deterministic template generator (no LLM in the comparison):
+      full            decomposed plan (one retrieval per trial) + structured lookup of the asked outcome + retries
+      one retrieval   no decomposition, no structured lookup, no retries: one router retrieval, top-k
+      one passage     as 'one retrieval' but only the top-1 passage
+    Score = share of the named trials that have at least one SUPPORTED factual sentence in the verified answer."""
+    from src.app import backend as B
+    k = config["retrieval"]["top_k"]
+    pcfg = config.setdefault("planner", {})
+    vcfg = config.setdefault("verification", {})
+    saved = (dict(pcfg), vcfg.get("max_retries", 2))
+    conds = [("full (decomposed + lookup)", True, True, 2, k), ("one retrieval", False, False, 0, k), ("one passage (top-1)", False, False, 0, 1)]
+    md = ["", "## Does the final answer depend on the combined evidence? (answer level, template generator)", "",
+          "Score per query = named trials with >= 1 supported factual sentence in the VERIFIED answer / named trials.", ""]
+    rows = []
+    for split in ("dev", "test"):
+        items = [it for it in load_items(split) if it["expected_behaviour"] != "abstain"]
+        for name, dec, look, retries, kk in conds:
+            pcfg.update({"decompose": dec, "structured_lookup": look})
+            vcfg["max_retries"] = retries
+            per = []
+            for it in items:
+                a = B.answer(eng, it["query"], kk, generator="template")
+                named = a["investigation"]["plan"]["trials"]
+                if len(named) < 2:
+                    continue
+                covered = set()
+                for c in a["claims"]:
+                    if c["supported"] == "yes" and c["type"] in ("factual", "qualitative"):
+                        found = set(re.findall(r"NCT\d{8}", c["claim"])) | {e.canonical for e in eng.tagger.tag(c["claim"]) if e.label == "TRIAL"}
+                        covered |= found & set(named)
+                ok = answer_correct(it, a)
+                per.append({"id": it["id"], "named": len(named), "covered": len(covered), "decision": a["decision"],
+                            "value_correct": ok["correct"] if ok["kind"] == "value" else None})
+            if not per:
+                continue
+            cov = sum(r["covered"] for r in per) / sum(r["named"] for r in per)
+            full = sum(r["covered"] == r["named"] for r in per)
+            vals = [r["value_correct"] for r in per if r["value_correct"] is not None]
+            out.setdefault("answer_level", {}).setdefault(split, {})[name] = {"per_item": per, "trial_coverage": round(cov, 3),
+                                                                             "all_trials_answered": full, "n": len(per)}
+            rows.append([split, name, len(per), round(cov, 3), f"{full}/{len(per)}", round(statistics.fmean(vals), 3) if vals else "–",
+                         sum(r["decision"] == "abstain" for r in per)])
+    pcfg.clear(); pcfg.update(saved[0]); vcfg["max_retries"] = saved[1]
+    md += md_table(["split", "condition", "queries", "named trials covered in the answer", "queries with every trial answered",
+                    "value accuracy", "abstained"], rows)
+    md += ["", "If 'one passage' and 'one retrieval' cover fewer named trials than 'full', the answer depends on evidence combined "
+               "from several retrieval operations (brief 4D)."]
+    return md
 
 
 # ------------------------------------------------------------------------------------------------ generation

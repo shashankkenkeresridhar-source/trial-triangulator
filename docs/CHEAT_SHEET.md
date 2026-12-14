@@ -52,8 +52,8 @@
   | **DistilBERT** | **0.82** | **0.77** |
 
   DistilBERT has 67 M parameters, runs at 2.26 ms per query and trained in 3.6 s.
-- **Why DistilBERT:** a short-text, 6-class task with little data. It keeps ~97 % of BERT's quality at 40 % of
-  the size; a bigger model would overfit the templates.
+- **Why DistilBERT:** a short-text, 6-class task with little data. It is 40 % smaller and 60 % faster than BERT
+  and keeps 97 % of its language understanding (Sanh et al., 2019); a bigger model would overfit the templates.
 
 ## 4D
 - **Plan:** queries naming two or more trials (or classified multi-hop) are decomposed into one sub-query per
@@ -102,13 +102,19 @@
 ## 4G
 | Factor | Result | Choice |
 |---|---|---|
-| Model size (test value accuracy) | template 0.61, Qwen 0.5B 0.07, 1.5B 0.32, 3B 0.49; tokens/s 72 / 59 / 45; ~1/3 of LLM sentences unsupported | template first, 1.5B when the template has nothing (dev 0.545) |
+| Model size (test value accuracy) | template 0.61, Qwen 0.5B 0.07, 1.5B 0.32, 3B 0.49; tokens/s 72 / 59 / 39; ~1/3 of LLM sentences unsupported | template first, 1.5B when the template has nothing (dev 0.545) |
 | Context (dev grid) | 3 passages × 300 characters best; longer prompts → the small model abstains more | 3 × 300 |
 | Chunk size (dev) | 256 best or tied for BM25 and dense; 128 loses context, 512 dilutes | 256 |
 | Embedding model | bge-small slightly better than MiniLM (one dev query); no measurable effect inside the router | MiniLM (smallest/fastest); recommend bge-small |
 | Exact vs HNSW | ~1,000 vectors: exact < 0.004 ms; HNSW 70× build time, up to −5.5 % recall | flat |
 | Retrieval depth (router) | hit@k 0.41 / 0.61 / 0.69 / 0.75 at k = 1 / 5 / 10 / 20 | k = 5 for evidence; retry with 10 and 20 |
 | Latency | template ≈ 0.06 s end to end; LLM ≈ 1 s on GPU; ingestion 40 s for 24 documents | – |
+
+## "Why did your numbers change between two runs?"
+Same code, data and configuration (git diff empty). Python randomises string hashing per process, and the named
+trials are kept in a set of strings, so tie order in RRF and the source order in prompts can change. Effect: one
+ablation row (router − dense, MRR 0.518 → 0.508) and the LLM abstain/unsupported rates by ≤ 0.02; value accuracy and
+every dev choice unchanged. Fix: deterministic tie-break. The official run is `03062cb`.
 
 ## Evaluation protocol
 - 53 test / 15 dev, separate. Every choice is made on dev; the system was frozen before reading test.

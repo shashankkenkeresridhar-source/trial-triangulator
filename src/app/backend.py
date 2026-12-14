@@ -176,7 +176,7 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
                 frames = [f for f in frames if (f.get("trial_id"), f.get("outcome_canonical")) in ids] or frames
         # P7c structured lookup: the asked outcome(s) for every trial in play, straight from the registry frames,
         # even if the chunk holding them was not in the top-k (D07: NT-proBNP in EMPULSE)
-        if p["outcomes"]:
+        if p["outcomes"] and engine.config.get("planner", {}).get("structured_lookup", True):   # off in the 4D ablation
             in_play = p["trials"] or sorted({f["trial_id"] for f in frames if f.get("trial_id")})
             have = {f["frame_id"] for f in frames}
             for t in in_play:

@@ -103,7 +103,7 @@ the five sections + passages), compare retrievers, evidence inspector, triangula
 3. **Named-entity and relation extraction** (dictionary + spaCy), feeding frames and the graph.
 
 **Why DistilBERT:** the task is short-text classification with six labels and little data. A distilled encoder
-keeps about 97% of BERT's quality at 40% of its size (Sanh et al., 2019), trains in seconds and needs no GPU at
+is 40% smaller and 60% faster than BERT while keeping 97% of its language understanding (Sanh et al., 2019), trains in seconds and needs no GPU at
 inference.
 
 ### 4D Multi-step retrieval
@@ -205,11 +205,11 @@ Test split (51 items with evidence):
 | Router (full) | 0.412 | 0.608 | 0.509 |
 | − per-trial BM25 lists | 0.412 | 0.588 | 0.501 |
 | − Evidence-Frame list | **0.235** | 0.588 | **0.376** |
-| − dense | 0.431 | 0.608 | 0.518 |
+| − dense | 0.412 | 0.608 | 0.508 |
 
 - **The Evidence-Frame list is the component that matters.** Without it, hit@1 drops from 0.41 to 0.24 and MRR from 0.51 to 0.38; the same direction on dev (MRR 0.411 → 0.314). Ranking chunks that contain an extracted result for the asked trial and outcome puts the answer first.
 - **Per-trial lists** have a small effect at k = 5.
-- **Dense** helps on dev (hit@5 0.60 vs 0.533) but not on test (MRR 0.509 vs 0.518). The effect is inside the confidence intervals, so it is reported as "no measurable contribution of dense retrieval in the router on this corpus". It is kept because it is the only signal for lay-language questions: dense alone and the fixed hybrid are the best strategies on semantic test questions (0.429 each).
+- **Dense** helps on dev (hit@5 0.60 vs 0.533) but not on test (MRR 0.509 vs 0.508). The effect is inside the confidence intervals, so it is reported as "no measurable contribution of dense retrieval in the router on this corpus". It is kept because it is the only signal for lay-language questions: dense alone and the fixed hybrid are the best strategies on semantic test questions (0.429 each).
 
 ### 6.3 Intent classification (4C, `results/p6_intent/`)
 
@@ -253,6 +253,23 @@ Test split (51 items with evidence):
 - **Decision rule, fixed before running it, applied on DEV:** NLI may remove claims only if it raises dev F1. Dev F1 was 0.98 without NLI and 0.914 with it, so **NLI is advisory**: it is shown as a warning and never removes a sentence. Test confirms the direction (0.965 vs 0.926).
 - **Known weakness:** direction errors in wording. Mitigation: numbers and the significance inference come from the extraction, not from the generator.
 
+### 6.4b Run-to-run variance (two complete P9 runs: `6ebdda1` and the official `03062cb`)
+The code, data, indexes and configuration were identical in both runs (`git diff 6ebdda1 03062cb -- src data configs` is
+empty); the official numbers in this report are from `03062cb`.
+- **Unchanged:** every retrieval metric of every strategy except one ablation row; every value accuracy, the
+  correct-abstention rates and every dev choice (context, generator); chunk-size and decomposition results; HNSW recall.
+- **Changed:**
+  - "router − dense" on test: hit@1 0.431 → 0.412, MRR 0.518 → 0.508;
+  - the Qwen runs' abstain and unsupported rates by up to 0.02 (one test item, T42, went from "partial" to "abstain");
+  - every timing column.
+- **Cause:** the knowledge-graph step stores the named trials in a Python `set` of strings. Python randomises string
+  hashing per process, so the order of the per-trial ranking lists, and with it the order of tied RRF scores and of
+  the sources in the prompt, can differ between runs. Different prompts gave 19 new cached model answers. Without
+  dense retrieval there are more exact ties, which is why only that ablation row moved.
+- **Consequence:** differences of about ±0.01–0.02 between runs are noise, well inside every confidence interval.
+  The fix is a deterministic tie-break (sort by score, then chunk id; ordered trial lists). It was not applied, so
+  that the reported run matches the submitted code (§9).
+
 ### 6.5 Multi-step retrieval (4D ablation, `results/p9/report_decomposition.md`)
 
 Queries naming two or more trials (test: 7 queries, 21 trial mentions):
@@ -292,8 +309,8 @@ inputs at 256 sub-tokens anyway.
 | Index | recall@10 vs exact (MiniLM / bge / PubMedBERT) | Build | Query |
 |---|---|---|---|
 | Flat (exact) | 1.0 / 1.0 / 1.0 | ≈ 1 ms | 0.002–0.004 ms |
-| HNSW M=16, ef=16 | 0.973 / 0.945 / 0.963 | 68–83 ms | 0.001–0.002 ms |
-| HNSW M=32, ef=64 | 0.996 / 0.998 / 0.994 | 67–84 ms | 0.002–0.003 ms |
+| HNSW M=16, ef=16 | 0.973 / 0.945 / 0.963 | 69–87 ms | 0.001–0.003 ms |
+| HNSW M=32, ef=64 | 0.996 / 0.998 / 0.994 | 69–84 ms | 0.002–0.003 ms |
 
 At this corpus size exact search is already far below a millisecond. HNSW costs 70–80× more build time and loses up
 to 5.5% recall for no useful speed-up. **The flat index is kept.** HNSW would pay off at around 10⁶ vectors; the
@@ -302,7 +319,7 @@ setting M=32, ef=64 keeps more than 99% of the exact results if the corpus grows
 ### 6.7 Generation: context length, model size, latency (`results/p9/report_generation.md`)
 
 **Context length:** a 9-setting grid on dev with Qwen2.5-1.5B (passages × characters per source).
-- 3 passages × 300 characters (median prompt 769 tokens) gave the best value accuracy (0.364), answered all open questions and had the fewest unsupported sentences (0.158).
+- 3 passages × 300 characters (median prompt 781 tokens) gave the best value accuracy (0.364), answered all open questions and had the fewest unsupported sentences (0.158).
 - Longer contexts did not help: 6 × 600 (1456 tokens) reached 0.273 accuracy with 0.40 unsupported. Earlier runs showed the small models fall back to "the sources do not contain this information" on long prompts.
 
 **Model size and generator:**
@@ -311,11 +328,11 @@ setting M=32, ef=64 keeps more than 99% of the exact results if the corpus grows
 |---|---|---|---|---|---|---|---|
 | Template (no model) | – | 0.455 | **0.610** [0.463, 0.756] | **0.058** | 0.226 | – | ≈ 0 |
 | Qwen2.5-0.5B-Instruct | 0.49 B | 0.091 | 0.073 [0.0, 0.171] | 0.846 | 0.774 | 71.7 | 0.65 |
-| Qwen2.5-1.5B-Instruct | 1.54 B | 0.364 | 0.317 [0.195, 0.463] | 0.308 | 0.170 | 58.7 | 0.88 |
-| Qwen2.5-3B-Instruct | 3.09 B | 0.364 | 0.488 [0.341, 0.659] | 0.327 | 0.453 | 44.9 | 0.96 |
+| Qwen2.5-1.5B-Instruct | 1.54 B | 0.364 | 0.317 [0.195, 0.463] | 0.321 | 0.189 | 59.2 | 0.88 |
+| Qwen2.5-3B-Instruct | 3.09 B | 0.364 | 0.488 [0.341, 0.659] | 0.312 | 0.472 | 39.4 | 0.88 |
 | **Template → Qwen 1.5B (final)** | – | **0.545** | 0.610 | – | 0.075 | – | – |
 
-- **Accuracy grows with model size** (0.07 → 0.32 → 0.49 on test), and throughput falls (72 → 59 → 45 tokens/s on the GPU).
+- **Accuracy grows with model size** (0.07 → 0.32 → 0.49 on test), and throughput falls (72 → 59 → 39 tokens/s on the GPU).
 - **Even the 3B model doesn't reach the template,** and about a third of every model's raw sentences are unsupported. The verifier removes them before anything is shown, so this is the measured case for verification.
 - **The final generator was chosen on dev:** the template answers whenever extracted results exist, and Qwen 1.5B is used only when the template has nothing (questions answered from passages).
   - On dev this combination was best (value accuracy 0.545, every open question answered, abstain rate 0.067).
@@ -394,8 +411,9 @@ Hardware footprint:
    - switch the dense model to bge-small;
    - re-tune the semantic router weights on dev;
    - consider domain query rewriting (§7.2).
-4. **Re-verify the reference set** after the student's corrections and report the final numbers on verified items only.
-5. **Prefer the template generator where correctness matters most.** A bigger LLM is not automatically better here; any generator should keep the verifier in front of the user.
+4. **Make retrieval fully deterministic:** sort tied RRF scores by chunk id and keep named trials in a fixed order (§6.4b).
+5. **Re-verify the reference set** after the student's corrections and report the final numbers on verified items only.
+6. **Prefer the template generator where correctness matters most.** A bigger LLM is not automatically better here; any generator should keep the verifier in front of the user.
 
 ## 10. AI usage
 

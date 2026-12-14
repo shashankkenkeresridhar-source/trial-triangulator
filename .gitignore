@@ -36,4 +36,3 @@ logs_*.txt
 *.zip
 ai_log_append_*.md
 *.whl
-demo_data.tgz

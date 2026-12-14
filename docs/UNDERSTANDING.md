@@ -484,3 +484,6 @@ Value tolerance 0.005 (equal at two decimals): 0.82 vs 0.83 is a real difference
 - **Context:** 3 passages × 300 characters (dev grid). **Embedding:** MiniLM kept (bge-small better by one dev query; no measurable effect inside the router). **Index:** flat.
 - On a Mac the generator runs in float16 on Apple Silicon (MPS) to fit in 8 GB; `scripts/warmup.py` checks every component before the demo.
 - Deliverables: `docs/REPORT.md`, `data/DATASET_CARD.md`, `docs/AI_USAGE_DECLARATION.md`, `docs/DEMO_SCRIPT.md`, `docs/CHEAT_SHEET.md`, README rewritten.
+
+### P10c: the official P9 run is `03062cb`
+Two complete runs with identical code, data and configuration. Only one ablation row (router − dense) and the Qwen abstain/unsupported rates moved, by ≤ 0.02, plus timings. Cause: named trials are kept in a Python set of strings, and string hashing is randomised per process, so tie order in RRF and the order of sources in the prompt can change (19 new cached answers). Documented in report §6.4b; the deterministic tie-break is a recommendation and was not applied, so the reported run matches the submitted code.

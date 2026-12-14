@@ -435,3 +435,22 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What the AI generated**: `auto:` generator with a template fallback when no model can be loaded; float16 on Apple Silicon; `scripts/warmup.py`; `docs/REPORT.md` (all numbers from results/), `data/DATASET_CARD.md`, `docs/AI_USAGE_DECLARATION.md`, `docs/DEMO_SCRIPT.md`, `docs/CHEAT_SHEET.md`, new README; references completed (Qwen licences, DistilBERT, DeBERTa-v3, SBERT, MiniLM, BGE, Qwen2.5 report).
 **Corrections during writing**: removed report statements not backed by measurements (parameter totals, index sizes, the content of the T52 answer).
 **By me:** *[TO FILL IN: read the report; fill the student fields; verification status]*
+
+---
+
+## P10: Final configuration, report, documentation (2026-12-14, 13:30–15:15)
+
+**What I sent**: the P9 results (`6ebdda1`), later a second complete run (`03062cb`, official).
+**Decisions made on DEV by rules stated in advance, checked by me**: generator = template first, Qwen 1.5B when the template has nothing (dev value accuracy 0.545 vs 0.455 template); context 3 passages × 300 characters; chunk size 256; MiniLM kept; flat index. *[TO FILL IN: I agree / changed …]*
+**What the AI generated**:
+- `auto:` generator (template fallback when no model can be loaded); float16 on Apple Silicon; `scripts/warmup.py`;
+- `docs/REPORT.md`, `data/DATASET_CARD.md`, `docs/AI_USAGE_DECLARATION.md`, `docs/DEMO_SCRIPT.md`, `docs/CHEAT_SHEET.md`, new README;
+- answer-level 4D ablation (`planner.decompose` / `planner.structured_lookup` switches; full plan vs one retrieval vs top-1 passage).
+
+**Checks and corrections**:
+- I asked whether everything up to P9 met the brief. The AI listed one unmet requirement (verified reference answers: my task) and four weak points (4D answer dependence, thin answer-quality metric, unchecked references, no fresh-clone test).
+- Every added reference and licence was opened and compared on 2026-12-14. Corrected: the BGE paper title ("C-Pack: Packed Resources For General Chinese Embeddings") and the DistilBERT claim ("40% smaller, 60% faster, keeps 97%").
+- Removed report statements not backed by measurements (parameter totals, index sizes, the content of the T52 answer).
+- Two P9 runs with identical code differed slightly. Cause: Python's per-process string-hash randomisation changes tie order (named trials kept in a set). `03062cb` is the official run; the variance is documented in report §6.4b.
+
+**By me:** *[TO FILL IN]*

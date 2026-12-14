@@ -65,7 +65,8 @@ def plan(engine: RetrievalEngine, query: str) -> dict:
     trials = named or (list(ginfo.get("target_trials", [])) if intent in ("relational", "multi_hop") else [])
     outcomes = list(ginfo.get("entities", {}).get("OUTCOME", []))
     names = _names()
-    decompose = (len(trials) >= 2 or intent == "multi_hop") and 0 < len(trials) <= MAX_STEPS
+    decompose = (len(trials) >= 2 or intent == "multi_hop") and 0 < len(trials) <= MAX_STEPS \
+        and engine.config.get("planner", {}).get("decompose", True)   # switch for the 4D ablation
     steps = []
     if decompose:
         for t in trials:
