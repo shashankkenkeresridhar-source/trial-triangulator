@@ -561,7 +561,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T44 · conflict · expected: `flag_scope`
+### - [x] T44 · conflict · expected: `flag_scope`
 
 **Query:** DELIVER reports two different primary hazard ratios, 0.82 and 0.83. Is that a contradiction?
 
@@ -589,12 +589,21 @@ Correction / comment:
 
 **Query:** The EMPEROR-Preserved registry gives a primary HR of 0.79 but the blood-pressure analysis paper gives 0.80. Which one is right?
 
-**Reference answer:** Both, different scope: registry 0.79 (0.69-0.90) in the randomised set (5988); the SBP paper's 0.80 (0.70-0.92) comes from its own models on 2912 + 2881 patients at risk. Not a genuine contradiction.
+**Reference answer:** Both, different scope: registry 0.79 (95.03% CI 0.69-0.90) in the randomised set (2991 + 2997 = 5988); the SBP paper's 0.80 (0.70-0.92) is a week-4 landmark analysis (Table 3) that only includes patients with a week-4 SBP measurement and no event before it (2912 + 2881 at risk). Not a genuine contradiction.
 
 - `registry:NCT03057951` · Results: primary outcome: Time to First Event of Adjudicated Cardiovas · [https://clinicaltrials.gov/study/NCT03057951](https://clinicaltrials.gov/study/NCT03057951)  
   > Hazard Ratio (HR) 0.79 (95.03% CI 0.69 to 0.90)
+- `registry:NCT03057951` · Results: primary outcome: Time to First Event of Adjudicated Cardiovas · [https://clinicaltrials.gov/study/NCT03057951](https://clinicaltrials.gov/study/NCT03057951)  
+  > Number analysed (Participants): Placebo: 2991; 10 mg Empagliflozin: 2997
+- `registry:NCT03057951` · Study overview · [https://clinicaltrials.gov/study/NCT03057951](https://clinicaltrials.gov/study/NCT03057951)  
+  > Enrollment: 5988 (ACTUAL)
 - `publication:PMC9890225` · Results > Effect of empagliflozin on outcomes · [https://pmc.ncbi.nlm.nih.gov/articles/PMC9890225/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9890225/)  
   > HR (95% CI) | 0.80 (0.70, 0.92) | 0.72 (0.61, 0.85)
+- `publication:PMC9890225` · Results > Effect of empagliflozin on outcomes · [https://pmc.ncbi.nlm.nih.gov/articles/PMC9890225/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9890225/)  
+  > 390/2912 (13.4) | 468/2881 (16.2)
+- `publication:PMC9890225` · Results > Effect of empagliflozin on outcomes · [https://pmc.ncbi.nlm.nih.gov/articles/PMC9890225/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9890225/)  
+  > Only patients with an on-treatment SBP measurement at the Week 4 visit without an event or censoring before the day of the visit 4 SBP measurement are included in the landmark analysis.
+- note: 5988 = registry enrolment = 2991 + 2997; the paper's 2912 + 2881 = 5793 are patients still at risk at the week-4 landmark.
 
 Correction / comment: 
 
@@ -615,12 +624,15 @@ Correction / comment:
 
 **Query:** Do the EMPULSE registry record and the EMPULSE paper report the same primary result?
 
-**Reference answer:** Same estimate, different p-value: win ratio 1.36 (1.09-1.68) in both; the registry gives p=0.0027, the paper p=0.0054 for the stratified win ratio. A reporting/analysis-method difference, not a contradiction in the effect.
+**Reference answer:** Same estimate, different p-value: stratified win ratio 1.36 (1.09-1.68) in both. The registry's p=0.0027 is one-sided (its comment: p-value for WR<=1.0, one-sided); the paper reports two-sided P values, p=0.0054 (= 2 x 0.0027). A reporting difference, not a contradiction in the effect.
 
 - `registry:NCT04157751` · Results: primary outcome: Percentage of Pairwise Comparisons With Wins · [https://clinicaltrials.gov/study/NCT04157751](https://clinicaltrials.gov/study/NCT04157751)  
-  > 1.36 (95% CI 1.09 to 1.68)
+  > Stratified Win Ratio 1.36 (95% CI 1.09 to 1.68); p-value 0.0027
 - `publication:PMC8938265` · Results > Primary outcome · [https://pmc.ncbi.nlm.nih.gov/articles/PMC8938265/](https://pmc.ncbi.nlm.nih.gov/articles/PMC8938265/)  
   > yielding a win ratio of 1.36 in favor of empagliflozin (95% CI: 1.09-1.68, P = 0.0054)
+- `publication:PMC8938265` · Results > Primary outcome · [https://pmc.ncbi.nlm.nih.gov/articles/PMC8938265/](https://pmc.ncbi.nlm.nih.gov/articles/PMC8938265/)  
+  > Data are given as point estimates and 95% CI, with two-sided P values
+- note: The registry's one-sided label is in its statistical-analysis comment on ClinicalTrials.gov (checked 2026-12-14); that comment is not in the indexed registry text.
 
 Correction / comment: 
 
@@ -628,10 +640,12 @@ Correction / comment:
 
 **Query:** DELIVER planned about 11000 patients but enrolled far fewer. Does the record contradict itself?
 
-**Reference answer:** No: the detailed description gives the planned estimate (approximately 11000); actual enrolment was 6263. A difference between planned and actual (reporting period), not a contradiction.
+**Reference answer:** No: the two numbers count different things. The detailed description estimates that approximately 11000 patients would need to be enrolled (screened) to reach a target of approximately 6100 randomised patients; actual enrolment (randomised) was 6263, slightly above that target. Planned vs actual, not a contradiction.
 
 - `registry:NCT03619213` · Detailed description · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
   > It is estimated that approximately 11000 patients
+- `registry:NCT03619213` · Detailed description · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
+  > to reach the target of approximately 6100 randomised patients
 - `registry:NCT03619213` · Study overview · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
   > Enrollment: 6263 (ACTUAL)
 
@@ -641,12 +655,16 @@ Correction / comment:
 
 **Query:** EMPEROR-Reduced shows an overall benefit, but in Europe the hazard ratio was 0.94. Do these conflict?
 
-**Reference answer:** No: overall HR 0.75 (0.65-0.86) for the whole randomised set; 0.94 is a regional subgroup estimate, and the treatment-by-region interaction was not significant (P=0.10). Scope (entity/subgroup) difference.
+**Reference answer:** No: overall HR 0.75 (95.04% CI 0.65-0.86) for the whole randomised set; 0.94 (0.74-1.18) is the Europe subgroup estimate. The paper reports a treatment-by-region interaction P = 0.10 for the primary outcome and P = 0.031 after adjusting for baseline covariates. Scope (subgroup) difference, not a contradiction.
 
 - `registry:NCT03057977` · Results: primary outcome: Time to the First Event of Adjudicated Cardi · [https://clinicaltrials.gov/study/NCT03057977](https://clinicaltrials.gov/study/NCT03057977)  
   > Hazard Ratio (HR) 0.75 (95.04% CI 0.65 to 0.86)
 - `publication:PMC8599078` · Results > Influence of region and race/ethnicity on effect of empaglif · [https://pmc.ncbi.nlm.nih.gov/articles/PMC8599078/](https://pmc.ncbi.nlm.nih.gov/articles/PMC8599078/)  
   > The treatment-by-region interaction was P = 0.10 for the primary outcome
+- `publication:PMC8599078` · Results > Influence of region and race/ethnicity on effect of empaglif · [https://pmc.ncbi.nlm.nih.gov/articles/PMC8599078/](https://pmc.ncbi.nlm.nih.gov/articles/PMC8599078/)  
+  > least pronounced in Europe (hazard ratios of 0.94 and 0.96, respectively)
+- `publication:PMC8599078` · Results > Influence of region and race/ethnicity on effect of empaglif · [https://pmc.ncbi.nlm.nih.gov/articles/PMC8599078/](https://pmc.ncbi.nlm.nih.gov/articles/PMC8599078/)  
+  > (interaction P = 0.031)
 
 Correction / comment: 
 
@@ -685,7 +703,7 @@ Correction / comment:
 
 **Query:** What does the FDA review of EMPEROR-Preserved say about the primary endpoint?
 
-**Reference answer:** Missing: the EMPEROR-Preserved FDA review exists but is a scanned PDF without a text layer (text quality 0.03), so it is not in the searchable corpus. The registry result is available instead: HR 0.79 (0.69-0.90).
+**Reference answer:** Missing: the EMPEROR-Preserved FDA review exists, but only its cover pages have machine-readable text; the review body has no usable text layer (text quality 0.03), so it is not in the searchable corpus. The registry result is available instead: HR 0.79 (0.69-0.90).
 
 - `registry:NCT03057951` · Results: primary outcome: Time to First Event of Adjudicated Cardiovas · [https://clinicaltrials.gov/study/NCT03057951](https://clinicaltrials.gov/study/NCT03057951)  
   > Hazard Ratio (HR) 0.79 (95.03% CI 0.69 to 0.90)

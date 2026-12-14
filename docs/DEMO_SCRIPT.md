@@ -33,7 +33,7 @@ Query: **`compare DAPA-HF and DELIVER on cardiovascular death`**
 Optional: `How many participants were randomised in NCT03036124?` The system abstains instead of listing hazard ratios: counts are not Evidence Frames (answer-type check, decided on this dev query).
 
 Query: **`What was the effect of empagliflozin on stroke in EMPEROR-Preserved?`**
-- The system abstains. Missing information shows no stroke result, plus the known gap: the FDA review is a scanned PDF without a text layer.
+- The system abstains. Missing information shows no stroke result, plus the known gap: the FDA review body has no usable text layer.
 
 ## 5. Compare retrievers (1 min), Compare tab
 Query: **`which trials tested dapagliflozin`**

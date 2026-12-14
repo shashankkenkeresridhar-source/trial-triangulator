@@ -488,3 +488,12 @@ one retrieval, and one passage was worse.
 - **Decision:** the pre-specified dev rule is followed (config changed to 6 passages × 1200 chars), not overridden after seeing the result. Generator choice unchanged (template → 1.5B; computed per item from generation.json, the same computation reproduces the 03062cb values 0.545 / 0.61 / 0.075).
 - **By Claude:** REPORT §6.4b, §6.7 table and text, §7.3 measured effect of P10e (template abstains on D06, D14, T03, T25, T37; the 1.5B then answers D06/T03 with a wrong value), §8 config row; CHEAT_SHEET, UNDERSTANDING, DEMO_SCRIPT numbers; configs/default.yaml.
 - **By me:** *[TO FILL IN: numbers in REPORT §6.7 checked against results/p9/report_generation.md]*
+
+## P10h (2026-12-14): T45 verified, answer made precise
+- **By me:** checked T45 on ClinicalTrials.gov (NCT03057951, outcome 1: HR 0.79, 95.03% CI 0.69 to 0.90, p 0.0003, randomised set, 2991 + 2997) and in PMC9890225 (Table 3 "Landmark analysis": 0.80 (0.70, 0.92), 390/2912 vs 468/2881; footnote: only patients with a week-4 SBP measurement and no event before it).
+- **By Claude:** T45 answer now names the week-4 landmark analysis; evidence extended (registry numbers analysed, enrolment 5988, paper Table 3 row and footnote). Values unchanged. REPORT §6 verifier bullet and §7.7 updated.
+
+## P10i (2026-12-14): manual verification of T35–T53, reference corrections
+- **By me:** verified T35–T53 (19 test items: all multi-hop, conflict and missing-information items) against ClinicalTrials.gov, the PMC papers, the FDA review PDFs and the Drugs@FDA listing for NDA 204629. Decided the labels T50 `partial_missing`, T51 `abstain`, T52 `abstain`. Found: T47 registry p is one-sided; T48 11000 = to be enrolled for ~6100 randomised; T49 adjusted interaction P = 0.031; T53 review body has no text layer although it is not a scan (browser search finds 0 hits for visible body text).
+- **By Claude:** reworded T47, T48, T49, T53 (values unchanged) and extended their evidence (all snippets located in the database); T45 as in P10h. Found while checking: the EMPULSE KCCQ "unexplained difference" (1.522 vs 0.67) is two different outcomes (≥10-point improvement vs ≥5-point deterioration) mapped to one outcome key; documented in REPORT §7 and §9, not fixed (seen on test). REPORT status note (19 of 53 verified), §7.7 resolution, dataset card / demo script / understanding notes: "scanned" corrected.
+- Numbers in the report were computed before these corrections and are not rerun.

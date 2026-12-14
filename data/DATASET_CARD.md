@@ -45,7 +45,7 @@ python -m scripts.build_corpus_db --rebuild && python -m scripts.build_index --r
 - **Deliberate gaps** (the system must report them as missing information):
   - DAPA-MI has no open-access publication.
   - EMPEROR-Reduced has no FDA review on Drugs@FDA.
-  - The EMPEROR-Preserved FDA review (NDA 204629 SUPPL-33) is a scanned PDF without a usable text layer (text quality 0.03 with pypdf and pdfminer.six). It is excluded rather than indexed as unreadable text; OCR would be needed.
+  - The EMPEROR-Preserved FDA review (NDA 204629 SUPPL-33) has machine-readable text only on its cover pages; the review body has no usable text layer (text quality 0.03 with pypdf and pdfminer.six). It is excluded rather than indexed as unreadable text; OCR would be needed.
 - **Publication selection:** capped at 2 per trial. Secondary analyses (subgroups, regions, HRQoL, biomarkers) dominate, which is useful for scope conflicts but not a systematic review.
 - **FDA label tables** mix several trials (e.g. DECLARE, DAPA-CKD) in one table. Numbers from those rows are deliberately not extracted.
 - **Snapshot:** registry records change over time. The corpus reflects the download dates stored in the database.

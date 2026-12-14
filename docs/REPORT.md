@@ -6,8 +6,10 @@ Domain A (healthcare research). Repository: `https://github.com/shashankkenkeres
 > **Status of the numbers.** All results below were measured on the final system (`results/`), but the evaluation
 > set's reference answers were drafted with AI assistance and are verified item by item by the student
 > (`eval/VERIFICATION_CHECKLIST.md`, `python -m eval.mark_verified`). Test-set numbers are final only for verified
-> items; the number of verified items is printed in every evaluation output. *[Student: update this note after
-> verification: "N of 53 test items verified".]*
+> items; the number of verified items is printed in every evaluation output. **Status (2026-12-14): 19 of 53 test items
+> verified by hand against the original sources** (T35–T53: all multi-hop, conflict and missing-information items).
+> The other 34 (exact, semantic, temporal, relational) are drafted from the registry records and cross-checked
+> automatically (`python -m eval.check_registry_answers`), but not yet verified by hand.
 
 ---
 
@@ -35,7 +37,8 @@ a contradiction engine, a multi-step planner and a verifier, with a small genera
 Trials: EMPEROR-Reduced, EMPEROR-Preserved, DELIVER, EMPULSE, DETERMINE-Preserved/-Reduced,
 EMPERIAL-Preserved/-Reduced, DAPA-HF, DAPA-MI. **Known gaps, kept on purpose and reported by the system:**
 DAPA-MI has no open-access publication; EMPEROR-Reduced has no FDA review on Drugs@FDA; the EMPEROR-Preserved
-review was downloaded but is a scanned PDF without a text layer (text quality 0.03) and is excluded rather than
+review was downloaded, but only its cover pages have machine-readable text; the review body has no usable text
+layer (text quality 0.03; even a browser search finds none of the visible body text) and is excluded rather than
 indexed as gibberish. Raw data is not committed; `python -m scripts.fetch_corpus` rebuilds it from
 `configs/corpus.yaml`. Personal data: registry contact fields are stripped; author lists, affiliations and
 reference lists (back-matter) are not indexed and produce no entities or relations.
@@ -247,7 +250,7 @@ Test split (51 items with evidence):
 - **The three rules catch every corrupted number, trial, citation and invented result**, with 4 false alarms on 55 correct sentences.
 - **The four false alarms are explainable:**
   - T37 is a sum (3730 + 5988): the verifier has no arithmetic.
-  - T44 and T45 quote participant counts that were not in their evidence chunks at the time of this run. For T44 this was a gap in the evidence list, not in the answer: after manual verification (2026-12-14) the evidence was extended to the results lines and the enrolment line (6263 = 3131 + 3132; 4372 = 2200 + 2172 is a sum). The numbers in this table were computed with the original evidence list.
+  - T44 and T45 quote participant counts that were not in their evidence chunks at the time of this run. In both cases this was a gap in the evidence list, not in the answer: after manual verification (2026-12-14) the evidence was extended to the results and enrolment lines (T44: 6263 = 3131 + 3132; 4372 = 2200 + 2172 is a sum. T45: 5988 = 2991 + 2997; the paper's 2912 + 2881 are the patients at risk in its week-4 landmark analysis). The numbers in this table were computed with the original evidence list.
   - T53 quotes a number from a corpus-gap note.
 - **No rule detects a flipped direction.** NLI catches only 3 of 9, and as a gate it rejects 22 correct sentences, because on registry-style text ("Hazard Ratio (HR) 0.74 (95% CI …)") the model is unreliable.
 - **Decision rule, fixed before running it, applied on DEV:** NLI may remove claims only if it raises dev F1. Dev F1 was 0.98 without NLI and 0.914 with it, so **NLI is advisory**: it is shown as a warning and never removes a sentence. Test confirms the direction (0.965 vs 0.926).
@@ -404,11 +407,13 @@ The final row is computed per item from the template and 1.5B rows of `results/p
    - sentences cut at chunk boundaries;
    - prognostic associations read as drug effects.
 
-   What remains: estimates in FDA label tables, whose rows mix several trials, are deliberately not extracted. The EMPULSE KCCQ odds ratio (registry 1.522 vs publication 0.67) stays an "unexplained difference": probably a different responder threshold, but not confirmed, so the system does not claim it.
+   What remains: estimates in FDA label tables, whose rows mix several trials, are deliberately not extracted. The EMPULSE KCCQ odds ratios (registry 1.522 vs publication 0.67) are flagged as an "unexplained difference". Checked by hand after the test run: they are **different outcomes**. 1.522 (0.927–2.501) is the odds of a ≥10-point *improvement* in KCCQ-TSS (registry; also Table 2 of PMC8938265), while 0.67 (0.35–1.30) in PMC9311476 is the odds of a ≥5-point *deterioration*. Both are mapped to the same canonical outcome `kccq_tss`, so the measure rule cannot separate them; the system's "unexplained" label is cautious rather than wrong, but the right label is a measure difference. The fix is responder-direction and threshold in the outcome key (§9, recommendation 7); it was not applied after seeing the test set.
 6. **Small models:**
    - Qwen 0.5B abstains on 77% of test questions and invents numbers, citation formats and swapped trial results (e.g. DELIVER's numbers presented as DAPA-HF's).
    - The verifier rejected those sentences in every inspected case. The system abstained instead of stating them.
-7. **Reference-answer gaps** found by the verifier evaluation: T44 and T45 quote participant counts that were not in their evidence chunks. T44 was checked against ClinicalTrials.gov on 2026-12-14: the answer is correct (0.82 (0.73–0.92) full analysis set, 6263 randomised; 0.83 (0.73–0.95) LVEF < 60% subpopulation, 2200 + 2172 = 4372); only the evidence list was incomplete, and it now includes the results and enrolment lines. The retrieval, generation and verifier numbers in this report were computed before this change (T44 evidence then pointed only to the outcome descriptions). T50 (`partial_missing`) and T51 (`abstain`) ask structurally the same thing but have different expected behaviours. *[Student: resolution after verification.]*
+7. **Reference-answer gaps** found by the verifier evaluation: T44 and T45 quote participant counts that were not in their evidence chunks. T44 was checked against ClinicalTrials.gov on 2026-12-14: the answer is correct (0.82 (0.73–0.92) full analysis set, 6263 randomised; 0.83 (0.73–0.95) LVEF < 60% subpopulation, 2200 + 2172 = 4372); only the evidence list was incomplete, and it now includes the results and enrolment lines. T45 was checked the same day: registry 0.79 (95.03% CI 0.69–0.90, randomised set, 2991 + 2997) and the paper's 0.80 (0.70, 0.92) from Table 3, a week-4 landmark analysis restricted to patients with a week-4 SBP measurement and no earlier event (2912 + 2881). The answer now names the landmark analysis, and the evidence includes the table footnote. The retrieval, generation and verifier numbers in this report were computed before this change (T44 evidence then pointed only to the outcome descriptions). T50 (`partial_missing`) and T51 (`abstain`) ask structurally the same thing but have different expected behaviours. **Resolution after verification (2026-12-14):** both labels kept. For T50 a partial answer exists (DAPA-MI registry result, win ratio 1.34 (1.20–1.50), verified), so `partial_missing` is right; for T51 nothing answers "what did the FDA conclude" (Drugs@FDA lists label and letter for NDA 204629 SUPPL-26, but no review), so `abstain` is right.
+
+   Manual verification of T35–T53 also corrected the wording (not the values) of five reference answers: T47 (the registry p = 0.0027 is one-sided, the paper's 0.0054 two-sided, 2 × 0.0027), T48 (11000 is the number to be enrolled/screened for a target of ~6100 randomised; 6263 were randomised), T49 (the paper also reports an adjusted region interaction P = 0.031, so "not significant" was too strong), T53 ("scanned" was wrong: the review body has no usable text layer) and T45 (landmark analysis). Their evidence lists were extended with the sentences that support the new wording. All reported numbers were computed before these corrections.
 
 Unexpected results, explained:
 - Dense retrieval and the domain embedding model help less than expected: the questions turn on names and numbers.
@@ -446,8 +451,9 @@ Hardware footprint:
    - re-tune the semantic router weights on dev;
    - consider domain query rewriting (§7.2).
 4. **Make retrieval fully deterministic:** sort tied RRF scores by chunk id and keep named trials in a fixed order (§6.4b).
-5. **Re-verify the reference set** after the student's corrections and report the final numbers on verified items only.
+5. **Finish verifying the reference set** (34 exact/semantic/temporal/relational items remain), then rerun the evaluation once and report numbers on verified items only.
 6. **Prefer the template generator where correctness matters most.** A bigger LLM is not automatically better here; any generator should keep the verifier in front of the user.
+7. **Put responder direction and threshold into the outcome key** (≥10-point improvement vs ≥5-point deterioration), so the measure rule can explain differences like the EMPULSE KCCQ odds ratios (§7.5).
 
 ## 10. AI usage
 
