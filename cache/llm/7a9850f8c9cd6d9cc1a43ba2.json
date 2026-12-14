@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, the drug empagliflozin appears to help people with heart failure who still pump normally, according to the results presented in the Deliver trial.",
+ "latency_s": 0.478,
+ "prompt_tokens": 1529,
+ "output_tokens": 34,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:06"
+}

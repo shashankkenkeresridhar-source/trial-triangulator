@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trials that used a win ratio include DELIVER (NCT03619213), EMPULSE (NCT04157751), and DAPA-MI (NCT04564742). Specifically, the results show:\n\n- For DELIVER, the win ratio was 1.11 (95% CI: 1.03, 1.21).\n- For EMPULSE, the win ratio was 1.36 (95% CI: 1.09, 1.68).\n- For DAPA-MI, the win ratio was 1.34 (95% CI: 1.20, 1.50).\n\nThese win ratios indicate the relative improvement in outcomes favoring the treatment groups over the control group.",
+ "latency_s": 3.031,
+ "prompt_tokens": 1678,
+ "output_tokens": 177,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:47"
+}

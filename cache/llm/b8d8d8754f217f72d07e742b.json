@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The change in 6-minute walking distance at 12 weeks was 0 (-9 to 9) [S4] (registry:NCT03448419 · Planned outcomes).",
+ "latency_s": 0.608,
+ "prompt_tokens": 1466,
+ "output_tokens": 43,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:13"
+}

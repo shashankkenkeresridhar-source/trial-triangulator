@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The DELIVER study showed a hazard ratio of 0.88 (95% CI 0.74 to 1.05) for cardiovascular death, which was statistically significant at p=0.1678 [S2].",
+ "latency_s": 0.952,
+ "prompt_tokens": 1961,
+ "output_tokens": 53,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:41"
+}

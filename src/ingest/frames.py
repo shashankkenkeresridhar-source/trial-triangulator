@@ -68,6 +68,14 @@ ASSOC_RE = re.compile(r"\bassociated with\b|\bdoubling\b|\bper (?:1[- ]?)?(?:SD|
                       r"\b(?:top|bottom|highest|lowest) (?:fifth|quintile|quartile|tertile|third)\b|\bas compared to those\b|"
                       r"\(REF\)|\bindependent(?:ly)? predict", re.IGNORECASE)
 TOTAL_EVENTS_RE = re.compile(r"\brecurrent\b|\btotal (?:number of )?(?:\w+ ){0,3}events?\b|first and recurrent", re.IGNORECASE)
+# P8b: PDF text keeps its line breaks ("the composite\nendpoint"), so a literal space in these patterns missed real
+# sentences. Every space in them now matches any whitespace run.
+def _ws(rx: re.Pattern) -> re.Pattern:
+    return re.compile(rx.pattern.replace(" ?", r"\s*").replace(" ", r"\s+"), rx.flags)   # "end ?point" stays optional
+
+
+SUBGROUP_RE, PRIMARY_RE, OVERALL_RE, SENSITIVITY_RE, ASSOC_RE, TOTAL_EVENTS_RE = map(
+    _ws, (SUBGROUP_RE, PRIMARY_RE, OVERALL_RE, SENSITIVITY_RE, ASSOC_RE, TOTAL_EVENTS_RE))
 TIME_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(weeks?|months?|days?|years?)\b", re.IGNORECASE)
 STAT_CANON = {"hazard ratio": "hazard_ratio", "hr": "hazard_ratio", "odds ratio": "odds_ratio", "or": "odds_ratio",
               "relative risk": "relative_risk", "risk ratio": "relative_risk", "rr": "relative_risk",

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPULSE, the change in NT-proBNP concentration from baseline to day 30 was an adjusted geometric mean ratio of 0.90 (95% CI 0.82 to 0.98). This indicates that patients receiving 10 mg of Empagliflozin had a lower NT-proBNP level compared to those on placebo at day 30. [S2]",
+ "latency_s": 1.491,
+ "prompt_tokens": 865,
+ "output_tokens": 88,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:21"
+}

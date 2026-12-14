@@ -31,11 +31,19 @@ NUM_RE = re.compile(r"(?<![\w.])[-−]?\d+(?:\.\d+)?")
 STOP = {"the", "a", "an", "of", "in", "on", "for", "and", "or", "to", "what", "was", "were", "is", "did", "does", "which",
         "how", "many", "with", "than", "by", "at", "trial", "trials", "patients", "effect"}
 
-SYSTEM = ("You answer questions about clinical trials of SGLT2 inhibitors in heart failure. Use ONLY the numbered "
-          "sources. End every sentence with the ids of the sources it relies on, e.g. [S1] or [S2][S3]. Copy numbers "
-          "exactly as written in the sources. Say which population or analysis a number belongs to when the notes say "
-          "it is a subgroup, subpopulation or sensitivity analysis. If the sources do not answer the question, write: "
-          "\"The sources do not contain this information.\" Do not use outside knowledge. At most 120 words.")
+SYSTEM = """You answer questions about clinical trials of SGLT2 inhibitors in heart failure, using only the numbered sources.
+Rules:
+1. Answer the question directly in 1 to 5 sentences.
+2. End every sentence with the id of the source it comes from, written exactly like [S1] or [S2][S3].
+3. Copy every number exactly as it is written in the source.
+4. If a note says a result is for a subgroup, subpopulation or sensitivity analysis, say so in the sentence.
+5. Only if none of the sources is relevant, answer exactly: The sources do not contain this information.
+
+Example
+Question: What was the hazard ratio for the primary outcome in TRIAL-X?
+Sources:
+[S1] (registry:NCT00000000 · Results: primary outcome) Hazard Ratio (HR) 0.80 (95% CI 0.70 to 0.91); p-value 0.001
+Answer: In TRIAL-X, the hazard ratio for the primary outcome was 0.80 (95% CI 0.70 to 0.91; p=0.001) [S1]."""
 
 
 @dataclass
@@ -59,16 +67,19 @@ class Generation:
     prompt: str = ""
 
 
-def _window(text: str, anchors: list[str], width: int) -> str:
-    """A window of `width` characters around the first anchor found (the estimate, or a query word)."""
-    text = " ".join(text.split())
+def _clean(text: str) -> str:
+    return " ".join(text.split())
+
+
+def _window(text: str, anchors: list[str], width: int, pos: int | None = None) -> str:
+    """A window of `width` characters around `pos`, or around the first anchor found (a query word)."""
+    text = _clean(text)
     if len(text) <= width:
         return text
-    pos = -1
-    for a in anchors:
-        if a:
-            pos = text.find(a)
-            if pos >= 0:
+    if pos is None:
+        pos = -1
+        for a in anchors:
+            if a and (pos := text.find(a)) >= 0:
                 break
     start = max(0, pos - width // 3) if pos >= 0 else 0
     return ("…" if start else "") + text[start:start + width] + ("…" if start + width < len(text) else "")
@@ -78,50 +89,62 @@ def _value_strings(v) -> list[str]:
     if v is None:
         return []
     f = float(v)
-    out = [f"{f:g}", f"{f:.2f}", f"{f:.1f}"]
-    return list(dict.fromkeys(out))
+    return list(dict.fromkeys([f"{f:.2f}", f"{f:g}", f"{f:.1f}", f"{f:.3f}"]))
+
+
+def _estimate_pos(text: str, value, ci_low) -> int:
+    """Position of THIS estimate in the chunk: the value followed by its lower CI bound (P8b: the first plain
+    occurrence of "0.85" was often another number's CI bound, and the window then missed the estimate)."""
+    text = _clean(text)
+    vals, lows = _value_strings(value), _value_strings(ci_low)
+    first = -1
+    for vs in vals:
+        for m in re.finditer(r"(?<![\d.])" + re.escape(vs) + r"(?!\d)", text):
+            first = m.start() if first < 0 else first
+            if not lows or any(ls in text[m.end():m.end() + 60] for ls in lows):
+                return m.start()
+    return first
 
 
 def build_sources(conn, inv: dict, max_passages: int = 3, context_chars: int = 600) -> tuple[list[Source], list[str]]:
     """Numbered sources + analysis notes from an investigate() result. Fact sources use the ORIGINAL chunk text."""
     sources: list[Source] = []
-    seen_chunks: dict[int, str] = {}
+    by_chunk: dict[int, list[Source]] = {}
 
-    def chunk(cid):
-        r = conn.execute("SELECT c.text, c.heading, c.doc_id, d.trial_ids FROM chunks c JOIN documents d ON d.doc_id=c.doc_id "
-                         "WHERE c.chunk_id=?", (cid,)).fetchone()
-        return r
-
-    def add(cid, anchors, kind):
+    def add(cid, value=None, ci_low=None, words=None, kind="fact"):
         if cid is None:
             return None
-        if cid in seen_chunks:
-            return seen_chunks[cid]
-        r = chunk(cid)
+        r = conn.execute("SELECT c.text, c.heading, c.doc_id, d.trial_ids FROM chunks c JOIN documents d ON d.doc_id=c.doc_id "
+                         "WHERE c.chunk_id=?", (cid,)).fetchone()
         if not r:
             return None
-        sid = f"S{len(sources) + 1}"
-        trials = re.findall(r"NCT\d{8}", r[3] or "")      # stored as "NCT1,NCT2" (or a JSON list)
-        sources.append(Source(sid, r[2], r[1] or "", _window(r[0], anchors, context_chars), trials, kind))
-        seen_chunks[cid] = sid
-        return sid
+        need = [v for v in _value_strings(value)[:2]] if value is not None else []
+        for s_ in by_chunk.get(cid, []):        # reuse a window of this chunk only if it shows this estimate
+            if not need or any(n in s_.text for n in need):
+                return s_.sid
+        pos = _estimate_pos(r[0], value, ci_low) if value is not None else None
+        src = Source(f"S{len(sources) + 1}", r[2], r[1] or "", _window(r[0], words or [], context_chars, pos),
+                     re.findall(r"NCT\d{8}", r[3] or ""), kind)    # trial_ids stored as "NCT1,NCT2"
+        sources.append(src)
+        by_chunk.setdefault(cid, []).append(src)
+        return src.sid
 
     notes = []
     for f in inv.get("facts", []):
-        sid = add(f.get("chunk_id"), _value_strings(f.get("_value")), "fact")
+        sid = add(f.get("chunk_id"), f.get("_value"), f.get("_ci_low"))
         f["_sid"] = sid
         if sid:
             scope = f.get("scope") or "overall"
             notes.append(f"[{sid}] {f['trial']} · {f['outcome id']} · {f['estimate']}"
                          + (f" · {scope} analysis ({f.get('population') or 'see source'})" if scope != "overall" else ""))
     for c in inv.get("explained", []) + inv.get("conflicts", []):
-        sid = add(c.get("_chunk_id"), _value_strings(c.get("_value")), "fact")
+        sid = add(c.get("_chunk_id"), c.get("_value"), c.get("_ci_low"))
         c["_sid"] = sid
         if sid:
             notes.append(f"[{sid}] {c['trial']} · {c['outcome']}: {c['category']} ({c['reason']}) · {c['b']}")
     qwords = [w for w in re.findall(r"[A-Za-z][\w-]{3,}", inv.get("query", "")) if w.lower() not in STOP]
     for p in inv.get("passages", [])[:max_passages]:
-        add(p["chunk_id"], qwords, "passage")
+        add(p["chunk_id"], words=qwords, kind="passage")
     for g in inv.get("graph_answer", [])[:10]:
         sid = f"S{len(sources) + 1}"
         trials = re.findall(r"NCT\d{8}", g["link"])
@@ -131,9 +154,11 @@ def build_sources(conn, inv: dict, max_passages: int = 3, context_chars: int = 6
 
 
 def render_prompt(query: str, sources: list[Source], notes: list[str]) -> str:
+    """Notes first, sources next, the question LAST (small models attend most to the end of the prompt)."""
     src = "\n".join(f"[{s.sid}] ({s.doc_id} · {s.heading[:60]}) {s.text}" for s in sources) or "(no sources)"
     nts = "\n".join(f"- {n}" for n in notes) or "- none"
-    return f"Question: {query}\n\nSources:\n{src}\n\nNotes from the evidence analysis (not sources; do not cite):\n{nts}\n\nAnswer:"
+    return (f"Notes from the evidence analysis (help, not sources; do not cite them):\n{nts}\n\n"
+            f"Sources:\n{src}\n\nQuestion: {query}\nAnswer:")
 
 
 def template_answer(inv: dict, sources: list[Source]) -> str:

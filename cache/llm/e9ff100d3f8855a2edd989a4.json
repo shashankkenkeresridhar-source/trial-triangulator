@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The primary outcome hazard ratio for EMPEROR-Preserved was 0.79 (0.69 to 0.90) [S1].",
+ "latency_s": 0.715,
+ "prompt_tokens": 1210,
+ "output_tokens": 34,
+ "device": "cuda",
+ "created": "2026-12-14T10:55:35"
+}

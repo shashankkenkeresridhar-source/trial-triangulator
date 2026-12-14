@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The registry for NCT03036124 does not provide specific numbers on the total number of participants randomized. However, based on the results provided, approximately 2373 participants were included in the study. [S1]",
+ "latency_s": 0.905,
+ "prompt_tokens": 1223,
+ "output_tokens": 52,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:19"
+}

@@ -212,7 +212,7 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
                 "timepoint": (f.get("timepoint") or "")[:40], "source": f"{f['doc_id']} · {(f.get('heading') or '')[:40]}",
                 "extraction": "registry" if f.get("method") == "registry_structured" else "text",
                 "retrieved": "yes" if f.get("retrieved") else "no: other analysis of the same outcome",
-                "chunk_id": f["chunk_id"], "_value": f.get("value")} | (extra or {})
+                "chunk_id": f["chunk_id"], "_value": f.get("value"), "_ci_low": f.get("ci_low")} | (extra or {})
 
     facts, conflicts, explained, inferences, uncertainty = [], [], [], [], []
     for g in tri:
@@ -233,7 +233,8 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
                     "b sentence": " ".join((c["frame"].get("evidence") or "").split())[:200]
                     if c["frame"].get("method") != "registry_structured" else "(registry)",
                     "nli contradiction": c.get("nli_contradiction"),
-                    "_chunk_id": c["frame"].get("chunk_id"), "_value": c["frame"].get("value")}
+                    "_chunk_id": c["frame"].get("chunk_id"), "_value": c["frame"].get("value"),
+                    "_ci_low": c["frame"].get("ci_low")}
             if c["category"] in ("genuine_contradiction", "unexplained_difference"):
                 conflicts.append(item)
             elif c["category"] in EXPLAINED:
@@ -322,6 +323,14 @@ ABSTAIN_TEXT = ("The corpus does not contain enough verified evidence to answer 
                 "See 'Missing information' for what was looked for.")
 
 
+def nli_mode(engine: RetrievalEngine) -> str:
+    """gate | advisory: decided on the DEV split by scripts.eval_verifier (results/p8_verifier/nli_decision.json)."""
+    f = resolve_path(engine.config, "results_dir") / "p8_verifier" / "nli_decision.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8")).get("nli_mode", "gate")
+    return engine.config.get("verification", {}).get("nli_mode", "gate")
+
+
 def answer(engine: RetrievalEngine, query: str, k: int = 5, generator: str | None = None, use_nli: bool = True,
            max_passages: int | None = None, context_chars: int | None = None, checks: tuple[str, ...] | None = None) -> dict:
     """P8 (4F): investigate -> generate from numbered sources -> verify every claim -> if the verifier finds no
@@ -334,7 +343,7 @@ def answer(engine: RetrievalEngine, query: str, k: int = 5, generator: str | Non
     max_passages = max_passages or lcfg.get("max_context_passages", 3)
     context_chars = context_chars or lcfg.get("context_chars", 600)
     nli = get_nli(engine) if use_nli else None
-    verifier = Verifier(engine.tagger, nli, checks or ("citation", "numbers", "entities", "nli"))
+    verifier = Verifier(engine.tagger, nli, checks or ("citation", "numbers", "entities", "nli"), nli_mode=nli_mode(engine))
     rounds, kk, prev_sig = [], k, None
     for attempt in range(int(vcfg.get("max_retries", 2)) + 1):
         inv_k = investigate(engine, query, kk, use_nli=use_nli)

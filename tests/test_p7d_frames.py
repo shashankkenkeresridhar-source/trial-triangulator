@@ -106,3 +106,9 @@ assert f85.outcome_canonical == "primary_endpoint" and f85.scope == "sensitivity
 sec = "The composite endpoint of CV death or HHF was reduced (HR 0.75; 95% CI 0.65-0.85)."
 assert frames(sec)[0.75].outcome_canonical == "cv_death_or_hhf"              # "composite endpoint OF ..." is not the primary
 print("all P7g checks passed")
+
+# P8b: line breaks inside the key phrases (as in the FDA PDF text)
+wc_nl = wc_full.replace("the composite endpoint", "the composite\nendpoint").replace("worst case", "worst\ncase")
+f = frames(wc_nl)[0.85]
+assert f.outcome_canonical == "primary_endpoint" and f.scope == "sensitivity", (f.outcome_canonical, f.scope)
+print("all P8b whitespace checks passed")

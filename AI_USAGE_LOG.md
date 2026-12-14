@@ -396,3 +396,12 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **Verification by the AI (sandbox, old DB, no NLI, no model)**: unit tests; template answers on dev queries; verifier evaluation found and fixed its own bugs (direction corruption flipped "Reduced" inside "EMPEROR-Reduced"; "6" of "6MWD" read as a number; snippets located in only the first matching chunk).
 **Results to check on the server**: `results/p8_verifier/verifier_report.md` (with NLI), `results/p8_answers/dev_answers.md` (template vs Qwen 0.5B).
 **By me:** *[TO FILL IN]*
+
+---
+
+## P8b: Fixes from the first P8 server run (2026-12-14, 12:15)
+
+**What I sent**: verifier table with NLI (test), `dev_answers.md` (template vs Qwen2.5-0.5B).
+**What the review found**: NLI as a hard gate raised false alarms on correct sentences from 4/55 to 19/55 (F1 0.965 → 0.935) while catching 3/9 direction flips; Qwen 0.5B abstained on every dev query and used invented citation tags; template answers exposed two source-window bugs; the "composite endpoint" rule never matched the real text (line break).
+**Fix (AI-written)**: sentence-level NLI premise; NLI gate vs warning decided on the DEV split by a rule stated in advance; stricter prompt with a worked example; Qwen 1.5B/3B added; source windows anchored on value + CI, one per estimate; whitespace-tolerant frame patterns. Tests added.
+**By me:** *[TO FILL IN]*

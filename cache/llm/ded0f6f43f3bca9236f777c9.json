@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials that used a win ratio include:\n\n[NCT03619213](DELIVER), where the win ratio was 1.11 (1.03 to 1.21)\n\n[NCT04157751](EMPULSE), where the win ratio was 1.36 (1.09 to 1.68)\n\n[NCT04564742](DAPA-MI), where the win ratio was 1.34 (1.2 to 1.5)\n\n[NCT04157751](EMPULSE), where the win ratio was 1.36 (1.09 to 1.68)\n\n[NCT04564742](DAPA-MI), where the win ratio was 1.34 (1.2 to 1.5)\n\n[NCT04564742](DAPA-MI), where the win ratio was 1.34 (1.2 to",
+ "latency_s": 3.08,
+ "prompt_tokens": 1678,
+ "output_tokens": 220,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:44"
+}

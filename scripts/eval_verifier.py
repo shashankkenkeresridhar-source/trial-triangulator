@@ -19,7 +19,8 @@ status of the items is reported next to the results.
 
   python -m scripts.eval_verifier                 # test split (default), all check combinations
   python -m scripts.eval_verifier --split dev --no-nli
-Outputs: results/p8_verifier/{verifier_results.json, verifier_report.md, claims.jsonl}
+Outputs: results/p8_verifier/{verifier_results_<split>.json, verifier_report_<split>.md, claims_<split>.jsonl};
+--split dev also writes nli_decision.json (NLI as gate or warning, decided on dev only)
 """
 from __future__ import annotations
 
@@ -201,8 +202,16 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     meta = {"split": a.split, "items": len(items), "items_verified_by_student": verified, "claims": len(claims),
             "claims_by_kind": dict(Counter(k for _, k, _, _ in claims)), "nli": nli is not None, "seed": a.seed}
-    (out / "verifier_results.json").write_text(json.dumps({"meta": meta, "results": results}, indent=1), encoding="utf-8")
-    (out / "claims.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    (out / f"verifier_results_{a.split}.json").write_text(json.dumps({"meta": meta, "results": results}, indent=1), encoding="utf-8")
+    if a.split == "dev" and "full (all four)" in results:
+        # Pre-stated rule (P8b), decided on DEV only: NLI blocks claims only if it raises F1 on dev over the three
+        # rule-based checks; otherwise it is shown as a warning and never removes a claim.
+        f_rules, f_full = results["citation+numbers+entities"]["f1"], results["full (all four)"]["f1"]
+        decision = {"nli_mode": "gate" if f_full > f_rules else "advisory", "dev_f1_rules": f_rules, "dev_f1_with_nli": f_full,
+                    "rule": "gate only if NLI raises F1 on the dev split; decided before looking at test"}
+        (out / "nli_decision.json").write_text(json.dumps(decision, indent=1), encoding="utf-8")
+        print(f"NLI decision (dev): {decision}")
+    (out / f"claims_{a.split}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     kinds = ["number", "trial", "direction", "uncited", "fabricated"]
     L = [f"# Verifier evaluation ({a.split} split)", "",
          f"{meta['claims']} claims from {len(items)} items ({verified} student-verified): {meta['claims_by_kind']}. "
@@ -217,9 +226,9 @@ def main() -> int:
         g = r["false_alarm_on_gold"]
         L.append(f"| {cname} | " + " | ".join(cells) + f" | {g['flagged']}/{g['n']} ({(g['rate'] or 0):.2f}) | "
                  f"{r['precision']} | {r['recall']} | {r['f1']} | {r['ms_per_claim']} |")
-    L += ["", "False alarms on gold claims are listed in claims.jsonl (kind=gold, flagged=true): each one is either a "
+    L += ["", "False alarms on gold claims are listed in claims_<split>.jsonl (kind=gold, flagged=true): each one is either a "
           "verifier error or a reference-answer number that is not in the cited chunk (check which)."]
-    (out / "verifier_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (out / f"verifier_report_{a.split}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
     return 0
 

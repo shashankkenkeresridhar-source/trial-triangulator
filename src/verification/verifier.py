@@ -33,6 +33,23 @@ NUM_RE = re.compile(r"(?<![A-Za-z\d.])[-−]?\d+(?:[.,]\d+)?(?![\dA-Za-z])")   #
 ABSENCE_RE = re.compile(r"\b(?:do(?:es)? not contain|not (?:found|reported|available|in the (?:sources|corpus|evidence))|"
                         r"no (?:extracted )?(?:result|information|data|evidence)|cannot be answered|not answer)\b", re.IGNORECASE)
 NLI_THRESHOLD = 0.5
+SENT_SPLIT = re.compile(r"(?<=[.;|])\s+|\s{2,}")
+
+
+def best_premise(source_text: str, claim: str, max_chars: int = 500) -> str:
+    """P8b: NLI models are trained on SENTENCE pairs; a 600-character registry window as premise produced many false
+    'contradictions'. The premise is now the source sentence that shares most numbers and words with the claim,
+    plus the next sentence."""
+    sents = [x.strip() for x in SENT_SPLIT.split(" ".join(source_text.split())) if x.strip()]
+    if not sents:
+        return source_text[:max_chars]
+    cn = set(_numbers(claim))
+    cw = {w.lower() for w in re.findall(r"[A-Za-z]{4,}", claim)}
+
+    def score(x):
+        return 3 * len(cn & set(_numbers(x))) + len(cw & {w.lower() for w in re.findall(r"[A-Za-z]{4,}", x)})
+    i = max(range(len(sents)), key=lambda k: score(sents[k]))
+    return " ".join(sents[i:i + 2])[:max_chars]
 
 
 @dataclass
@@ -94,8 +111,9 @@ def _num_in(v: float, pool: list[float]) -> bool:
 
 
 class Verifier:
-    def __init__(self, tagger=None, nli=None, checks: tuple[str, ...] = ("citation", "numbers", "entities", "nli")):
-        self.tagger, self.nli, self.enabled = tagger, nli, set(checks)
+    def __init__(self, tagger=None, nli=None, checks: tuple[str, ...] = ("citation", "numbers", "entities", "nli"),
+                 nli_mode: str = "gate"):
+        self.tagger, self.nli, self.enabled, self.nli_mode = tagger, nli, set(checks), nli_mode
 
     def _trials_in(self, text: str) -> tuple[set[str], list[str]]:
         if not self.tagger:
@@ -145,10 +163,12 @@ class Verifier:
                 cc.reasons.append("trial not in the cited source: " + ", ".join(bad_t))
         if "nli" in self.enabled and self.nli is not None and pool_sources:
             hyp = CITE_RE.sub("", claim).strip()
-            score = max(self.nli.probs(s.text, hyp).get("contradiction", 0.0) for s in pool_sources)
-            cc.checks["nli"] = score < NLI_THRESHOLD
+            score = max(self.nli.probs(best_premise(s.text, hyp), hyp).get("contradiction", 0.0) for s in pool_sources)
+            if self.nli_mode == "gate":
+                cc.checks["nli"] = score < NLI_THRESHOLD
             if score >= NLI_THRESHOLD:
-                cc.reasons.append(f"NLI: the cited source contradicts the claim (p={score:.2f})")
+                cc.reasons.append(f"NLI{' warning' if self.nli_mode != 'gate' else ''}: the cited source may contradict "
+                                  f"the claim (p={score:.2f})")
         return cc
 
     def verify_answer(self, answer: str, sources: list, missing: list[str]) -> dict:

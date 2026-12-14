@@ -1,39 +1,39 @@
 {
-  "run": "2026-12-14T10:37:10",
-  "config_hash": "e08937db91",
+  "run": "2026-12-14T10:54:20",
+  "config_hash": "cb26fd0d1f",
   "searchable_chunks": 1051,
   "new_chunks_this_run": 1051,
   "models": {
     "sentence-transformers/all-MiniLM-L6-v2": {
       "device": "cuda",
       "dim": 384,
-      "load_seconds": 8.57,
+      "load_seconds": 9.32,
       "added": 1051,
-      "encode_seconds": 0.764,
-      "chunks_per_second": 1375.7,
-      "rss_mb_increase": 1559.4
+      "encode_seconds": 0.773,
+      "chunks_per_second": 1359.6,
+      "rss_mb_increase": 1559.0
     },
     "BAAI/bge-small-en-v1.5": {
       "device": "cuda",
       "dim": 384,
-      "load_seconds": 0.61,
+      "load_seconds": 0.59,
       "added": 1051,
-      "encode_seconds": 1.668,
-      "chunks_per_second": 630.1,
-      "rss_mb_increase": 40.0
+      "encode_seconds": 1.67,
+      "chunks_per_second": 629.3,
+      "rss_mb_increase": 41.0
     },
     "NeuML/pubmedbert-base-embeddings": {
       "device": "cuda",
       "dim": 768,
       "load_seconds": 0.5,
       "added": 1051,
-      "encode_seconds": 2.852,
-      "chunks_per_second": 368.5,
-      "rss_mb_increase": 14.7
+      "encode_seconds": 2.843,
+      "chunks_per_second": 369.7,
+      "rss_mb_increase": 14.6
     }
   },
   "bm25": {
-    "seconds": 0.08,
+    "seconds": 0.082,
     "N": 1051,
     "vocabulary": 9319,
     "avgdl": 142.8

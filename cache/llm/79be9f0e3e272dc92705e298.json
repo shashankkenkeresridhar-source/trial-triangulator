@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The change in 6-minute walking distance at 12 weeks was 20.0 (-2.0 to 42.0) meters, which corresponds to an increase of 3.2 meters compared to baseline, indicating a significant improvement in exercise capacity over the 12-week period.",
+ "latency_s": 0.899,
+ "prompt_tokens": 1906,
+ "output_tokens": 63,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:14"
+}

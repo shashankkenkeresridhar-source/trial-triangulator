@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The HR for the change in KCCQ-TSS from baseline to day 90 in the empagliflozin group was 0.90 (95% CI 0.82 to 0.98). This indicates a significant improvement in KCCQ-TSS compared to the placebo group after 90 days of treatment.",
+ "latency_s": 1.049,
+ "prompt_tokens": 865,
+ "output_tokens": 75,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:20"
+}

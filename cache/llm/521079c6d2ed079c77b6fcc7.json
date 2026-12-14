@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials that tested dapagliflozin included:\n\n[NCT03036124](https://clinicaltrials.gov/ct2/show/NCT03036124), [NCT03619213](https://clinicaltrials.gov/ct2/show/NCT03619213), and [NCT03877224](https://clinicaltrials.gov/ct2/show/NCT03877224)\n\nThese trials were conducted to evaluate the safety and efficacy of dapagliflozin in various heart failure settings.",
+ "latency_s": 1.875,
+ "prompt_tokens": 1157,
+ "output_tokens": 135,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:11"
+}

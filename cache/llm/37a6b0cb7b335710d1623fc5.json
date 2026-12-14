@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, the drug helped people whose heart still pumped normally. Specifically, the results showed that the drug reduced the risk of worsening heart failure events, cardiovascular death, and total worsening heart failure events among those with an EF consistently greater than 40%, suggesting potential benefits for patients with HFimpEF who are symptomatic. [S1]",
+ "latency_s": 1.173,
+ "prompt_tokens": 1067,
+ "output_tokens": 69,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:09"
+}

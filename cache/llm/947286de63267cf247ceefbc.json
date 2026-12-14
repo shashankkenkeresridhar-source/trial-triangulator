@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The hazard ratio for the primary outcome in EMPEROR-Reduced was 0.69 (0.59 to 0.81), indicating a lower hazard compared to EMPEROR-Preserved (0.71, 0.6 to 0.83) [S2][S3].",
+ "latency_s": 0.958,
+ "prompt_tokens": 1331,
+ "output_tokens": 68,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:29"
+}

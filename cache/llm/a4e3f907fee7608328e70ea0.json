@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The hazard ratio for the primary composite endpoint in the DELIVER trial was 0.83 (95% CI 0.73 to 0.95), indicating a significant reduction in the risk of cardiovascular death compared to the placebo group (p=0.0085) [publication:PMC9800271].",
+ "latency_s": 1.06,
+ "prompt_tokens": 1961,
+ "output_tokens": 74,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:40"
+}

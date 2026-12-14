@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The drug empagliflozin has been studied in both adult populations with acute heart failure and those with chronic heart failure, including those with preserved ejection fraction. For the population with chronic heart failure, the study aims to determine whether empagliflozin can lower the likelihood of needing hospitalization due to heart failure and improve survival. [S2]",
+ "latency_s": 1.277,
+ "prompt_tokens": 642,
+ "output_tokens": 75,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:07"
+}

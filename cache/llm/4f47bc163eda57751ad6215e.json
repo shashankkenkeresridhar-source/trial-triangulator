@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "2373 + 2371 = 4744 participants were randomised in NCT03036124 [S1].",
+ "latency_s": 0.507,
+ "prompt_tokens": 1223,
+ "output_tokens": 36,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:18"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The drug empagliflozin did not significantly improve the survival rates of patients with chronic heart failure that had not yet developed symptoms of heart failure.",
+ "latency_s": 0.446,
+ "prompt_tokens": 642,
+ "output_tokens": 32,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:05"
+}

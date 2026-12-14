@@ -1,0 +1,6 @@
+{
+ "nli_mode": "advisory",
+ "dev_f1_rules": 0.98,
+ "dev_f1_with_nli": 0.914,
+ "rule": "gate only if NLI raises F1 on the dev split; decided before looking at test"
+}

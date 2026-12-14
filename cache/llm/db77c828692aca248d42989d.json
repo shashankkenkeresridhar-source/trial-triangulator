@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The results indicate that there was no statistically significant difference in the occurrence of stroke between the empagliflozin group and the placebo group in EMPEROR-Preserved. Specifically, the hazard ratio for the primary outcome was 0.98 (95% CI 0.75 to 1.29), indicating no increased risk of stroke associated with empagliflozin use. [S2]",
+ "latency_s": 1.505,
+ "prompt_tokens": 989,
+ "output_tokens": 88,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:34"
+}

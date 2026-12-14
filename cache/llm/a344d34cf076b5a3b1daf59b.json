@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The registry NCT03057977 did not provide specific data on serious adverse events in patients hospitalized for heart failure. Therefore, we cannot definitively state whether empagliflozin caused more serious side effects than placebo in these patients.",
+ "latency_s": 0.752,
+ "prompt_tokens": 920,
+ "output_tokens": 54,
+ "device": "cuda",
+ "created": "2026-12-14T10:56:37"
+}
