@@ -247,7 +247,7 @@ Test split (51 items with evidence):
 - **The three rules catch every corrupted number, trial, citation and invented result**, with 4 false alarms on 55 correct sentences.
 - **The four false alarms are explainable:**
   - T37 is a sum (3730 + 5988): the verifier has no arithmetic.
-  - T44 and T45 quote participant counts that are not in their evidence chunks: a gap in the reference item.
+  - T44 and T45 quote participant counts that were not in their evidence chunks at the time of this run. For T44 this was a gap in the evidence list, not in the answer: after manual verification (2026-12-14) the evidence was extended to the results lines and the enrolment line (6263 = 3131 + 3132; 4372 = 2200 + 2172 is a sum). The numbers in this table were computed with the original evidence list.
   - T53 quotes a number from a corpus-gap note.
 - **No rule detects a flipped direction.** NLI catches only 3 of 9, and as a gate it rejects 22 correct sentences, because on registry-style text ("Hazard Ratio (HR) 0.74 (95% CI …)") the model is unreliable.
 - **Decision rule, fixed before running it, applied on DEV:** NLI may remove claims only if it raises dev F1. Dev F1 was 0.98 without NLI and 0.914 with it, so **NLI is advisory**: it is shown as a warning and never removes a sentence. Test confirms the direction (0.965 vs 0.926).
@@ -403,7 +403,7 @@ setting M=32, ef=64 keeps more than 99% of the exact results if the corpus grows
 6. **Small models:**
    - Qwen 0.5B abstains on 77% of test questions and invents numbers, citation formats and swapped trial results (e.g. DELIVER's numbers presented as DAPA-HF's).
    - The verifier rejected those sentences in every inspected case. The system abstained instead of stating them.
-7. **Reference-answer gaps** found by the verifier evaluation: T44 and T45 quote participant counts that are not in their evidence chunks. T50 (`partial_missing`) and T51 (`abstain`) ask structurally the same thing but have different expected behaviours. *[Student: resolution after verification.]*
+7. **Reference-answer gaps** found by the verifier evaluation: T44 and T45 quote participant counts that were not in their evidence chunks. T44 was checked against ClinicalTrials.gov on 2026-12-14: the answer is correct (0.82 (0.73–0.92) full analysis set, 6263 randomised; 0.83 (0.73–0.95) LVEF < 60% subpopulation, 2200 + 2172 = 4372); only the evidence list was incomplete, and it now includes the results and enrolment lines. The retrieval, generation and verifier numbers in this report were computed before this change (T44 evidence then pointed only to the outcome descriptions). T50 (`partial_missing`) and T51 (`abstain`) ask structurally the same thing but have different expected behaviours. *[Student: resolution after verification.]*
 
 Unexpected results, explained:
 - Dense retrieval and the domain embedding model help less than expected: the questions turn on names and numbers.

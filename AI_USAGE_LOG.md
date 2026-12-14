@@ -477,3 +477,7 @@ one retrieval, and one passage was worse.
 - Tests added. The first pattern also matched "enrolment" and caught T34 (a threshold question), which was visible in the list of affected eval items. It was narrowed and the change is reported (report §7.3).
 **Needs**: one server rerun of `run_experiments generation` and `decomposition` so the report matches the code.
 **By me:** *[TO FILL IN]*
+
+## P10f (2026-12-14): T44 evidence extended after manual verification
+- **By me:** verified T44 on ClinicalTrials.gov (NCT03619213): HR 0.82 (0.73–0.92), p 0.0008, full analysis set, 3131 + 3132; HR 0.83 (0.73–0.95), p 0.0085, LVEF < 60%, 2200 + 2172; Baseline Characteristics total 6263. Marked T44 verified.
+- **By Claude:** added the results lines (chunks 55, 56) and the enrolment line (chunk 45) to T44's evidence, plus a note that 4372 is a sum. Answer text and values unchanged. REPORT §6 verifier bullet and §7.7 updated. The earlier retrieval, generation and verifier numbers were computed with the original evidence list and are not rerun.

@@ -569,8 +569,19 @@ Correction / comment:
 
 - `registry:NCT03619213` · Planned outcomes · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
   > Primary endpoint analysed in all patients randomised (Full analysis set).
+- `registry:NCT03619213` · Results: primary outcome: Subjects Included in the Composite Endpoint  · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
+  > Number analysed (Participants): Dapa 10 mg: 3131; Placebo: 3132
+- `registry:NCT03619213` · Results: primary outcome: Subjects Included in the Composite Endpoint  · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
+  > Hazard Ratio (HR) 0.82 (95% CI 0.73 to 0.92); p-value 0.0008
+- `registry:NCT03619213` · Study overview · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
+  > Enrollment: 6263 (ACTUAL)
 - `registry:NCT03619213` · Planned outcomes · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
   > Primary endpoint analysed in all patients randomised with LVEF
+- `registry:NCT03619213` · Results: primary outcome: Subjects Included in the Composite Endpoint  · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
+  > Number analysed (Participants): Dapa 10 mg: 2200; Placebo: 2172
+- `registry:NCT03619213` · Results: primary outcome: Subjects Included in the Composite Endpoint  · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
+  > Hazard Ratio (HR) 0.83 (95% CI 0.73 to 0.95); p-value 0.0085
+- note: 6263 = registry enrolment (also the Baseline Characteristics total on ClinicalTrials.gov) = 3131 + 3132; 4372 = 2200 + 2172 (sum of the two arms analysed).
 
 Correction / comment: 
 
