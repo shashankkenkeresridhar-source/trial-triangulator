@@ -272,10 +272,32 @@ empty); the official numbers in this report are from `03062cb`.
 
 ### 6.5 Multi-step retrieval (4D ablation, `results/p9/report_decomposition.md`)
 
-Queries naming two or more trials (test: 7 queries, 21 trial mentions):
+**Retrieval level.** Queries naming two or more trials (test: 7 queries, 21 trial mentions):
 - Coverage of the named trials in the top 5 rose from **0.952 with one retrieval to 1.0 with the decomposed plan**. One query improved; none got worse.
 - On dev, coverage was already 1.0 for both (4 queries).
-- The gain is small because the router already guarantees per-trial coverage. The decomposed plan adds the per-trial structured lookup that the contradiction engine needs.
+
+**Answer level: does the final answer depend on the combined evidence?** The same multi-trial questions were answered
+three ways, with the deterministic template generator, so no LLM affects the comparison:
+- **full:** one retrieval per trial, plus a lookup of the asked outcome in each trial's registry results, plus retries;
+- **one retrieval:** no decomposition, no lookup, no retries;
+- **one passage:** only the top-1 retrieved passage.
+
+Score = share of the named trials that have at least one *supported* sentence in the verified answer. Run at commit
+`d57a416`; same code as the official run plus the two switches, which default to the old behaviour.
+
+| Split | Condition | Queries | Named trials covered | Queries with every trial answered | Value accuracy | Abstained |
+|---|---|---|---|---|---|---|
+| test | **full** (decomposed + lookup) | 7 | **1.0** | **7/7** | **1.0** | 0 |
+| test | one retrieval | 7 | 0.81 | 5/7 | 0.75 | 1 |
+| test | one passage (top-1) | 7 | 0.762 | 4/7 | 0.25 | 1 |
+| dev | full | 4 | 0.929 | 3/4 | 0.5 | 0 |
+| dev | one retrieval | 4 | 0.929 | 3/4 | 0.5 | 0 |
+| dev | one passage (top-1) | 4 | 0.857 | 2/4 | 0.0 | 0 |
+
+- **The final answers depend on the combined evidence.** On test, only the full plan answers every named trial in all 7 questions. A single retrieval leaves 2 of 7 questions incomplete; a single passage leaves 3 of 7. Value accuracy falls from 1.0 to 0.75 and 0.25.
+- **On dev**, decomposition adds nothing over one retrieval: the router's per-trial lists and coverage step already reach every trial. But one passage is again clearly worse.
+- **Caveat:** these are small samples (7 and 4 questions), so the effect is indicative, not a precise estimate.
+- **Most of the gain comes from the structured lookup and the retries**, not from splitting the query alone. That matches the retrieval-level result (coverage 0.952 → 1.0).
 
 ### 6.6 Chunk size, embedding model, exact vs approximate indexing
 

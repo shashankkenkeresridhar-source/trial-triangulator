@@ -454,3 +454,14 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - Two P9 runs with identical code differed slightly. Cause: Python's per-process string-hash randomisation changes tie order (named trials kept in a set). `03062cb` is the official run; the variance is documented in report §6.4b.
 
 **By me:** *[TO FILL IN]*
+
+---
+
+## P10d: Answer-level 4D result in the report (2026-12-14, 15:00)
+
+**What I sent**: the output of `python -m scripts.run_experiments decomposition` at commit `d57a416`.
+**Result**: on 7 multi-trial test questions, every named trial had a supported sentence in the verified answer:
+full plan 7/7 (value accuracy 1.0), one retrieval 5/7 (0.75), one passage 4/7 (0.25). On dev (4 questions), full =
+one retrieval, and one passage was worse.
+**What the AI changed**: report §6.5 and the cheat sheet, with the small-sample caveat. (The sandbox preview had suggested value accuracy might be *lower* with the full plan; the server run did not confirm this.)
+**By me:** *[TO FILL IN]*

@@ -60,8 +60,15 @@
   trial, with the other trial names removed.
 - **Gather and combine:** a structured lookup of the asked outcome in each trial's registry results, then the
   contradiction engine combines the evidence.
-- **Ablation:** coverage of the named trials rose from 0.952 to 1.0 on test (7 queries, 1 improved). The gain is
-  small because the router already guarantees coverage.
+- **Ablation, retrieval level:** coverage of the named trials rose from 0.952 to 1.0 on test (7 queries, 1
+  improved).
+- **Ablation, answer level (this is the brief's "depends on combined evidence"):** on 7 multi-trial test questions,
+  every named trial gets a supported sentence in the verified answer:
+  - full plan: 7/7 (value accuracy 1.0)
+  - one retrieval: 5/7 (0.75)
+  - one passage: 4/7 (0.25)
+
+  On dev, full = one retrieval (the router already covers the trials). Small samples, so indicative only.
 
 ## 4E
 - **Rule order:**
