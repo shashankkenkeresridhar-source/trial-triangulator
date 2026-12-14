@@ -52,9 +52,9 @@ Every requirement in brief Sections 4A–4G, 5 and 6 is mandatory. **The PDF ove
 | P3e | Trial id↔name swap fixed (DETERMINE, EMPERIAL pairs) + `scripts/check_trial_names.py` (runs before every DB build) | done (10/10 ok) |
 | P3f | Cross-trial twins stay searchable; no entities/frames/relations from back-matter; Dapa/Empa synonyms | DB + index rebuild pending |
 | P5 | 53 test + 15 dev queries drafted from the DB (`eval/draft_items.py` → `eval/build_eval.py`), checklist, raw-registry cross-check, `mark_verified` (student only) | drafted; **student verification pending** |
-| P4 | UI v1 | – |
+| P4 | Streamlit UI: `app/streamlit_app.py` + `src/app/backend.py` (Investigate, Compare, Evidence inspector, Upload with incremental indexing, Triangulation preview, Corpus & evaluation); `tests/test_app.py` | built, tested headless on the real DB (BM25+graph); Data Lab headless ok; runs on the Mac (Data Lab has no proxy: demo on the Mac). P4b: registry-only facts, sibling analyses, text frames as candidates |
 | P6 | NLU (4C) | – |
-| P7 | Planner + contradiction engine + Triangulation tab (4D, 4E). Also fix frame issues found in P5: effect direction from group order, rate_ratio vs win ratio label, composite outcome mapping (EMPULSE, DAPA-HF recurrent), keep CI level (95.04%) | – |
+| P7 | Planner + contradiction engine + Triangulation tab (4D, 4E). Also fix frame issues found in P5: effect direction from group order, rate_ratio vs win ratio label, composite outcome mapping (EMPULSE, DAPA-HF recurrent), keep CI level (95.04%); text frames: subgroup/population detection, one outcome per estimate in multi-estimate sentences, trial assignment (16/113 have none) | – |
 | P8 | LLM providers + cache + verifier + verifier eval (4F) | – |
 | P9 | 4G grids, baselines, ablations, failure analysis | – |
 | P10 | 10–14 page report (.md → .pdf), AI usage declaration, demo script, cheat sheet, fresh-clone test, tag v1.0 | – |

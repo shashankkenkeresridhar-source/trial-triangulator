@@ -288,3 +288,39 @@ Reviewed `results/p3_retrieval/examples.md` (5 development queries, real corpus)
 - **Who verified the answers?** I did, against the original sources (links in the checklist). The AI drafted them from the corpus with verbatim snippets; the registry numbers are also cross-checked automatically against the raw registry JSON by code that doesn't share anything with the pipeline.
 - **Why so few "genuine contradictions"?** These trials are well reported; real conflicts between registry, paper and FDA review are rare. The hard part, and what the brief asks, is *not* calling scope, terminology and reporting differences contradictions. A system that flags 0.82 vs 0.83 in DELIVER as a contradiction is wrong.
 - **How do you keep test and dev apart?** Separate files; the build checks for identical or near-identical queries; only dev is used for tuning; the intent classifier's training templates are checked against both (P6, cosine > 0.85 = rejected).
+
+## P4: The application (Streamlit)
+
+### Brief requirement → tab
+| Brief (section 6) | Tab | What happens |
+|---|---|---|
+| upload new documents | Upload | file → P2 pipeline (format detection, classifier, exact/near-duplicate check, entities, relations, frames) → only its new chunks are added to BM25 and the dense index (no rebuild) |
+| submit unseen queries | Investigate | router retrieval; the extracted Evidence Frames of the retrieved chunks as "supported facts" with sources; simple missing-information checks; passages with query words in bold |
+| inspect evidence | Evidence inspector | the chunk highlighted inside its document text (character offsets from P2), predicted document/section type, trials, licence, duplicate status, entities, relations, frames |
+| compare retrieval strategies | Compare retrievers | the six strategies side by side, latency, and the overlap (Jaccard) of their top-k |
+
+Plus **Triangulation (preview)**: all frames for one outcome across trials and sources. By default only registry frames (structured, reliable); text-extracted frames on request, because their outcome/trial labels can be wrong (found while drafting P5). Classifying the differences is P7.
+
+### Design decisions
+- **Extractive first.** Without an LLM, the answer *is* the extracted evidence with its source. The UI says that conflict classification (P7) and verified generation (P8) come later, rather than faking them.
+- **All logic in `src/app/backend.py`**, the Streamlit file only draws. The back end is tested without a browser; `tests/test_app.py` runs the real app headless (Streamlit AppTest).
+- **Example queries come from the dev set only**, so a demo never shows a test query.
+- **Incremental indexing** is the same code path as `build_index` (only chunks not yet in BM25 are added). Tested: a new TXT note was ingested, linked to DELIVER by the trial tagger, got an Evidence Frame, was searchable immediately, and uploading the same file again was detected as an exact duplicate.
+- **Threads:** Streamlit runs scripts in several threads and shares the cached engine, so the SQLite connection allows cross-thread use and every database access goes through one lock. Fine for a single-user demo; a multi-user service would need a connection per request.
+- **Dense retrieval is optional:** the app switches it off when no dense index or sentence-transformers is present, so it still starts (BM25 + graph) on a machine without the models.
+
+### P4b: what the first real use showed (Mac, query "the DELIVER hazard ratio one")
+- **The table showed DELIVER's 0.83 alone, as if it were the primary result.** The registry has two primary analyses: 0.82 (0.73–0.92) in the full analysis set, which matches the published result, and 0.83 (0.73–0.95) "for LVEF <60% Subpopulation". Only the 0.83 chunk was retrieved, so nothing showed that 0.82 exists. Not a registry/publication contradiction: a scope difference (it's test item T44). **Fix:** when a registry result is retrieved, all other registry analyses of the same trial + outcome + primary/secondary are added from the database (marked "not retrieved"), and the app warns that several estimates exist and the outcome titles must be compared.
+- **Text-extracted frames are not reliable yet.** In DELIVER's frames: HFimpEF subgroup HRs (0.74, 0.62, 0.38) labelled as the primary composite or CV death with no subgroup marker; a sentence with several estimates attaches the wrong outcome to each (the regex pairs a number with the nearest outcome words); FDA frames with no trial (16 of 113 text frames). **Fix for now:** only registry frames are "supported facts"; text frames appear separately as "candidates" with their sentence and a warning. The real fix (subgroup/population detection, one outcome per estimate, trial assignment) is P7, and P9 measures text-frame precision on a sample.
+- The earlier "No gaps detected" was wrong for this case; the checks now include several estimates for one outcome and the presence of text-extracted estimates.
+
+### Known limits
+- Uploaded documents get the default embedding model only; the other models catch up at the next `build_index --models all`.
+- Sponsor study numbers of an uploaded registry record become synonyms only after a restart (the tagger is built at start-up).
+- The missing-information notes are simple checks (no frame for a focus trial, no estimate in the passages); the real verifier is P8.
+
+### Likely questions
+- **How do you show incremental indexing in the demo?** Upload a file, show the ingestion report (chunks, duplicates, frames, time), then search for it at once. Upload it again → "skipped_exact_duplicate".
+- **Why Streamlit?** The brief says a simple interface is enough; Streamlit keeps it in Python, so the UI calls exactly the code that is evaluated.
+
+- **(P4b) Isn't 0.82 vs 0.83 a contradiction between registry and paper?** No. Both numbers are in the registry: 0.82 for everyone randomised, 0.83 for the LVEF <60% subpopulation (a pre-specified dual primary analysis). The paper's headline 0.82 matches the registry's full-set result. The app now shows both and says why they differ.
