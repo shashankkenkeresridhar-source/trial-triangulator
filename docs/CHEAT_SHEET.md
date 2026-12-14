@@ -131,7 +131,7 @@ every dev choice unchanged. Fix: deterministic tie-break. The official run is `0
 
 ## "Why does the demo use the template, not Qwen?"
 Qwen 1.5B/3B crash when loading on the Mac. The template needs no model, was the most accurate generator on test
-(0.61 vs 0.49 for 3B) and has the fewest unsupported sentences (6 % vs ~31 %). LLM results come from the GPU server.
+(0.61 vs 0.51 for 3B) and has the fewest unsupported sentences (1 % vs 24–82 %). LLM results come from the GPU server.
 
 ## Failures (know these)
 1. **Aggregate metadata questions** ("which trials started in 2019", "largest trial") have no single chunk with

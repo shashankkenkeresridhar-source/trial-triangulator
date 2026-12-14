@@ -1,7 +1,7 @@
 # Demo script (5–10 minutes)
 
 **Before the exam (once):** `python -m scripts.warmup` on the demo machine, which should print READY. Start the app
-with `streamlit run app/streamlit_app.py` and leave it open. Sidebar: generator `template` (the default on the Mac: Qwen can't be loaded there, see report §8), dense ON, NLI ON, k = 5.
+with `python -m streamlit run app/streamlit_app.py` (inside `.venv`, after `conda deactivate`) and leave it open. Sidebar: generator `template` (the default on the Mac: Qwen can't be loaded there, see report §8), dense ON, NLI ON, k = 5.
 
 ## 0. One sentence (20 s)
 "TrialTriangulator investigates clinical-trial questions across three kinds of source (registry, publications, FDA
@@ -45,7 +45,7 @@ Query: **`which trials tested dapagliflozin`**
 - Say: "incremental: only the new chunks are added to BM25 and FAISS, no rebuild."
 
 ## 7. Results and honesty (1.5 min), Corpus & evaluation tab / report §6–§7
-- Template vs Qwen 0.5B / 1.5B / 3B: value accuracy 0.61 / 0.07 / 0.32 / 0.49 on test. A third of the LLM sentences are unsupported, and the verifier removes them.
+- Template vs Qwen 0.5B / 1.5B / 3B: value accuracy 0.61 / 0.17 / 0.20 / 0.51 on test; final template → 1.5B 0.634. 24–82 % of the raw LLM sentences are unsupported, and the verifier removes them.
 - Verifier: the three rules catch 100 % of number, trial, citation and invented-result errors with 4/55 false alarms. NLI is advisory because, as a gate, it rejected 22 correct sentences (decided on dev).
 - Main failure: the verifier checks *support*, not *relevance*. T51/T52 (FDA review not in the corpus; sotagliflozin) get cited but irrelevant answers instead of abstaining. Not fixed after seeing test.
 
