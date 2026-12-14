@@ -104,6 +104,12 @@ streamlit run app/streamlit_app.py --server.port 8501 --server.headless true \
 ```
 Tests: `python tests/test_app.py` (headless, renders every tab and runs a query).
 
+### Intent classifier (P6, brief 4C)
+```
+python -m scripts.train_intent          # generates data, overlap check, rule router vs TF-IDF+LR vs DistilBERT
+```
+Results: `results/p6_intent/report.md`; weights in `models/intent_distilbert/` (gitignored).
+
 ### Evaluation set (P5)
 ```
 python -m eval.build_eval                    # checks every evidence snippet against the DB, writes eval/queries.jsonl,

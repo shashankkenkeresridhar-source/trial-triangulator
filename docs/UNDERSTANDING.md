@@ -312,6 +312,7 @@ Plus **Triangulation (preview)**: all frames for one outcome across trials and s
 ### P4b: what the first real use showed (Mac, query "the DELIVER hazard ratio one")
 - **The table showed DELIVER's 0.83 alone, as if it were the primary result.** The registry has two primary analyses: 0.82 (0.73–0.92) in the full analysis set, which matches the published result, and 0.83 (0.73–0.95) "for LVEF <60% Subpopulation". Only the 0.83 chunk was retrieved, so nothing showed that 0.82 exists. Not a registry/publication contradiction: a scope difference (it's test item T44). **Fix:** when a registry result is retrieved, all other registry analyses of the same trial + outcome + primary/secondary are added from the database (marked "not retrieved"), and the app warns that several estimates exist and the outcome titles must be compared.
 - **Text-extracted frames are not reliable yet.** In DELIVER's frames: HFimpEF subgroup HRs (0.74, 0.62, 0.38) labelled as the primary composite or CV death with no subgroup marker; a sentence with several estimates attaches the wrong outcome to each (the regex pairs a number with the nearest outcome words); FDA frames with no trial (16 of 113 text frames). **Fix for now:** only registry frames are "supported facts"; text frames appear separately as "candidates" with their sentence and a warning. The real fix (subgroup/population detection, one outcome per estimate, trial assignment) is P7, and P9 measures text-frame precision on a sample.
+- **P4c:** the gap check only fired for numeric questions about a named trial, so DAPA-MI's missing publication went unmentioned (query "which trials used a win ratio"). Now every Investigate answer shows a source-coverage table (registry / publications / FDA reviews per trial in the evidence) and the curated known gaps from `configs/corpus.yaml`.
 - The earlier "No gaps detected" was wrong for this case; the checks now include several estimates for one outcome and the presence of text-extracted estimates.
 
 ### Known limits
@@ -324,3 +325,32 @@ Plus **Triangulation (preview)**: all frames for one outcome across trials and s
 - **Why Streamlit?** The brief says a simple interface is enough; Streamlit keeps it in Python, so the UI calls exactly the code that is evaluated.
 
 - **(P4b) Isn't 0.82 vs 0.83 a contradiction between registry and paper?** No. Both numbers are in the registry: 0.82 for everyone randomised, 0.83 for the LVEF <60% subpopulation (a pre-specified dual primary analysis). The paper's headline 0.82 matches the registry's full-set result. The app now shows both and says why they differ.
+
+## P6: Transformer language understanding (brief 4C)
+
+### Which "at least three tasks", and where
+| Task (brief list) | Component | Trained / fine-tuned? |
+|---|---|---|
+| **Intent classification** | `src/nlu/intent.py`, `scripts/train_intent.py`: DistilBERT fine-tuned on 6 query intents | **fine-tuned (the required trained component)**; baselines: TF-IDF + logistic regression, and the rule-based router |
+| Named entity recognition | `src/ingest/entities.py`: dictionary tagger (trials, drugs, outcomes, populations) + spaCy transformer-free NER for dates/percent | dictionary + pretrained |
+| Relationship extraction | `src/ingest/pipeline.py` relations (tested_in, enrolled, reports_effect_on, …) | rule/structure-based |
+| Semantic similarity | dense retrieval (MiniLM / bge-small / PubMedBERT embeddings) | pretrained, compared in P9 |
+| Natural language inference / contradiction | `cross-encoder/nli-deberta-v3-small` in the contradiction engine | pretrained (P7) |
+
+### The intent classifier
+- **Why intents:** the router decides retriever weights and whether to decompose a question. The P3 router uses hand rules; P6 tests whether a fine-tuned model reads intent better, especially lay wording ("does it help people whose heart still pumps normally"), which rules can't see.
+- **Labels:** exact, semantic, temporal, relational, multi_hop, unanswerable (= out of scope: other drugs, trials or topics).
+- **Data:** ~400 questions from 84 hand-written templates (14 per label) filled with real slot values from `configs/domain_terms.yaml`, plus out-of-corpus drugs/trials/topics for "unanswerable". Written independently of the evaluation set.
+- **Leakage control:** every generated question is compared with every evaluation query (test + dev); above cosine 0.85 (MiniLM embeddings and TF-IDF) it is removed. The removed questions are saved in `results/p6_intent/overlap_removed.csv`.
+- **Honest validation:** split by *template*, not by question: 3 whole templates per label are held out, so the validation questions have wording the model never saw. A random split would leak template wording and inflate accuracy.
+- **Real test:** the evaluation queries (written separately). Two exclusions, both stated in the report: 'conflict' items (no intent label; their predicted intents are listed), and corpus-gap items (T50, T53, D05, D13): their wording is ordinary ("main findings of the DAPA-MI paper"), and knowing that the corpus lacks the paper is the verifier's job (4F), not the intent's.
+- **Why DistilBERT:** 66M parameters, a few ms per query, ~97% of BERT's understanding at 60% of the size; intent depends on phrasing and structure that n-grams miss. Full fine-tuning is cheap at this size (seconds on the GPU), so no parameter-efficient method is needed.
+- **Settings** (`nlu.intent` in the config, fixed before training): max length 64, 4 epochs, lr 5e-5, batch 16, AdamW with 10% warm-up, seed 42. Nothing is tuned on evaluation queries; if a setting is changed, it's decided on the held-out templates only.
+
+### Baseline results (sandbox, before the GPU run)
+TF-IDF + LR: 0.34 accuracy on held-out templates, 0.61 on the evaluation queries; rule router 0.34 / 0.54 (it has no unanswerable class). The held-out-template score is low for both, which shows the split is hard (unseen wording), as intended. DistilBERT numbers come from the GPU run.
+
+### Likely questions
+- **Isn't template data too easy?** That's why validation holds out whole templates and the real test is the separately written evaluation set. If DistilBERT only memorised templates, it would fail both.
+- **Why can't the classifier spot "the DAPA-MI paper isn't in the corpus"?** It reads the question, not the corpus. Missing evidence is found after retrieval by the verifier (P8). The two jobs are separate on purpose.
+- **Did you look at the evaluation results and then change the templates?** No. Templates were written first; after seeing results, nothing was changed based on evaluation queries (any change would need to be justified on the held-out templates).

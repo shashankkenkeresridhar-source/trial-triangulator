@@ -33,3 +33,4 @@ logs_*.txt
 .DS_Store
 .vscode/
 .idea/
+*.zip

@@ -288,3 +288,30 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - Found 5 extraction problems in the frames (effect direction from group order, rate vs win ratio label, two composite mappings, CI level); logged for P7.
 
 **By me:** *[TO FILL IN: items verified (n/53), corrections made, registry cross-check result]*
+
+---
+
+## P6: Fine-tuned intent classifier (brief 4C) (2026-12-14, 10:10)
+
+**What I asked**
+- Build P6 while I verify the evaluation set.
+
+**What the AI produced**
+- `src/nlu/intent_data.py`: 84 question templates (14 per intent) filled from the domain term map; ~400 questions.
+- `scripts/train_intent.py`: removes training questions too similar to any evaluation query (embedding + TF-IDF cosine > 0.85), validates on held-out TEMPLATES, compares rule router vs TF-IDF + LR vs fine-tuned DistilBERT on held-out templates and on the separately written evaluation queries. Excludes conflict items (no intent label) and corpus-gap items (verifier's job), and says so in the report.
+- `src/nlu/intent.py`: classifier wrapper and baseline; architecture rationale in the docstring and UNDERSTANDING.md.
+
+**What the AI checked (sandbox, no GPU/transformers)**
+- Data generation, overlap check (TF-IDF part; 3 of 402 removed), template split, both baselines run on my database. DistilBERT training not run by the AI.
+
+**By me:** *[TO FILL IN: GPU run results; did DistilBERT beat the baselines?]*
+
+---
+
+## P4c: Gap check extended (2026-12-14, 10:15)
+
+**What I reported** (from a second Claude chat reviewing my Mac screenshots): for "which trials used a win ratio", "Missing information" said no gaps although DAPA-MI has no publication; EMPULSE registry vs paper p-values differ (already eval item T47); DELIVER 1.11 appeared only as an FDA estimate (the registry has it labelled "Rate Ratio", eval item T46, fixed in P7).
+
+**Fix (AI-written):** Investigate shows source coverage per trial in the evidence (registry / publications / FDA reviews) and the curated known gaps from configs/corpus.yaml. Tested on my database: the query now shows DAPA-MI with 0 publications and its known-gap note.
+
+**By me:** *[TO FILL IN]*

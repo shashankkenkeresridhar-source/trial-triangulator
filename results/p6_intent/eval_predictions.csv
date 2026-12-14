@@ -1,0 +1,58 @@
+id,split,query,true,rule_router,tfidf_lr,distilbert,distilbert_conf
+T01,test,What hazard ratio did NCT03057977 report for its primary composite outcome?,exact,exact,exact,exact,0.695
+T02,test,"In NCT03036124, what was the hazard ratio for all-cause mortality?",exact,exact,exact,exact,0.802
+T03,test,How many participants were enrolled in trial D169CE00001?,exact,relational,unanswerable,exact,0.51
+T04,test,EMPULSE win ratio for clinical benefit,exact,exact,exact,exact,0.673
+T05,test,What was the win ratio for the hierarchical primary composite endpoint in DAPA-MI?,exact,exact,exact,exact,0.783
+T06,test,Hazard ratio for time to first adjudicated hospitalisation for heart failure in EMPEROR-Reduced,exact,exact,exact,exact,0.709
+T07,test,"What did EMPEROR-Reduced report for the composite renal endpoint (chronic dialysis, renal transplant or sustained eGFR reduction)?",exact,exact,exact,exact,0.567
+T08,test,DELIVER all-cause mortality hazard ratio,exact,exact,multi_hop,exact,0.619
+T09,test,"In EMPEROR-Preserved, what was the effect on first and recurrent adjudicated heart failure hospitalisations?",exact,exact,exact,exact,0.591
+T10,test,KCCQ total symptom score median difference in DETERMINE-Reduced at week 16,exact,multi_hop,temporal,temporal,0.776
+T11,test,What dose of dapagliflozin was given in DAPA-HF?,exact,exact,exact,exact,0.697
+T12,test,What c-statistic did the EMPEROR-Reduced primary outcome risk score achieve?,exact,exact,exact,multi_hop,0.411
+T13,test,Is dapagliflozin less helpful for frailer patients with mildly reduced or preserved ejection fraction?,semantic,relational,unanswerable,semantic,0.807
+T14,test,Does a person's blood pressure change how well empagliflozin works when the heart's pumping is preserved?,semantic,relational,semantic,semantic,0.857
+T15,test,Did starting empagliflozin in hospital make patients' heart failure symptoms better?,semantic,relational,unanswerable,semantic,0.854
+T16,test,Does low iron change whether dapagliflozin works in heart failure with reduced ejection fraction?,semantic,relational,semantic,semantic,0.655
+T17,test,Did people on dapagliflozin move more in daily life according to wearable activity trackers?,semantic,relational,semantic,semantic,0.648
+T18,test,In which parts of the world did empagliflozin seem to help most in HFrEF?,semantic,relational,unanswerable,unanswerable,0.408
+T19,test,Does dapagliflozin still work in patients whose ejection fraction has recovered above 40%?,semantic,relational,unanswerable,semantic,0.806
+T20,test,What was the change in KCCQ total symptom score at 8 months in DELIVER?,temporal,temporal,temporal,temporal,0.817
+T21,test,Six-minute walk distance change at week 6 in EMPERIAL-Reduced,temporal,temporal,temporal,temporal,0.813
+T22,test,KCCQ total symptom score at week 12 in EMPERIAL-Preserved,temporal,temporal,temporal,temporal,0.785
+T23,test,Which trials first posted results on ClinicalTrials.gov before 2021?,temporal,relational,temporal,temporal,0.761
+T24,test,Which trials started in 2019?,temporal,relational,relational,temporal,0.602
+T25,test,When did EMPEROR-Preserved reach its primary completion date?,temporal,exact,temporal,temporal,0.832
+T26,test,Which trial had the latest primary completion date?,temporal,relational,temporal,temporal,0.767
+T27,test,What was the KCCQ total symptom score difference at week 16 in DETERMINE-Preserved?,temporal,multi_hop,temporal,temporal,0.76
+T28,test,Name every trial whose sponsor is Boehringer Ingelheim.,relational,relational,relational,relational,0.402
+T29,test,Which trials used six-minute walk distance as a primary outcome?,relational,relational,exact,relational,0.656
+T30,test,Which trials analysed their primary endpoint with a win ratio?,relational,relational,relational,relational,0.761
+T31,test,Which empagliflozin trial enrolled patients hospitalised for acute heart failure?,relational,relational,unanswerable,relational,0.76
+T32,test,Which trials tested dapagliflozin in patients with preserved ejection fraction?,relational,relational,relational,relational,0.832
+T33,test,Which trial studied dapagliflozin after acute myocardial infarction?,relational,relational,relational,relational,0.803
+T34,test,What LVEF threshold was required for enrolment in EMPEROR-Reduced?,relational,exact,exact,exact,0.639
+T35,test,Compare the primary-endpoint hazard ratios of DAPA-HF and EMPEROR-Reduced.,multi_hop,multi_hop,multi_hop,multi_hop,0.546
+T36,test,Did empagliflozin reduce cardiovascular death in either EMPEROR trial?,multi_hop,semantic,multi_hop,multi_hop,0.47
+T37,test,How many patients were randomised in total across the two EMPEROR trials?,multi_hop,semantic,multi_hop,multi_hop,0.618
+T38,test,Which dapagliflozin trial enrolled the most patients?,multi_hop,relational,unanswerable,unanswerable,0.435
+T39,test,Compare DETERMINE-Reduced and DETERMINE-Preserved on six-minute walk distance at week 16.,multi_hop,multi_hop,multi_hop,temporal,0.669
+T40,test,"Across both EMPERIAL trials, did empagliflozin improve the KCCQ total symptom score at week 12?",multi_hop,multi_hop,multi_hop,temporal,0.556
+T41,test,Do the registry and the FDA review agree on the DELIVER primary result?,multi_hop,multi_hop,multi_hop,multi_hop,0.699
+T42,test,How large was the effect of dapagliflozin on step count in DETERMINE-Reduced compared with the pooled DETERMINE analysis?,multi_hop,multi_hop,multi_hop,multi_hop,0.588
+T43,test,Did the EMPERIAL trials reach the enrolment their design paper planned?,multi_hop,semantic,multi_hop,multi_hop,0.276
+T51,test,What did the FDA clinical review conclude about the EMPEROR-Reduced trial?,unanswerable,exact,multi_hop,multi_hop,0.377
+T52,test,What was the effect of sotagliflozin on cardiovascular death in SOLOIST-WHF?,unanswerable,semantic,exact,unanswerable,0.363
+D01,dev,EMPEROR-Preserved primary outcome hazard ratio,exact,exact,exact,exact,0.577
+D02,dev,does the drug help people whose heart still pumps normally,semantic,semantic,semantic,semantic,0.85
+D03,dev,which trials tested dapagliflozin,relational,relational,relational,relational,0.827
+D04,dev,change in 6-minute walk distance at 12 weeks,temporal,temporal,temporal,temporal,0.835
+D06,dev,How many participants were randomised in NCT03036124?,exact,exact,unanswerable,exact,0.629
+D07,dev,EMPULSE NT-proBNP change at day 30,exact,temporal,temporal,temporal,0.812
+D08,dev,Are higher endothelin-1 levels bad news for HFrEF patients in DAPA-HF?,semantic,exact,unanswerable,semantic,0.469
+D09,dev,Which trials reached primary completion in 2020?,temporal,relational,temporal,temporal,0.797
+D10,dev,Which trials were sponsored by AstraZeneca?,relational,relational,relational,relational,0.841
+D11,dev,Compare first HHF hazard ratios between EMPEROR-Reduced and EMPEROR-Preserved,multi_hop,multi_hop,multi_hop,multi_hop,0.668
+D14,dev,How many DAPA-HF patients were iron deficient?,exact,exact,unanswerable,unanswerable,0.465
+D15,dev,Did empagliflozin cause more serious side effects than placebo in patients hospitalised for heart failure?,semantic,relational,unanswerable,semantic,0.699

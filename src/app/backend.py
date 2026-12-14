@@ -162,12 +162,36 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5) -> dict:
         missing.append(f"{len(candidates)} estimate(s) were extracted from publication/FDA text. Their outcome and "
                        "population labels are not reliable yet (subgroup results can appear as the main result): "
                        "read the sentence before using them.")
+    ev_trials = list(dict.fromkeys(list(focus) + [f.get("trial_id") for f in reg_all if f.get("trial_id")] + [
+        t for x in results for t in (engine.conn.execute("SELECT trial_ids FROM documents WHERE doc_id=?", (x.doc_id,)).fetchone()[0] or "").split(";")
+        if t and len((engine.conn.execute("SELECT trial_ids FROM documents WHERE doc_id=?", (x.doc_id,)).fetchone()[0] or "").split(";")) <= 2]))
+    coverage, known = source_coverage(engine, ev_trials[:8])
+    missing += [f"Known corpus gap: {g}" for g in known]
     passages = [{"rank": x.rank, "chunk_id": x.chunk_id, "doc_id": x.doc_id, "source_type": x.source_type,
                  "heading": x.heading, "score": x.score, "snippet": highlight(x.text, query),
                  "ranks": x.explain.get("ranks", {}), "coverage_for": x.explain.get("coverage_for"),
                  "timepoint_match": x.explain.get("timepoint_match", False)} for x in results]
     return {"query": query, "router": r, "graph": info.get("graph", {}), "seconds": info.get("seconds"),
-            "facts": facts, "candidates": candidates, "passages": passages, "missing": missing}
+            "facts": facts, "candidates": candidates, "passages": passages, "missing": missing, "coverage": coverage}
+
+
+def source_coverage(engine: RetrievalEngine, trials: list[str]) -> tuple[list[dict], list[str]]:
+    """Which source types the corpus has for each trial, plus the curated known gaps (configs/corpus.yaml).
+    P4c: the earlier check only fired for numeric questions about a named trial, so e.g. DAPA-MI's missing
+    publication was never mentioned. Coverage is shown for every trial in the evidence."""
+    import yaml
+    gaps_cfg = yaml.safe_load((REPO_ROOT / "configs" / "corpus.yaml").read_text(encoding="utf-8")).get("known_gaps", [])
+    rows, gaps = [], []
+    with LOCK:
+        for t in trials:
+            n = {st: 0 for st in ("registry", "publication", "regulatory_review")}
+            for (st,) in engine.conn.execute("SELECT source_type FROM documents WHERE ';' || trial_ids || ';' LIKE ?", (f"%;{t};%",)):
+                n[st] = n.get(st, 0) + 1
+            rows.append({"trial": label_trial(t), "registry": n["registry"], "publications": n["publication"],
+                         "FDA reviews": n["regulatory_review"]})
+            name = trial_names().get(t, t)
+            gaps += [g for g in gaps_cfg if g.split(":")[0].strip().lower() == name.lower()]
+    return rows, gaps
 
 
 # ---------------------------------------------------------------------------------------------- compare

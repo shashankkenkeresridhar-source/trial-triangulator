@@ -107,6 +107,9 @@ with tab_inv:
         else:
             st.caption("No gaps found by the simple checks (missing result for a named trial, several estimates for one "
                        "outcome, text-extracted estimates). The full verifier comes in P8.")
+        if res.get("coverage"):
+            st.markdown("**Sources in the corpus for the trials in this evidence** (0 = missing source type)")
+            st.dataframe(pd.DataFrame(res["coverage"]), hide_index=True)
         st.subheader("Evidence passages")
         for p in res["passages"]:
             tags = [p["source_type"]] + (["timepoint match"] if p["timepoint_match"] else []) + \
