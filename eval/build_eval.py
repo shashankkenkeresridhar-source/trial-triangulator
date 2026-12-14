@@ -82,11 +82,31 @@ def build(db: Path, out_dir: Path) -> int:
         print("NOT written. Problems:\n  " + "\n  ".join(problems))
         return 1
     out_dir.mkdir(parents=True, exist_ok=True)
+    # Keep the student's verification marks across rebuilds, but ONLY while the item is unchanged: if the query,
+    # reference answer, values or behaviour changed, the old check no longer applies and the item is unverified again.
+    def sig(r):
+        return json.dumps([r["query"], r["reference_answer"], r["reference_values"], r["expected_behaviour"],
+                           [(e["doc_id"], e["snippet"]) for e in r["evidence"]]], sort_keys=True)
+    kept = reset = 0
+    for split, name in (("test", "queries.jsonl"), ("dev", "dev_queries.jsonl")):
+        old_path = out_dir / name
+        old = {}
+        if old_path.exists():
+            old = {o["id"]: o for o in map(json.loads, old_path.read_text(encoding="utf-8").splitlines()) if o.get("verified")}
+        for r in records[split]:
+            o = old.get(r["id"])
+            if o and sig(o) == sig(r):
+                r.update(verified=True, verified_by=o.get("verified_by"), verified_on=o.get("verified_on"))
+                kept += 1
+            elif o:
+                reset += 1
+                print(f"  {r['id']}: item changed since you verified it -> unverified again, check it once more")
     for split, name in (("test", "queries.jsonl"), ("dev", "dev_queries.jsonl")):
         (out_dir / name).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records[split]), encoding="utf-8")
     (out_dir / "VERIFICATION_CHECKLIST.md").write_text(checklist(records), encoding="utf-8")
     c = Counter(r["type"] for r in records["test"])
-    print(f"written: {len(records['test'])} test, {len(records['dev'])} dev queries; test types: {dict(c)}")
+    print(f"written: {len(records['test'])} test, {len(records['dev'])} dev queries; test types: {dict(c)}; "
+          f"verification marks kept: {kept}, reset because the item changed: {reset}")
     return 0
 
 
@@ -112,7 +132,7 @@ def checklist(records: dict) -> str:
     for split in ("test", "dev"):
         L += [f"## {'Test set (never used for tuning)' if split == 'test' else 'Dev set (may be used for tuning)'}", ""]
         for r in records[split]:
-            L += [f"### - [ ] {r['id']} · {r['type']} · expected: `{r['expected_behaviour']}`", "",
+            L += [f"### - [{'x' if r.get('verified') else ' '}] {r['id']} · {r['type']} · expected: `{r['expected_behaviour']}`", "",
                   f"**Query:** {r['query']}", "", f"**Reference answer:** {r['reference_answer']}", ""]
             for e in r["evidence"]:
                 L.append(f"- `{e['doc_id']}` · {e['heading'][:70]} · [{e['source_url']}]({e['source_url']})  \n  > {e['snippet']}")

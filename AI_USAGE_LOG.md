@@ -366,3 +366,13 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What the review found** (checked against the stored sentences): DAPA-HF "CV death HR 0.85" is a worst-case sensitivity analysis; D14 shows the iron-deficient subgroup HR as the overall primary-endpoint fact (scope decided per sentence); a sentence fragment labelled the primary composite as worsening HF; D12 never says which result each asked number is.
 **Fix (AI-written)**: scope per estimate (overall marker, subgroup wording, P for interaction, sensitivity), fragment joining, number-to-result note, cross-trial inference with text anchors. Regression tests on the real sentences. Dev queries only.
 **By me:** *[TO FILL IN]*
+
+---
+
+## P5b: Rebuilding the eval set no longer erases verification (2026-12-14, 11:20)
+
+**What I asked**: was anything in P5 skipped or simplified, and what exactly do I verify?
+**What the AI found**: `eval.build_eval` wrote every item back with `verified: false`, and it was in every run sequence since P5. Nothing had been marked yet, so nothing was lost.
+**Fix (AI-written)**: marks are kept across rebuilds while the item (query, reference answer, values, behaviour, evidence) is unchanged; a changed item becomes unverified again and is listed. The checklist shows [x] for verified items.
+**Disclosed limits of P5 (AI-drafted eval set)**: see docs/UNDERSTANDING.md, "Eval set: what is and is not checked".
+**By me:** *[TO FILL IN]*
