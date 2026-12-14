@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "In NCT03057977, the hazard ratio for the primary composite outcome was 0.75 (0.65 to 0.86) [S2][S3].",
+ "latency_s": 0.638,
+ "prompt_tokens": 1219,
+ "output_tokens": 46,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:29"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In the EMPERIAL-Preserved trial, there was a median difference in 6-minute walk distance between placebo and 10 mg Empagliflozin of 4 meters (95% CI -5 to 13, p = 0.3660). [S1]",
+ "latency_s": 1.11,
+ "prompt_tokens": 1485,
+ "output_tokens": 64,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:04"
+}

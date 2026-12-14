@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The hazard ratio for all-cause mortality in DELIVER was 0.94 (95% CI 0.83 to 1.07), p=0.3425 [S1].",
+ "latency_s": 0.8,
+ "prompt_tokens": 717,
+ "output_tokens": 47,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:41"
+}

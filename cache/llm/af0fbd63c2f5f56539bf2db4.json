@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, dapagliflozin demonstrated efficacy in patients with HFimpEF who had an EF ≥40%, showing a hazard ratio (HR) of 0.74 (0.56-0.97) for reducing the incidence of the primary composite endpoint of CV death or an HF event. This suggests that dapagliflozin remains effective even in patients with improved ejection fractions.",
+ "latency_s": 1.187,
+ "prompt_tokens": 1390,
+ "output_tokens": 86,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:54"
+}

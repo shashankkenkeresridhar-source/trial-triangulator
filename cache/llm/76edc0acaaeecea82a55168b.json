@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The HR for the primary endpoint of NT-proBNP change at day 30 in EMPULSE was 0.90 (95% CI 0.82 to 0.98) [S1].",
+ "latency_s": 0.661,
+ "prompt_tokens": 665,
+ "output_tokens": 48,
+ "device": "cuda",
+ "created": "2026-12-14T11:20:02"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The main findings of the published DAPA-MI trial paper are that dapagliflozin significantly improved cardiometabolic outcomes in patients with acute myocardial infarction and heart failure compared to placebo, with a primary composite endpoint analysis showing a significant reduction in cardiovascular events over a 29-month period (S1).",
+ "latency_s": 0.933,
+ "prompt_tokens": 624,
+ "output_tokens": 67,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:28"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In EMPULSE, the adjusted geometric mean ratio for NT-proBNP change from baseline at day 30 compared to placebo was 0.90 (95% CI 0.82 to 0.98) [S1]. This indicates a 10% lower NT-proBNP level in the empagliflozin group than in the placebo group at day 30.",
+ "latency_s": 1.871,
+ "prompt_tokens": 665,
+ "output_tokens": 86,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:16"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The registry and the FDA review agree on the primary result of the DELIVER trial. The registry reports a hazard ratio of 0.82 (0.73 to 0.92), while the FDA report rates the hazard ratio at 0.8 (0.72 to 0.89). Both confirm that the primary composite endpoint showed a significant reduction in cardiovascular events compared to placebo.",
+ "latency_s": 1.186,
+ "prompt_tokens": 906,
+ "output_tokens": 85,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:21"
+}

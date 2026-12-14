@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The drug empagliflozin has been studied in both adults with heart failure with reduced ejection fraction and those with chronic heart failure with preserved ejection fraction. The studies suggest that empagliflozin can lower the risk of hospitalization for heart failure and improve survival in these populations. [S2], [S3]",
+ "latency_s": 1.189,
+ "prompt_tokens": 1033,
+ "output_tokens": 70,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:13"
+}

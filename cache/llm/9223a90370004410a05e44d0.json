@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The KCCQ result from DELIVER is a win ratio, which was 1.11 (95% CI: 1.03, 1.21; p-value from the ranked ANCOVA test = 0.009). [S1]",
+ "latency_s": 1.015,
+ "prompt_tokens": 675,
+ "output_tokens": 60,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:32"
+}

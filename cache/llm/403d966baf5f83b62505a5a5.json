@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, the EMPULSE registry record and the EMPULSE paper report that patients treated with empagliflozin had clinical benefit compared with placebo, with a stratified win ratio of 1.36 (95% confidence interval, 1.09-1.68; P = 0.0054). [S1]",
+ "latency_s": 1.268,
+ "prompt_tokens": 630,
+ "output_tokens": 75,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:33"
+}

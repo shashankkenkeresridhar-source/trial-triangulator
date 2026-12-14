@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPULSE, the change from baseline in log-transformed NT-proBNP area under the curve (AUC) over 30 days of treatment was 26.77 picograms per milliliter (25.15 to 28.48) for placebo and 24.07 picograms per milliliter (22.61 to 25.62) for 10 mg Empagliflozin [S1].",
+ "latency_s": 1.738,
+ "prompt_tokens": 676,
+ "output_tokens": 103,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:08"
+}

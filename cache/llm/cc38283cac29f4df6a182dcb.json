@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "iron deficiency (interactio…",
+ "latency_s": 0.115,
+ "prompt_tokens": 992,
+ "output_tokens": 8,
+ "device": "cuda",
+ "created": "2026-12-14T11:20:07"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, empagliflozin was associated with more serious side effects compared to placebo in patients hospitalized for heart failure. Specifically, the registry data showed that serious adverse events occurred in 32.3% of the empagliflozin group versus 43.6% of the placebo group. This indicates that empagliflozin may be associated with an increased risk of severe adverse outcomes in this population. [S2]",
+ "latency_s": 1.598,
+ "prompt_tokens": 1353,
+ "output_tokens": 93,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:51"
+}

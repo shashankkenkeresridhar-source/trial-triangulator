@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The latest primary completion date among the provided trials is from the EMPEROR-Preserved registry, which has an estimated completion date of February 24, 2022. [S1]",
+ "latency_s": 0.715,
+ "prompt_tokens": 752,
+ "output_tokens": 42,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:59"
+}

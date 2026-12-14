@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trials sponsored by AstraZeneca are listed in the knowledge graph link provided [S7].",
+ "latency_s": 0.375,
+ "prompt_tokens": 1042,
+ "output_tokens": 21,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:02"
+}

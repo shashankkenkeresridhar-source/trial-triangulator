@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In EMPEROR-Preserved, the hazard ratio for the primary outcome (time to first event of adjudicated cardiovascular death or heart failure hospitalization) was 0.79 (95.03% CI 0.69 to 0.90; p-value 0.0003) [S1]. This result was based on a regression Cox model comparison between placebo and 10 mg Empagliflozin. [S2] provides additional context by showing that when stratified by baseline health-related quality of life, the hazard ratios varied slightly, ranging from 0.70 to 0.82, but these differences did not reach statistical significance. [S3] details the occurrence of adjudicated hospitalization for heart failure, which is a secondary outcome.",
+ "latency_s": 3.611,
+ "prompt_tokens": 930,
+ "output_tokens": 167,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:08"
+}

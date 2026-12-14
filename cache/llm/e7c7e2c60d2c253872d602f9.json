@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Of the 4744 patients randomized in DAPA-HF, 3009 had ferritin and TSAT measurements available at baseline, and 1314 of these participants (43.7%) were iron deficient, as defined by ferritin and TSAT criteria.",
+ "latency_s": 1.063,
+ "prompt_tokens": 1517,
+ "output_tokens": 61,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:29"
+}

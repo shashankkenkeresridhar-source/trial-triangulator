@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trial with the latest primary completion date is EMPEROR-Preserved (NCT03057951), which has a primary completion date of 02/24/2022.",
+ "latency_s": 0.651,
+ "prompt_tokens": 1499,
+ "output_tokens": 46,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:00"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The median difference in six-minute walk distance change from baseline to week 6 in EMPERIAL-Reduced was 0.0 meters (95% CI -9.0 to 9.0 meters), with a p-value of 0.9830 [S2].",
+ "latency_s": 1.033,
+ "prompt_tokens": 781,
+ "output_tokens": 61,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:54"
+}

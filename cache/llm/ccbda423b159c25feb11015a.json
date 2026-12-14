@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "empagliflozin -tested_in-> NCT03057951; empagliflozin -tested_in-> NCT03057977; empagliflozin -tested_in-> NCT03448406; empagliflozin -tested_in-> NCT03448419; empagliflozin -tested_in-> NCT04157751; NCT04157751 -enrolled-> acute_hf",
+ "latency_s": 1.701,
+ "prompt_tokens": 700,
+ "output_tokens": 123,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:05"
+}

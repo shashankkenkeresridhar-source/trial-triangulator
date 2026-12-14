@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The publication states that the beneficial effect of dapagliflozin, compared with placebo, on the primary end point (hazard ratio, 0.74 [95% CI, 0.65-0.85] in the trial overall) was consistent in patients with (hazard ratio, 0.74 [95% CI, 0.58-0.92]) and without (hazard ratio, 0.81 [95% CI, 0.63-1.03]) iron deficiency [S1].",
+ "latency_s": 2.093,
+ "prompt_tokens": 992,
+ "output_tokens": 124,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:30"
+}

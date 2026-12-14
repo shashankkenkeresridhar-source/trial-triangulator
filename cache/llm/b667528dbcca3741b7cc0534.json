@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In DAPA-MI, the win ratio for the hierarchical primary composite endpoint was 1.34 (95% CI 1.20 to 1.50; p-value <0.001) [S1].",
+ "latency_s": 1.147,
+ "prompt_tokens": 697,
+ "output_tokens": 52,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:45"
+}

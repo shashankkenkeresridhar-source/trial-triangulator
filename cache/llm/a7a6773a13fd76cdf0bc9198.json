@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials tested dapagliflozin in patients with preserved ejection fraction (HFPEF) include:\n\n[DELIVER](NCT03619213), which demonstrated reduced cardiovascular death, HF hospitalization, or urgent HF visits in HFPEF patients treated with dapagliflozin.\n\n[NCT03877224], which enrolled HFPEF patients and evaluated renal benefits.\n\n[NCT03448406], which enrolled HFPEF patients and assessed safety and efficacy.\n\n[NCT03619213], which served as the basis for this submission.\n\n[NCT03877237], which enrolled HFPEF patients and assessed safety and efficacy.\n\n[NCT03877224], which enrolled HFPEF patients and evaluated renal benefits.\n\n[NCT03448406], which enrolled HFPEF patients and assessed safety and efficacy.\n\n[NCT03619213], which served as the basis for this submission.\n\n[N",
+ "latency_s": 3.028,
+ "prompt_tokens": 778,
+ "output_tokens": 220,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:08"
+}

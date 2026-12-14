@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In EMPEROR-Preserved, empagliflozin was effective and safe without systolic blood pressure (SBP) meaningfully moderating empagliflozin's treatment effects, indicating that empagliflozin can be used safely and effectively without blood pressure being a meaningful moderator of the drug benefit [S2].",
+ "latency_s": 1.56,
+ "prompt_tokens": 940,
+ "output_tokens": 70,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:56"
+}

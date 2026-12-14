@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The results suggest that empagliflozin may lower the risk of patients needing to go to the hospital for their heart failure symptoms, indicating its potential benefit for those who have already experienced normal heart function [S1].",
+ "latency_s": 0.635,
+ "prompt_tokens": 518,
+ "output_tokens": 46,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:55"
+}

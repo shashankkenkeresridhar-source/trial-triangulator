@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The discussion notes that measurement of systemic circulating ET-1 levels is challenging due to their local secretion and action, making direct interpretation difficult. Therefore, the sources do not contain this information.",
+ "latency_s": 0.637,
+ "prompt_tokens": 400,
+ "output_tokens": 38,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:33"
+}

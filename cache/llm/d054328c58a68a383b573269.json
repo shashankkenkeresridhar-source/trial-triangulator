@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The provided sources do not contain specific details about the six-minute walk distance at week 16 for DETERMINE-Reduced and DETERMINE-Preserved populations [S1][S2].",
+ "latency_s": 0.962,
+ "prompt_tokens": 780,
+ "output_tokens": 43,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:35"
+}

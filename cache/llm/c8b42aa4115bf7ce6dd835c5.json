@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The record does not contradict itself. DELIVER planned to enroll approximately 6100 patients but actually enrolled fewer than 11000 patients, which aligns with the registry NCT03619213 providing details about the study's scope and recruitment efforts [S2].",
+ "latency_s": 1.371,
+ "prompt_tokens": 602,
+ "output_tokens": 63,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:51"
+}

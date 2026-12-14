@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In DETERMINE-Reduced, the Hodges-Lehmann median difference in KCCQ-TSS at week 16 compared to placebo was 4.23 (95% CI 0.96 to 8.22); p-value 0.02164 [S1]. This indicates an improvement in symptoms for patients receiving the intervention.",
+ "latency_s": 1.768,
+ "prompt_tokens": 683,
+ "output_tokens": 81,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:54"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The DELIVER trial reports two different primary hazard ratios for the primary outcome: one with a hazard ratio of 0.82 (95% CI 0.73 to 0.92; p=0.0008) [S1], and another with a hazard ratio of 0.83 (95% CI 0.73 to 0.95; p=0.0085) [S2]. These are not contradictory but rather represent different analyses within the same study, possibly due to different subgroups or sensitivity analyses. [S2]",
+ "latency_s": 2.779,
+ "prompt_tokens": 1072,
+ "output_tokens": 127,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:45"
+}

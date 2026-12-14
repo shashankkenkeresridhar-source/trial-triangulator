@@ -46,6 +46,9 @@ Sources:
 Answer: In TRIAL-X, the hazard ratio for the primary outcome was 0.80 (95% CI 0.70 to 0.91; p=0.001) [S1]."""
 
 
+FIRST_SENTENCE = re.compile(r"(?<=\.)\s+(?=[A-Z])")
+
+
 @dataclass
 class Source:
     sid: str
@@ -145,10 +148,10 @@ def build_sources(conn, inv: dict, max_passages: int = 3, context_chars: int = 6
     qwords = [w for w in re.findall(r"[A-Za-z][\w-]{3,}", inv.get("query", "")) if w.lower() not in STOP]
     for p in inv.get("passages", [])[:max_passages]:
         add(p["chunk_id"], words=qwords, kind="passage")
-    for g in inv.get("graph_answer", [])[:10]:
-        sid = f"S{len(sources) + 1}"
-        trials = re.findall(r"NCT\d{8}", g["link"])
-        sources.append(Source(sid, g.get("source") or "registry", "knowledge graph", g["link"], trials, "graph"))
+    links = [g["link"] for g in inv.get("graph_answer", [])[:12]]
+    if links:     # P8c: ONE source for all graph links, so "trials A, B and C" can cite a single source
+        sources.append(Source(f"S{len(sources) + 1}", "registry (knowledge graph)", "knowledge graph links",
+                              "; ".join(links), sorted(set(re.findall(r"NCT\d{8}", " ".join(links)))), "graph"))
     notes += [f"Missing: {m}" for m in inv.get("missing", [])]
     return sources, notes
 
@@ -174,11 +177,11 @@ def template_answer(inv: dict, sources: list[Source]) -> str:
         if c.get("_sid"):
             # only this source's own numbers: the comparison reason quotes the OTHER result, which this source lacks
             lines.append(f"{c['trial']}: {c['b'].split(' [')[0]} ({c['category']}) [{c['_sid']}].")
-    for g in [s for s in sources if s.kind == "graph"][:8]:
-        lines.append(f"{g.text} [{g.sid}].")
+    for g in [s for s in sources if s.kind == "graph"]:
+        lines.append(f"Knowledge-graph links: {g.text} [{g.sid}].")
     if not lines:
         lines.append("The sources do not contain this information.")
-    lines += [f"Not found: {m}" for m in inv.get("missing", [])[:3]]
+    lines += ["Not found: " + FIRST_SENTENCE.split(m)[0] for m in inv.get("missing", [])[:3]]   # first sentence only
     return " ".join(lines)
 
 

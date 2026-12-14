@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "No wearable activity monitor data were available for analysis due to challenges in collecting data from these devices [S2].",
+ "latency_s": 0.402,
+ "prompt_tokens": 656,
+ "output_tokens": 23,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:51"
+}

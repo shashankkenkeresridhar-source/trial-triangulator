@@ -405,3 +405,23 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What the review found**: NLI as a hard gate raised false alarms on correct sentences from 4/55 to 19/55 (F1 0.965 → 0.935) while catching 3/9 direction flips; Qwen 0.5B abstained on every dev query and used invented citation tags; template answers exposed two source-window bugs; the "composite endpoint" rule never matched the real text (line break).
 **Fix (AI-written)**: sentence-level NLI premise; NLI gate vs warning decided on the DEV split by a rule stated in advance; stricter prompt with a worked example; Qwen 1.5B/3B added; source windows anchored on value + CI, one per estimate; whitespace-tolerant frame patterns. Tests added.
 **By me:** *[TO FILL IN]*
+
+---
+
+## P8c + P9: Second P8 run and the experiment script (2026-12-14, 12:30)
+
+**What I sent**: dev NLI decision (advisory: rules F1 0.98 vs 0.914 with NLI), test verifier table, dev answers for template / Qwen 0.5B / 1.5B.
+**P8c fixes (AI-written, from DEV outputs only)**: qualitative sentences without a citation are now unsupported (D02 "Yes, the drug helped…" passed unchecked); graph links merged into one source (D03 was rejected although correct).
+**P9 (AI-written)**: `scripts/run_experiments.py` for all 4G experiments and section-5 metrics; every choice on dev, test only reported; system frozen before reading test results.
+**Seen in the sandbox preview, not fixed on purpose (test items)**: T51/T52 should abstain but get unrelated, correctly cited facts → the verifier checks support, not relevance. Also: T50 (partial_missing) and T51 (abstain) ask structurally the same thing (a source type that is missing for a trial) but have different expected behaviours → *[TO CHECK when verifying T50/T51]*.
+**By me:** *[TO FILL IN]*
+
+---
+
+## P8c + P9: Second P8 run and the experiment script (2026-12-14, 12:30)
+
+**What I sent**: dev NLI decision (advisory: rules F1 0.98 vs 0.914 with NLI), test verifier table, dev answers for template / Qwen 0.5B / 1.5B.
+**P8c fixes (AI-written, from DEV outputs only)**: qualitative sentences without a citation are now unsupported (D02 "Yes, the drug helped…" passed unchecked); graph links merged into one source (D03 was rejected although correct).
+**P9 (AI-written)**: `scripts/run_experiments.py` for all 4G experiments and section-5 metrics; every choice on dev, test only reported; system frozen before reading test results.
+**Seen in the sandbox preview, not fixed on purpose (test items)**: T51/T52 should abstain but get unrelated, correctly cited facts → the verifier checks support, not relevance. Also: T50 (partial_missing) and T51 (abstain) ask structurally the same thing (a source type that is missing for a trial) but have different expected behaviours → *[TO CHECK when verifying T50/T51]*.
+**By me:** *[TO FILL IN]*

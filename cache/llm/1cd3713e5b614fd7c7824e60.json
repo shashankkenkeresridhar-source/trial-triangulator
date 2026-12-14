@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The adjusted geometric mean ratio for the change from baseline in log-transformed N-Terminal Pro-Brain Natriuretic Peptide (NTproBNP) Area Under the Curve (AUC) over 30 days of treatment in EMPULSE was 0.90 (95% CI 0.82 to 0.98); p-value 0.0176 [S1].",
+ "latency_s": 1.526,
+ "prompt_tokens": 2015,
+ "output_tokens": 88,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:40"
+}

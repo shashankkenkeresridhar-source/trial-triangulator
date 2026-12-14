@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trial that analysed its primary endpoint with a win ratio is DAPA-MI (NCT04564742) [S3].",
+ "latency_s": 0.581,
+ "prompt_tokens": 1250,
+ "output_tokens": 33,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:03"
+}

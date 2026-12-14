@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DETERMINE-Preserved (NCT03877224), the change from baseline in six-minute walk distance at week 16 ranged from -14.5 to 35.5 meters, with a statistical analysis showing a Hodges-Lehmann median difference of 1.6 meters (95% CI -5.9 to 9.0), resulting in a p-value of 0.66801. For DETERMINE-Reduced (NCT03877237), the range was from -12.5 to 46.5 meters, with a Hodges-Lehmann median difference of 3.2 meters (95% CI -6.5 to 13.0), leading to a p-value of 0.68626. Both studies used rank ANCOVA for their statistical analyses. [S1], [S2]",
+ "latency_s": 3.371,
+ "prompt_tokens": 780,
+ "output_tokens": 201,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:22"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The sources report hazard ratios of 0.74 and 0.75 for the composite endpoints in DAPA-HF, which are consistent with each other. There is no contradiction between these results. [S2]",
+ "latency_s": 0.825,
+ "prompt_tokens": 1421,
+ "output_tokens": 47,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:38"
+}

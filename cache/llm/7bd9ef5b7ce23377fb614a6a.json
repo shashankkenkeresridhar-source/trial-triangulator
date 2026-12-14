@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The results showed that empagliflozin did not significantly affect the incidence of stroke in EMPEROR-Preserved. [S2]",
+ "latency_s": 0.519,
+ "prompt_tokens": 943,
+ "output_tokens": 30,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:05"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The earliest trial to post results on ClinicalTrials.gov before 2021 was EMPERIAL-Preserved, which started on 5 April 2018.",
+ "latency_s": 0.514,
+ "prompt_tokens": 624,
+ "output_tokens": 37,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:57"
+}

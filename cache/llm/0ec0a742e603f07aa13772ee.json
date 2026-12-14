@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The median difference in KCCQ total symptom score between DETERMINE-Reduced and Placebo at week 16 was -10.42 to 9.38 hours [S1].",
+ "latency_s": 0.62,
+ "prompt_tokens": 683,
+ "output_tokens": 45,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:38"
+}

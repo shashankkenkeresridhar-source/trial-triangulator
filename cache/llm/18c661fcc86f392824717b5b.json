@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The discussion mentions that there are missing results for EMPEROR-Preserved regarding stroke, specifically noting that the FDA review exists but its text layer is not machine-readable. Therefore, the exact effect of empagliflozin on stroke in EMPEROR-Preserved cannot be determined from the provided sources. [S2]",
+ "latency_s": 1.113,
+ "prompt_tokens": 762,
+ "output_tokens": 66,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:28"
+}

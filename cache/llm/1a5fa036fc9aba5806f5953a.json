@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The discussion mentions that there are missing results for EMPEROR-Preserved regarding the effect of empagliflozin on stroke. [S1]",
+ "latency_s": 0.544,
+ "prompt_tokens": 547,
+ "output_tokens": 32,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:38"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DELIVER, the hazard ratio for cardiovascular death was 0.88 (95% CI 0.74 to 1.05; p=0.1678) [S1], indicating no significant difference between the groups. However, missing data suggests that the results may be inconclusive due to the exclusion of certain events in the DELIVER study [S2].",
+ "latency_s": 1.415,
+ "prompt_tokens": 1105,
+ "output_tokens": 83,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:55"
+}

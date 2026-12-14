@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In EMPERIAL-Preserved, the KCCQ total symptom score at week 12 showed a median improvement of 2.08 points (95% CI -2.08 to 6.25) [S1], but this did not reach statistical significance with a p-value of 0.2783.",
+ "latency_s": 1.583,
+ "prompt_tokens": 679,
+ "output_tokens": 72,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:08"
+}

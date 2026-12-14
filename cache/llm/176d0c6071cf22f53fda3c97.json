@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "No, these are not contradictory results. They suggest slightly different trends in the primary outcomes between the two groups analyzed.",
+ "latency_s": 0.339,
+ "prompt_tokens": 1072,
+ "output_tokens": 24,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:23"
+}

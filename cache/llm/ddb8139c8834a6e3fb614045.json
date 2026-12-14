@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPULSE, the adjusted geometric mean ratio for the change from baseline in log-Tran was 0.90 (95% CI 0.82 to 0.98), and the p-value was 0.0176 [S1].",
+ "latency_s": 0.976,
+ "prompt_tokens": 524,
+ "output_tokens": 58,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:50"
+}

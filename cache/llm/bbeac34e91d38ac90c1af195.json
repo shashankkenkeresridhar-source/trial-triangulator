@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The change in KCCQ total symptom score at 8 months in DELIVER was 3.1 points [S1].",
+ "latency_s": 0.377,
+ "prompt_tokens": 679,
+ "output_tokens": 27,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:54"
+}

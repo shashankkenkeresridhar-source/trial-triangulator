@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The hazard ratio for first HHF events in EMPEROR-Reduced was 0.69 (95% CI 0.59 to 0.81; p<0.0001) [S2], while in EMPEROR-Preserved it was 0.71 (95% CI 0.60 to 0.83; p<0.0001) [S1]. These results indicate that both trials showed a reduced risk of first HHF events with SGLT2 inhibitor treatment, with EMPEROR-Preserved showing a slightly higher hazard ratio. [S1][S2]",
+ "latency_s": 3.028,
+ "prompt_tokens": 1061,
+ "output_tokens": 139,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:22"
+}

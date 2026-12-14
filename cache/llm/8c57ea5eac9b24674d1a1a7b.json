@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The DELIVER trial tested dapagliflozin in patients with preserved ejection fraction heart failure [S1][S2][S3][S4].",
+ "latency_s": 0.762,
+ "prompt_tokens": 778,
+ "output_tokens": 34,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:19"
+}

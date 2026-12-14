@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, empagliflozin showed higher rates of serious adverse events compared to placebo among hospitalized heart failure patients. Specifically, the data indicates that 772 out of 1863 patients receiving 10 mg of empagliflozin experienced serious adverse events, while 772 out of 1863 patients on placebo did. This suggests an increased risk of serious adverse events associated with empagliflozin use in this population. [S1]",
+ "latency_s": 1.735,
+ "prompt_tokens": 788,
+ "output_tokens": 103,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:16"
+}

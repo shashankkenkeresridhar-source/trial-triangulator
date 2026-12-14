@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "NCT04157751 enrolled patients hospitalised for acute heart failure [S4].",
+ "latency_s": 0.532,
+ "prompt_tokens": 700,
+ "output_tokens": 23,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:18"
+}

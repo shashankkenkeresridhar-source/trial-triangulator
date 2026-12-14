@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "No, the results are not available for EMPEROR trials.",
+ "latency_s": 0.198,
+ "prompt_tokens": 1074,
+ "output_tokens": 14,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:15"
+}

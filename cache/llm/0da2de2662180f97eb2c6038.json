@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, empagliflozin caused more serious side effects than placebo in patients hospitalised for heart failure. Specifically, the study found that serious adverse events were reported in 32.3% of the empagliflozin-treated patients compared to 43.6% of the placebo-treated patients. This indicates a higher incidence of serious adverse events among those receiving empagliflozin. [S3]",
+ "latency_s": 1.522,
+ "prompt_tokens": 1301,
+ "output_tokens": 89,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:32"
+}

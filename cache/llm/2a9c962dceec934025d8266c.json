@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The main finding of the published DAPA-MI trial paper was that dapagliflozin reduced the risk of cardiovascular death and hospitalization for heart failure compared to placebo over a median follow-up period of 12 months [S3].",
+ "latency_s": 0.865,
+ "prompt_tokens": 624,
+ "output_tokens": 51,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:36"
+}

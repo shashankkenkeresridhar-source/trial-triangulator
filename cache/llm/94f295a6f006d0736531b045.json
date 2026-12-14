@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, empagliflozin caused more serious side effects than placebo in patients hospitalised for heart failure. Specifically, the study found that serious adverse events were reported in 32.3% of the empagliflozin-treated patients compared to 43.6% of the placebo-treated patients. These findings indicate that initiation of empagliflozin in patients hospitalized for acute heart failure is well tolerated and results in significant clinical benefit in the 90 days after starting treatment.",
+ "latency_s": 1.784,
+ "prompt_tokens": 2077,
+ "output_tokens": 104,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:49"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The results indicate that dapagliflozin is equally effective for both frailer patients with mildly reduced ejection fraction (HFmrEF) and those with preserved ejection fraction (HFpEF). This suggests that dapagliflozin's benefits are more pronounced among these groups.",
+ "latency_s": 0.856,
+ "prompt_tokens": 2817,
+ "output_tokens": 60,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:44"
+}

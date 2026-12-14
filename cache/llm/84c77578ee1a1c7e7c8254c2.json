@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The dose of dapagliflozin given in DAPA-HF was 10 mg once daily for 7 days followed by 10 mg once daily thereafter. [S2]",
+ "latency_s": 0.706,
+ "prompt_tokens": 695,
+ "output_tokens": 41,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:45"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The median difference in 6-minute walk distance from baseline to week 12 was 4 meters (95% CI -5 to 13 meters) for EMPERIAL-Preserved group [S1], and 0 meters (95% CI -9 to 9 meters) for EMPERIAL-Reduced group [S4]. [S1] used a p-value of 0.3660, while [S4] had a p-value of 0.9830. [S2] and [S3] provide similar results but with slightly different confidence intervals and p-values. [S5] provides additional details on the methodology but does not specifically address the 12-week change in 6-minute walk distance.",
+ "latency_s": 3.462,
+ "prompt_tokens": 1153,
+ "output_tokens": 158,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:14"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The results show that DETERMINE-Reduced had a significantly lower six-minute walk distance at week 16 compared to DETERMINE-Preserved (p=0.001).",
+ "latency_s": 0.582,
+ "prompt_tokens": 780,
+ "output_tokens": 42,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:17"
+}

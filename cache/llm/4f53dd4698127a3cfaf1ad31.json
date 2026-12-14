@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The registry NCT0169CE00001 Trial had 10,000 participants enrolled.",
+ "latency_s": 0.427,
+ "prompt_tokens": 3403,
+ "output_tokens": 27,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:32"
+}

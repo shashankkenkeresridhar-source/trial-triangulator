@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPEROR-Preserved, the hazard ratio for the time to first hospitalization for heart failure (HHF) was 0.71 (95% CI 0.60 to 0.83), p <0.0001 [S1]. In contrast, in EMPEROR-Reduced, the hazard ratio was 0.69 (95% CI 0.59 to 0.81), p <0.0001 [S2]. [S1] [S2]",
+ "latency_s": 1.997,
+ "prompt_tokens": 1385,
+ "output_tokens": 117,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:12"
+}

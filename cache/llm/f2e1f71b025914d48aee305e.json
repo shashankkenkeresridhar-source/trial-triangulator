@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "Across both EMPERIAL trials, the median difference in KCCQ total symptom score at week 12 for empagliflozin 10 mg compared to placebo was 2.08 (95% CI -2.08 to 6.25) in the EMPERIAL-Preserved trial and 3.13 (95% CI 0.00 to 7.29) in the EMPERIAL-Reduced trial [S1][S2]. These results indicate that empagliflozin improved the KCCQ total symptom score at week 12 in both trials.",
+ "latency_s": 2.894,
+ "prompt_tokens": 746,
+ "output_tokens": 134,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:38"
+}

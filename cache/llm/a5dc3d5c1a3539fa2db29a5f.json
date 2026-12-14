@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The results indicate that people on dapagliflozin moved more in daily life according to wearable activity trackers compared to those on placebo, with a win ratio of 1.34 (95% CI 1.20 to 1.50). This suggests that dapagliflozin may be associated with increased physical activity levels among patients.",
+ "latency_s": 1.056,
+ "prompt_tokens": 656,
+ "output_tokens": 76,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:49"
+}

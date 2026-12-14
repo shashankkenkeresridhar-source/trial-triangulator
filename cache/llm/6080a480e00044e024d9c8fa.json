@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The notes indicate that measuring big ET-1 and ET-1 separately would provide more pathophysiological insights into the role of endothelin-1 in heart failure. However, they also mention difficulties in interpreting systemic circulating ET-1 levels due to their local production and action. Therefore, while higher levels might be concerning, the specific impact on HFrEF patients in DAPA-HF cannot be definitively assessed based solely on these limitations [S1].",
+ "latency_s": 1.551,
+ "prompt_tokens": 441,
+ "output_tokens": 92,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:51"
+}

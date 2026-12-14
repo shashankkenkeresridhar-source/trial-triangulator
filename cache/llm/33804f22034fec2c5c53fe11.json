@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "[S2] EMPULSE (NCT04157751) · clinical_benefit · win ratio 1.36 (1.09 to 1.68), p-value 0.0027 [S3] DAPA-MI (NCT04564742) · clinical_benefit · win ratio 1.34 (1.20 to 1.50), p-value <0.001 [S4] EMPULSE (NCT04157751) · clinical_benefit: same estimate, reported differently (same estimate, p 0.0027 vs =0.0054) · win ratio 1.36 (1.09 to 1.68), p 0.0054 [publication:PMC8938265] EMPULSE (NCT04157751) · clinical_benefit: same estimate, reported differently (same estimate, p",
+ "latency_s": 4.8,
+ "prompt_tokens": 1250,
+ "output_tokens": 220,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:18"
+}

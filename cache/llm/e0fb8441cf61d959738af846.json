@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In EMPEROR-Preserved (NCT03057951), empagliflozin did not reduce the risk of cardiovascular death as evidenced by a hazard ratio of 0.91 (95% CI 0.76 to 1.09) and a non-significant p-value of 0.2951 [S1]. Similarly, in EMPEROR-Reduced (NCT03057977), empagliflozin also did not reduce the risk of cardiovascular death with a hazard ratio of 0.92 (95% CI 0.75 to 1.12) and a non-significant p-value of 0.4133 [S2].",
+ "latency_s": 3.563,
+ "prompt_tokens": 1074,
+ "output_tokens": 163,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:30"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trial sponsored by Boehringer Ingelheim is NCT03057951, which is part of the EMPEROR-Preserved trial.",
+ "latency_s": 0.485,
+ "prompt_tokens": 902,
+ "output_tokens": 35,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:01"
+}

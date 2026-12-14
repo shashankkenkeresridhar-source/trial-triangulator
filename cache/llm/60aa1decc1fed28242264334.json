@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trials that started in 2019 include EMPERIAL-Preserved and EMPERIAL-Reduced [S2].",
+ "latency_s": 0.481,
+ "prompt_tokens": 579,
+ "output_tokens": 28,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:57"
+}

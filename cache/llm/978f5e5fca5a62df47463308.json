@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The FDA review of EMPEROR-Preserved indicates that the treatment effect observed in the study is notable because it is comparable to outcomes seen in larger-scale double-blind trials specifically in patients with HFpEF, such as those involving the TOPCAT and PARAGON-HF studies. This suggests that the primary endpoint's magnitude aligns well with established standards in treating HFpEF. [S1]",
+ "latency_s": 1.354,
+ "prompt_tokens": 651,
+ "output_tokens": 80,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:39"
+}

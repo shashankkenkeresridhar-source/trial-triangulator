@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "No, these conflicts do not exist. Both studies show a significant reduction in mortality when using empagliflozin compared to placebo, indicating a positive impact across different patient populations in Europe.",
+ "latency_s": 0.562,
+ "prompt_tokens": 1430,
+ "output_tokens": 40,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:27"
+}

@@ -1,0 +1,74 @@
+{
+ "sentence-transformers/all-MiniLM-L6-v2": {
+  "flat (exact)": {
+   "recall@10_vs_exact": 1.0,
+   "build_ms": 0.9480799781158566,
+   "ms_per_query": 0.002217884335265148
+  },
+  "hnsw M=16 ef=16": {
+   "recall@10_vs_exact": 0.9725490196078431,
+   "build_ms": 68.46897100331262,
+   "ms_per_query": 0.0016653450895283445
+  },
+  "hnsw M=32 ef=64": {
+   "recall@10_vs_exact": 0.9960784313725489,
+   "build_ms": 67.50216003274545,
+   "ms_per_query": 0.002228020571683552
+  },
+  "hnsw M=32 ef=128": {
+   "recall@10_vs_exact": 1.0,
+   "build_ms": 67.56488099927083,
+   "ms_per_query": 0.0032537765161809967
+  },
+  "n_vectors": 1051,
+  "faiss_threads": 20
+ },
+ "BAAI/bge-small-en-v1.5": {
+  "flat (exact)": {
+   "recall@10_vs_exact": 1.0,
+   "build_ms": 0.2609200309962034,
+   "ms_per_query": 0.002687059767434702
+  },
+  "hnsw M=16 ef=16": {
+   "recall@10_vs_exact": 0.9450980392156864,
+   "build_ms": 73.55051499325782,
+   "ms_per_query": 0.0013078343209938384
+  },
+  "hnsw M=32 ef=64": {
+   "recall@10_vs_exact": 0.9980392156862745,
+   "build_ms": 73.10926500940695,
+   "ms_per_query": 0.002459442190478976
+  },
+  "hnsw M=32 ef=128": {
+   "recall@10_vs_exact": 1.0,
+   "build_ms": 73.09545500902459,
+   "ms_per_query": 0.003449110754802093
+  },
+  "n_vectors": 1051,
+  "faiss_threads": 20
+ },
+ "NeuML/pubmedbert-base-embeddings": {
+  "flat (exact)": {
+   "recall@10_vs_exact": 1.0,
+   "build_ms": 1.0438020108267665,
+   "ms_per_query": 0.0037121882105209665
+  },
+  "hnsw M=16 ef=16": {
+   "recall@10_vs_exact": 0.9627450980392157,
+   "build_ms": 83.20037298835814,
+   "ms_per_query": 0.0014777382032251825
+  },
+  "hnsw M=32 ef=64": {
+   "recall@10_vs_exact": 0.9941176470588236,
+   "build_ms": 84.4212929951027,
+   "ms_per_query": 0.0026223646915134262
+  },
+  "hnsw M=32 ef=128": {
+   "recall@10_vs_exact": 0.9980392156862745,
+   "build_ms": 82.50958297867328,
+   "ms_per_query": 0.003927090152751143
+  },
+  "n_vectors": 1051,
+  "faiss_threads": 20
+ }
+}

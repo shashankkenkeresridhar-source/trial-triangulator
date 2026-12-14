@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The median difference in KCCQ total symptom score at week 12 between the placebo group and the Empagliflozin group was 2.08 points (95% CI -2.08 to 6.25). This indicates a significant improvement in symptom severity after treatment with Empagliflozin compared to the placebo group. [S1]",
+ "latency_s": 1.105,
+ "prompt_tokens": 679,
+ "output_tokens": 80,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:56"
+}

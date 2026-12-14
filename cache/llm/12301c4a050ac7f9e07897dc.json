@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials started in 2019.",
+ "latency_s": 0.157,
+ "prompt_tokens": 579,
+ "output_tokens": 11,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:57"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPEROR-Preserved, the hazard ratio for the primary outcome of time to first event of adjudicated cardiovascular death or heart failure hospitalization was 0.79 (95% CI 0.69 to 0.90), p = 0.0003 [S1].",
+ "latency_s": 1.147,
+ "prompt_tokens": 1418,
+ "output_tokens": 66,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:36"
+}

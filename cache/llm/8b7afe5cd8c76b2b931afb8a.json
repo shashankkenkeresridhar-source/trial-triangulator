@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, a person's blood pressure changes how well empagliflozin works when the heart's pumping is preserved. In EMPEROR-Preserved, empagliflozin showed effectiveness and safety without BP significantly affecting its treatment effect.",
+ "latency_s": 0.71,
+ "prompt_tokens": 940,
+ "output_tokens": 51,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:44"
+}

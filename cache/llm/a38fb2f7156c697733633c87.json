@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, higher baseline endothelin-1 concentration was independently associated with worse clinical outcomes and more rapid decline in kidney function in DAPA-HF. The benefit of dapagliflozin was consistent across the range of ET-1 concentrations measured, indicating that the effect of dapagliflozin was not dependent on specific ET-1 levels. However, the study did not provide direct evidence for an interaction between ET-1 levels and the effects of dapagliflozin in patients with HFrEF. [S2]",
+ "latency_s": 1.863,
+ "prompt_tokens": 891,
+ "output_tokens": 110,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:44"
+}

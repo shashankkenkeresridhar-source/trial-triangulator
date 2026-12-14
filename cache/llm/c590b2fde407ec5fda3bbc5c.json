@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The hazard ratio for time to first adjudicated hospitalisation for heart failure in EMPEROR-Reduced was 0.69 (95% CI 0.59 to 0.81); p-value <0.0001 [S1]. This result comes from a regression, Cox analysis comparing placebo to 10 mg of empagliflozin.",
+ "latency_s": 1.794,
+ "prompt_tokens": 814,
+ "output_tokens": 82,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:47"
+}

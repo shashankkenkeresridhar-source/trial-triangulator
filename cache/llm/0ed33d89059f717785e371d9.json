@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trial with the latest primary completion date is EMPEROR-Preserved (NCT03057951), which has a time-to-adjudicated CV death or HHF endpoint at 1040 days.",
+ "latency_s": 0.682,
+ "prompt_tokens": 752,
+ "output_tokens": 49,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:58"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In DELIVER, the hazard ratio for all-cause mortality was 0.94 (95% CI 0.83 to 1.07; p=0.3425) [S1]. This result indicates that there was no significant difference in all-cause mortality between the DAPA-10 mg group and the placebo group. [S1]",
+ "latency_s": 1.77,
+ "prompt_tokens": 717,
+ "output_tokens": 81,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:49"
+}

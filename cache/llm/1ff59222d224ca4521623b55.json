@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The record does not contradict itself; instead, it suggests that enrollment goals were set based on an estimate rather than actual numbers. [S2]",
+ "latency_s": 0.513,
+ "prompt_tokens": 602,
+ "output_tokens": 30,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:34"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The registry (knowledge graph) shows that the trials sponsored by Boehringer Ingelheim are NCT03057951, NCT03057977, NCT03448406, NCT03448419, and NCT04157751. [S4]",
+ "latency_s": 1.763,
+ "prompt_tokens": 902,
+ "output_tokens": 80,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:13"
+}

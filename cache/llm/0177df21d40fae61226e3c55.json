@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The results are for a subgroup where ejection fraction had recovered above 40%, indicating that dapagliflozin still shows efficacy in these patients [S3].",
+ "latency_s": 0.517,
+ "prompt_tokens": 540,
+ "output_tokens": 36,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:52"
+}

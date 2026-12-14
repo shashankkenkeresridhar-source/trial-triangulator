@@ -29,3 +29,8 @@ assert res["n_supported"] == 1 and res["n_unsupported"] == 1 and "0.90" not in r
 assert split_claims("DAPA-HF HR was 0.74 [S1]. DELIVER HR was 0.82. [S2] The rest is context.") == \
     ["DAPA-HF HR was 0.74 [S1].", "DELIVER HR was 0.82. [S2]", "The rest is context."]
 print("all verifier checks passed")
+# P8c: qualitative statements need a citation
+q = v.check_claim("Yes, the drug helped people whose heart still pumped normally.", S)
+assert q.kind == "qualitative" and not q.supported
+assert v.check_claim("Dapagliflozin reduced the risk in this trial population overall [S1].", S).supported
+print("all P8c verifier checks passed")

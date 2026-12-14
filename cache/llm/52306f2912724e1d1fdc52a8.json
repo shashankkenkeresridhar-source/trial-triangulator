@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "No, there is no contradiction between the two primary hazard ratios reported in DELIVER. Both values are statistically significant at p<0.001, indicating a clinically meaningful difference.",
+ "latency_s": 0.533,
+ "prompt_tokens": 1381,
+ "output_tokens": 38,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:24"
+}

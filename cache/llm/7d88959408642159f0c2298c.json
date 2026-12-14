@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "dapagliflozin has been tested in multiple clinical trials including NCT03036124, NCT03619213, NCT03877224, NCT03877237, and NCT04564742 [S2].",
+ "latency_s": 1.241,
+ "prompt_tokens": 593,
+ "output_tokens": 74,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:26"
+}

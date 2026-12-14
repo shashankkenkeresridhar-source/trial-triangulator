@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The registry NCT03036124 completed its primary phase in 2019 [S2].",
+ "latency_s": 0.476,
+ "prompt_tokens": 1067,
+ "output_tokens": 27,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:24"
+}

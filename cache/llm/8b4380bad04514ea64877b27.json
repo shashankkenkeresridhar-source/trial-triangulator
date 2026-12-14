@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The enrollment size for trial D169CE00001 was 2172 participants [S6].",
+ "latency_s": 0.496,
+ "prompt_tokens": 1517,
+ "output_tokens": 27,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:35"
+}

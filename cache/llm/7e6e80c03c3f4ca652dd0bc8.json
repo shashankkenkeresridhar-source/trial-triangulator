@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, there were more serious adverse events reported in the 10 mg group compared to the placebo group, including cardiac failure and pneumonia. Specifically, 332 out of 1863 patients in the 10 mg group experienced serious adverse events related to cardiac failure versus 444 out of 1863 in the placebo group. Additionally, 53 out of 1863 patients in the 10 mg group had serious adverse events related to pneumonia compared to 62 out of 1863 in the placebo group. These findings suggest that empagliflozin may be associated with an increased risk of certain serious adverse events in patients hospitalized for heart failure. [S1]",
+ "latency_s": 2.555,
+ "prompt_tokens": 558,
+ "output_tokens": 152,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:00"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The total number of patients randomised across the two EMPEROR trials is 1403 [S4].",
+ "latency_s": 0.348,
+ "prompt_tokens": 1089,
+ "output_tokens": 25,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:15"
+}

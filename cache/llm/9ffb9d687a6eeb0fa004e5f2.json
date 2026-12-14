@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The registry for NCT03036124 does not provide specific details on the number of participants randomized. [S1]",
+ "latency_s": 0.55,
+ "prompt_tokens": 1573,
+ "output_tokens": 30,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:39"
+}

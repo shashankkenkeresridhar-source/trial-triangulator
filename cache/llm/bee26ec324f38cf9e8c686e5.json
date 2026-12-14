@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "In EMPEROR-Preserved, the hazard ratio for the first adjudicated heart failure hospitalisation was 0.79 (95% CI 0.69 to 0.90) [S1], while the hazard ratio for recurrent adjudicated heart failure hospitalisations was 0.71 (95% CI 0.60 to 0.83) [S2] [S3].",
+ "latency_s": 1.244,
+ "prompt_tokens": 912,
+ "output_tokens": 90,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:37"
+}

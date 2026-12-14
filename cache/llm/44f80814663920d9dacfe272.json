@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "[Missing]",
+ "latency_s": 0.101,
+ "prompt_tokens": 1323,
+ "output_tokens": 4,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:28"
+}

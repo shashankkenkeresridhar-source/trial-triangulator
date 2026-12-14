@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DAPA-HF, the hazard ratio for the primary endpoint was 0.74 (95% CI 0.65 to 0.85), p <0.0001 [S1]. In EMPEROR-Reduced, the hazard ratio was also 0.75 (95% CI 0.65 to 0.86), p <0.0001 [S2]. These results suggest similar efficacy between the two studies [S2]. However, the hazard ratio for CV death or worsening HF in DAPA-HF was 0.72 (95% CI 0.63 to 0.83), p <0.0001 [S3], while in EMPEROR-Reduced it was 0.75 (95% CI 0.65 to 0.86), p <0.0001 [S4]. This indicates slightly higher efficacy in EMPEROR-Reduced for CV death or worsening",
+ "latency_s": 3.738,
+ "prompt_tokens": 1810,
+ "output_tokens": 220,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:11"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The notes indicate that higher endothelin-1 levels were discussed but are limited due to the study's design constraints such as small sample size and lack of long-term data on changes in levels. Therefore, no definitive conclusion can be drawn regarding their impact on HFrEF patients in DAPA-HF based solely on these limitations [S1].",
+ "latency_s": 1.16,
+ "prompt_tokens": 502,
+ "output_tokens": 69,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:09"
+}

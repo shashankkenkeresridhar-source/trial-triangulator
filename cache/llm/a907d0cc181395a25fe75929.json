@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The registry NCT0169CE00001 includes 2172 participants in the trial.",
+ "latency_s": 0.371,
+ "prompt_tokens": 1517,
+ "output_tokens": 26,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:31"
+}

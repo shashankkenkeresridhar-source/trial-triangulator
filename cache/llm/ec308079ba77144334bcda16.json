@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The dapagliflozin trial that enrolled the most patients was TRIAL-X, which included 2373 patients in the dapagliflozin treatment group and 2371 in the placebo group. [S1]",
+ "latency_s": 0.884,
+ "prompt_tokens": 670,
+ "output_tokens": 52,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:18"
+}

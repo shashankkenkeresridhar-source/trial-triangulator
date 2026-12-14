@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The study did not provide specific details on the effect of empagliflozin on stroke in EMPEROR-Preserved. [S2]",
+ "latency_s": 0.58,
+ "prompt_tokens": 1810,
+ "output_tokens": 31,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:45"
+}

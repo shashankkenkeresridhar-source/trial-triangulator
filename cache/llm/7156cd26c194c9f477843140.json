@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "No, the record does not contradict itself. It indicates that the DELIVER trial recruited approximately 11000 patients, which aligns with the stated enrollment numbers.",
+ "latency_s": 0.502,
+ "prompt_tokens": 602,
+ "output_tokens": 36,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:26"
+}

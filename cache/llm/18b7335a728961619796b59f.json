@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The effect of dapagliflozin on step count in DETERMINE-Reduced was -0.16 steps per day (95% CI -0.55 to 0.22). This contrasts with the lack of a consistent beneficial effect of dapagliflozin on 6MWD across all individual DETERMINE trials and an exploratory pooled analysis of both trials, which showed no between-group difference of 2.5 meters in 6MWD. [S1] [S2] [S3]",
+ "latency_s": 1.971,
+ "prompt_tokens": 696,
+ "output_tokens": 117,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:27"
+}

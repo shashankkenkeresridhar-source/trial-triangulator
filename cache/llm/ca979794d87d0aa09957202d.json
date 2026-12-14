@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The effect of sotagliflozin on cardiovascular death in SOLOIST-WHF was 4.1 points improvement compared with placebo.",
+ "latency_s": 0.431,
+ "prompt_tokens": 938,
+ "output_tokens": 31,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:31"
+}

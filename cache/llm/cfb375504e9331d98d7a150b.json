@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The drug helps people with chronic heart failure, specifically those with chronic heart failure with preserved ejection fraction. These individuals have a normal heart function compared to those with heart failure with reduced ejection fraction. [S2]",
+ "latency_s": 0.791,
+ "prompt_tokens": 1450,
+ "output_tokens": 45,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:34"
+}

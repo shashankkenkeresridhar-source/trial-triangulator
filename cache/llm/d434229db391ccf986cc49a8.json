@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The FDA concluded EMPEROR-Reduced trial had an HR of 0.75 (0.65 to 0.86), p < 0.001, suggesting a significant reduction in the risk of hospitalization for HF compared to the placebo group [S1].",
+ "latency_s": 0.856,
+ "prompt_tokens": 823,
+ "output_tokens": 62,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:30"
+}

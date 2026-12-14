@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPEROR-Preserved, the hazard ratio for the primary outcome was 0.71 (95% CI 0.60 to 0.83), p <0.0001 [S1]. In EMPEROR-Reduced, the hazard ratio was 0.69 (95% CI 0.59 to 0.81), p <0.0001 [S2]. Therefore, the hazard ratio for the primary outcome in EMPEROR-Reduced was lower than in EMPEROR-Preserved [S2].",
+ "latency_s": 2.135,
+ "prompt_tokens": 2022,
+ "output_tokens": 125,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:26"
+}

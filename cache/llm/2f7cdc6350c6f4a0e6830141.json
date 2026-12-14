@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The effect of dapagliflozin on step count in DETERMINE-Reduced was larger than that in the pooled DETERMINE analysis by 2.5 steps per day (95% CI, -3.5 to 8.4) [S3].",
+ "latency_s": 0.856,
+ "prompt_tokens": 696,
+ "output_tokens": 61,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:22"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, empagliflozin caused more serious side effects compared to placebo in patients hospitalized for heart failure. Specifically, there were 772 serious adverse events reported among those taking 10 mg of empagliflozin versus 896 serious adverse events among those on placebo during the Residual Effect Period [S1].",
+ "latency_s": 1.208,
+ "prompt_tokens": 455,
+ "output_tokens": 72,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:41"
+}

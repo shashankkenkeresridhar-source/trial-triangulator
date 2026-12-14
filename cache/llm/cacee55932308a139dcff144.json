@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The six-minute walk distance change at week 6 in EMPERIAL-Reduced was 0 (-9 to 9).",
+ "latency_s": 0.383,
+ "prompt_tokens": 781,
+ "output_tokens": 27,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:55"
+}

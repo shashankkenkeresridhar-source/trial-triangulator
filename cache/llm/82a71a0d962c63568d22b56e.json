@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DELIVER, the hazard ratio for cardiovascular death was 0.88 (95% CI 0.74 to 1.05), p = 0.1678 [S1].",
+ "latency_s": 0.838,
+ "prompt_tokens": 2069,
+ "output_tokens": 47,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:38"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, dapagliflozin showed efficacy in patients with preserved ejection fraction (HFpEF) who had recovered their ejection fraction above 40%, demonstrating its potential to improve exercise capacity in these patients.",
+ "latency_s": 0.637,
+ "prompt_tokens": 878,
+ "output_tokens": 46,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:53"
+}

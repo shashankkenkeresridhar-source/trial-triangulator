@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The drug helps people whose heart still pumps normally. [S3]",
+ "latency_s": 0.269,
+ "prompt_tokens": 876,
+ "output_tokens": 15,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:37"
+}

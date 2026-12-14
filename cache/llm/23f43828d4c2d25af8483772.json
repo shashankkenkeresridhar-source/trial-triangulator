@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The primary-endpoint hazard ratio for DAPA-HF was 0.74 (95% CI 0.65 to 0.85; p<0.0001) [S1], while for EMPEROR-Reduced it was 0.75 (95% CI 0.65 to 0.86; p<0.0001) [S2]. [S4] provides a similar estimate of 0.75 (95% CI 0.65 to 0.86; p<0.001). [S3] presents a different ratio of 0.72 (0.63 to 0.83; p<0.0001) which is described as a \"worst case scenario\" analysis. [S5] reports conflicting results with HRs of 0.59 and 0.83, indicating potential variability. [S6] clarifies that both trials included patients requiring treatment for",
+ "latency_s": 4.838,
+ "prompt_tokens": 1810,
+ "output_tokens": 220,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:26"
+}

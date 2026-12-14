@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The FDA review agrees with the registry on the primary result for the DELIVER study regarding the composite endpoint, which has an adjusted hazard ratio of 0.82 (95% CI: 0.73, 0.92; p<0.001) [S1], matching the registry's findings [S2].",
+ "latency_s": 1.621,
+ "prompt_tokens": 906,
+ "output_tokens": 73,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:40"
+}

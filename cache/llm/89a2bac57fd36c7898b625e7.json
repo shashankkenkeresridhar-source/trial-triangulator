@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials that used six-minute walk distance as a primary outcome are:\n\n[NCT03448406](https://clinicaltrials.gov/ct2/show/NCT03448406?term=primary+outcome) and [NCT03448419](https://clinicaltrials.gov/ct2/show/NCT03448419?term=primary+outcome).",
+ "latency_s": 1.294,
+ "prompt_tokens": 792,
+ "output_tokens": 93,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:02"
+}

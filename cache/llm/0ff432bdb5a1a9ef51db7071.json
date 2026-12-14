@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DAPA-HF, the hazard ratio for cardiovascular death was 0.88 (95% CI 0.74 to 1.05), p = 0.1678 [S1]. In DELIVER, the hazard ratio for cardiovascular death was 0.80 (95% CI 0.70 to 0.91; p=0.001) [S1].",
+ "latency_s": 1.61,
+ "prompt_tokens": 1593,
+ "output_tokens": 94,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:19"
+}

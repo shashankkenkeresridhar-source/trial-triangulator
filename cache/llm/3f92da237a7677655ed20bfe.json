@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The primary-endpoint hazard ratio for DAPA-HF was 0.74 (95% CI 0.65 to 0.85), while for EMPEROR-Reduced it was 0.75 (0.65 to 0.86).",
+ "latency_s": 0.875,
+ "prompt_tokens": 2361,
+ "output_tokens": 62,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:14"
+}

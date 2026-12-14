@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The EMPULSE registry record and the EMPULSE paper report different primary results. The registry record states that patients treated with empagliflozin had clinical benefit compared with placebo based on a stratified win ratio of 1.36 (1.09 to 1.68), with a p-value of 0.0054 [S1]. In contrast, the EMPULSE paper discusses additional analyses including examining the effect of empagliflozin on health status outcomes and varying degrees of symptomatic impairment at baseline, but does not explicitly state the primary result again. [S2][S3]",
+ "latency_s": 2.81,
+ "prompt_tokens": 630,
+ "output_tokens": 129,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:50"
+}

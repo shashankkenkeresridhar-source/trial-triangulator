@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In DELIVER, the change from baseline at 8 months in the KCCQ Total Symptom Score was 20.3 for dapagliflozin 20 mg compared to an increase of 5.2 for placebo, with a spread of 21.1 [S1].",
+ "latency_s": 1.404,
+ "prompt_tokens": 679,
+ "output_tokens": 64,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:05"
+}

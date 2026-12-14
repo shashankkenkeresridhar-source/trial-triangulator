@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The registry NCT03036124 included 2373 participants randomized into the placebo group and 373 participants randomized into the DAPA-HF trial.",
+ "latency_s": 0.551,
+ "prompt_tokens": 965,
+ "output_tokens": 40,
+ "device": "cuda",
+ "created": "2026-12-14T11:20:01"
+}

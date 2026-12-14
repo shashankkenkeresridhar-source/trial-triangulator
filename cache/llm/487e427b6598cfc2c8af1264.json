@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DAPA-HF, the cardiovascular death component of the primary endpoint included death of undetermined cause, while in DELIVER, it excluded death of undetermined cause. Therefore, there are differences between the two studies regarding how they define cardiovascular death. [S2]",
+ "latency_s": 0.928,
+ "prompt_tokens": 580,
+ "output_tokens": 55,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:30"
+}

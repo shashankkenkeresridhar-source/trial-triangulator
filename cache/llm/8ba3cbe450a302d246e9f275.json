@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "AstraZeneca sponsored trials: NCT03036124, NCT03619213, NCT03877224, NCT03877237, NCT04564742",
+ "latency_s": 0.86,
+ "prompt_tokens": 714,
+ "output_tokens": 62,
+ "device": "cuda",
+ "created": "2026-12-14T11:20:04"
+}

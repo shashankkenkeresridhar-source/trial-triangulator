@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The effect of empagliflozin on stroke in EMPEROR-Preserved was similar across baseline SBP groups in EMPEROR-Preserved. In EMPEROR-Preserved, 90.6% of patients had a history of hypertension. Although high SBP is a major driver for the development of cardiovascular events, the observed effect of empagliflozin on stroke remained consistent across these baseline conditions.",
+ "latency_s": 1.202,
+ "prompt_tokens": 762,
+ "output_tokens": 87,
+ "device": "cuda",
+ "created": "2026-12-14T11:20:06"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, both the registry and the FDA review indicate that the hazard ratio for the primary outcome in DELIVER is 0.82 (95% CI: 0.73 to 0.92; p <0.001) [S1], which aligns with the FDA's statement that the hazard ratio for the primary composite endpoint comparing dapagliflozin with placebo was 0.82 (95% CI: 0.73, 0.92; two-sided p<0.001) [S2]. [S2]",
+ "latency_s": 2.133,
+ "prompt_tokens": 906,
+ "output_tokens": 126,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:25"
+}

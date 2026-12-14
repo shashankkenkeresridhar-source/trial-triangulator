@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The results show that there was no significant difference in the change in 6-minute walk distance between the placebo and 10 mg Empagliflozin groups across all studies analyzed. Specifically:\n\n- For the EMPERIAL-Preserved study (NCT03448406), the median difference in HL estimate was 4.0 (95% CI -5.0 to 13.0), with a p-value of 0.3660.\n- For the EMPERIAL-Reduced study (NCT03448419), the median difference in HL estimate was 0.0 (95% CI -9.0 to 9.0), with a p-value of 0.9830.\n\nThese findings suggest that the change in 6-minute walk distance did not differ significantly between the two treatment groups over the 12-week period. [S1], [S2], [S3], [S4]",
+ "latency_s": 3.493,
+ "prompt_tokens": 1069,
+ "output_tokens": 208,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:29"
+}

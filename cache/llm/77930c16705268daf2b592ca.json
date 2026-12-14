@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The results indicate dapagliflozin is less helpful for frailer patients with mildly reduced or preserved ejection fraction. Specifically, the hazard ratio (HR) for the primary composite endpoint (CV death or HF hospitalization or urgent HF visit) was 0.74 (0.56-0.97), which suggests a lower risk of these outcomes among patients with mild HFe (preserved ejection fraction) compared to those with moderate HFmFr (mildly reduced ejection fraction). This indicates dapagliflozin may be more beneficial for patients with preserved ejection fraction rather than frailer patients with mildly reduced ejection fraction.",
+ "latency_s": 1.92,
+ "prompt_tokens": 2024,
+ "output_tokens": 137,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:43"
+}

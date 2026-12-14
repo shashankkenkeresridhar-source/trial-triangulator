@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials that reached primary completion in 2020 were NCT03036124 and NCT00000000.",
+ "latency_s": 0.501,
+ "prompt_tokens": 612,
+ "output_tokens": 36,
+ "device": "cuda",
+ "created": "2026-12-14T11:20:03"
+}

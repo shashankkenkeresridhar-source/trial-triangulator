@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The adjusted geometric mean ratio for the change from baseline in log-transaminase levels between placebo and 10 mg Empagliflozin in EMPULSE was 0.90 (95% CI 0.82 to 0.98); p-value 0.0176; method ANCOVA [S1].",
+ "latency_s": 1.239,
+ "prompt_tokens": 458,
+ "output_tokens": 74,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:32"
+}

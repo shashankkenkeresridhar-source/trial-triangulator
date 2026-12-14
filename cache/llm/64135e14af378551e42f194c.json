@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPULSE, the adjusted geometric mean ratio of NT-proBNP concentration at day 30 between the empagliflozin group and the placebo group was 0.90 (95% CI: 0.82-0.98), indicating that patients in the empagliflozin group had a greater reduction in NT-proBNP concentration compared to those in the placebo group. This difference was statistically significant, with a p-value of 0.0176. [S1]",
+ "latency_s": 1.865,
+ "prompt_tokens": 971,
+ "output_tokens": 110,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:00"
+}

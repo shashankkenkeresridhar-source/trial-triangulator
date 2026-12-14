@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPEROR-Reduced, the composite renal endpoint included chronic dialysis, renal transplant, or sustained eGFR reduction. The results reported were based on statistical analyses comparing placebo to 10 mg of empagliflozin, showing a hazard ratio of 0.50 (95% CI 0.32 to 0.77) with a p-value of 0.0019. This indicates a statistically significant reduction in the risk of reaching these outcomes with empagliflozin compared to placebo. [S2]",
+ "latency_s": 2.011,
+ "prompt_tokens": 933,
+ "output_tokens": 119,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:40"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The median difference in 6-minute walk distance at 12 weeks was 4 meters (95% CI -5 to 13 meters), p = 0.3660 [S1].",
+ "latency_s": 0.826,
+ "prompt_tokens": 2295,
+ "output_tokens": 45,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:36"
+}

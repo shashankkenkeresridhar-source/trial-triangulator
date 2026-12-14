@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The KCCQ total symptom score difference at week 16 in DETERMIN-E-Preserved was a Hodges-Lehmann median difference of 3.16 (95% CI 0.36 to 6.01) compared to placebo [S1]. This difference did not reach statistical significance with a p-value of 0.07905.",
+ "latency_s": 1.772,
+ "prompt_tokens": 675,
+ "output_tokens": 81,
+ "device": "cuda",
+ "created": "2026-12-14T11:24:11"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The FDA review of EMPEROR-Preserved suggests that the primary endpoint of the composite of adjudicated cardiovascular death or hospitalization for heart failure was analysed as time-to-first event. The first secondary endpoint was the occurrence of all adjudicated hospitalizations for heart failure including first and recurrent events. The second secondary endpoint was the incidence of all adjudicated hospitalizations for heart failure.",
+ "latency_s": 1.064,
+ "prompt_tokens": 651,
+ "output_tokens": 76,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:32"
+}

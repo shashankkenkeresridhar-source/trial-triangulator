@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The results show that there were no significant differences between placebo and 10 mg Empagliflozin in the 6-minute walk distance at 12 weeks across both studies [S1], [S2], [S3], and [S4]. [S1] reported a median difference of 4.0 (95% CI -5.0 to 13.0) with a p-value of 0.3660, while [S2] reported a median difference of 3.0 (95% CI -4.0 to 11.0) with a p-value of 0.3657. Both studies used the Wilcoxon rank test for statistical analysis. [S3] showed a median difference of -4.0 (95% CI -16.0 to 6.0) with a p-value of 0.4236, indicating no statistically significant difference. [S4] reported a median difference of 0.0 (95% CI -9",
+ "latency_s": 3.705,
+ "prompt_tokens": 1313,
+ "output_tokens": 220,
+ "device": "cuda",
+ "created": "2026-12-14T11:17:48"
+}

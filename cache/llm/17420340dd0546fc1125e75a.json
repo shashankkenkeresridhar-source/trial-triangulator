@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The EMPEROR-Preserved trial randomized 1,000 patients, while the EMPEROR-Reduced trial randomized 1,000 patients. Therefore, the total number of patients randomized across both trials is 2,000. [S1], [S2], [S3]",
+ "latency_s": 1.141,
+ "prompt_tokens": 1089,
+ "output_tokens": 66,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:15"
+}

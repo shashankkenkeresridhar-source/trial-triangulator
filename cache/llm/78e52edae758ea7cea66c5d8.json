@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPEROR-Reduced study reported a statistically significant relative reduction in the primary composite renal endpoint (chronic dialysis, renal transplant, or sustained eGFR reduction). This finding indicates a notable benefit of empagliflozin in reducing the risk of these outcomes compared to placebo.",
+ "latency_s": 0.85,
+ "prompt_tokens": 933,
+ "output_tokens": 61,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:35"
+}

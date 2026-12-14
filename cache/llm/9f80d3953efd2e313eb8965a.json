@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The study required patients with a left ventricular ejection fraction (LVEF) of 40% or less to enroll in EMPEROR-Reduced. [S2]",
+ "latency_s": 0.671,
+ "prompt_tokens": 835,
+ "output_tokens": 39,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:07"
+}

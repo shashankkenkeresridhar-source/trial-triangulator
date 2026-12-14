@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPERIAL trials did not meet the enrollment plans outlined in the study design paper. According to the study design, the trials were planned to enroll 100 patients per group but actually enrolled 100 patients in both groups combined. This discrepancy suggests that the actual numbers may be lower than what was intended.",
+ "latency_s": 0.916,
+ "prompt_tokens": 565,
+ "output_tokens": 66,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:23"
+}

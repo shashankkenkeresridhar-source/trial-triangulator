@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPULSE, the adjusted geometric mean ratio for the change from baseline in log-transformed N-terminal pro-brain natriuretic peptide (NT-proBNP) area under the curve (AUC) over 30 days of treatment was 0.90 (95% CI 0.82 to 0.98), indicating a statistically significant decrease in NT-proBNP levels [S1].",
+ "latency_s": 1.509,
+ "prompt_tokens": 1280,
+ "output_tokens": 88,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:42"
+}

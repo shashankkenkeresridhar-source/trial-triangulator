@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPULSE registry records show a win ratio of 1.36 (1.09 to 1.68), while the EMPULSE paper reports a win ratio of 1.36 (1.09 to 1.68). These figures are consistent within the context of the EMPULSE study.",
+ "latency_s": 0.957,
+ "prompt_tokens": 630,
+ "output_tokens": 68,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:26"
+}

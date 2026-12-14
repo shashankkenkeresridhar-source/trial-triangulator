@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trial with the latest primary completion date is EMPEROR-Preserved (NCT03057951) [S1].",
+ "latency_s": 0.539,
+ "prompt_tokens": 914,
+ "output_tokens": 31,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:00"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In the registry NCT03448406, the median difference in 6-minute walking distance at 12 weeks between placebo and 10 mg Empagliflozin was 4 meters (95% CI -5 to 13 meters), with a p-value of 0.3660 [S1].",
+ "latency_s": 1.304,
+ "prompt_tokens": 1773,
+ "output_tokens": 75,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:39"
+}

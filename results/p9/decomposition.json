@@ -1,0 +1,86 @@
+{
+ "dev": {
+  "items": 4,
+  "trials": 14,
+  "single_cov": 1.0,
+  "decomposed_cov": 1.0,
+  "items_improved": 0,
+  "per_item": [
+   {
+    "id": "D03",
+    "trials": 5,
+    "single": 5,
+    "decomposed": 5
+   },
+   {
+    "id": "D05",
+    "trials": 2,
+    "single": 2,
+    "decomposed": 2
+   },
+   {
+    "id": "D10",
+    "trials": 5,
+    "single": 5,
+    "decomposed": 5
+   },
+   {
+    "id": "D11",
+    "trials": 2,
+    "single": 2,
+    "decomposed": 2
+   }
+  ]
+ },
+ "test": {
+  "items": 7,
+  "trials": 21,
+  "single_cov": 0.952,
+  "decomposed_cov": 1.0,
+  "items_improved": 1,
+  "per_item": [
+   {
+    "id": "T28",
+    "trials": 5,
+    "single": 5,
+    "decomposed": 5
+   },
+   {
+    "id": "T29",
+    "trials": 4,
+    "single": 4,
+    "decomposed": 4
+   },
+   {
+    "id": "T30",
+    "trials": 3,
+    "single": 3,
+    "decomposed": 3
+   },
+   {
+    "id": "T32",
+    "trials": 2,
+    "single": 2,
+    "decomposed": 2
+   },
+   {
+    "id": "T35",
+    "trials": 2,
+    "single": 2,
+    "decomposed": 2
+   },
+   {
+    "id": "T36",
+    "trials": 3,
+    "single": 2,
+    "decomposed": 3
+   },
+   {
+    "id": "T39",
+    "trials": 2,
+    "single": 2,
+    "decomposed": 2
+   }
+  ]
+ }
+}

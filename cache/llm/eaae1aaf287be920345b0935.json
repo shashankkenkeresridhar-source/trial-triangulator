@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The notes indicate that empagliflozin showed benefits in improving health-related quality of life (HRQoL) and reducing major HF outcomes in both HFpEF and HFrEF, but specific details about regions are not provided in the given sources. [S2]",
+ "latency_s": 0.977,
+ "prompt_tokens": 592,
+ "output_tokens": 58,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:52"
+}

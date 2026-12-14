@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The discussion states that there was only a slight increase of incident hypotension or volume depletion, while the incidence of acute renal failure was very low. However, the results suggest that the protective effect of empagliflozin did not come at a significantly higher cost of safety outcomes. [S2]",
+ "latency_s": 1.076,
+ "prompt_tokens": 1223,
+ "output_tokens": 63,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:28"
+}

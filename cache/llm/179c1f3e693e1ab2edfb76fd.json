@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Across both EMPERIAL trials, empagliflozin improved the KCCQ total symptom score at week 12 by 3.13 points (95% CI 0.00 to 7.29).",
+ "latency_s": 0.705,
+ "prompt_tokens": 746,
+ "output_tokens": 51,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:18"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trial that used six-minute walk distance as a primary outcome was NCT03448406 [S2].",
+ "latency_s": 0.49,
+ "prompt_tokens": 792,
+ "output_tokens": 28,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:03"
+}

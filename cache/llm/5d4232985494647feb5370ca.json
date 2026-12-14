@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPULSE trial showed a win ratio of 1.36 (1.09 to 1.68), indicating clinical benefit [publication:PMC8938265].",
+ "latency_s": 0.588,
+ "prompt_tokens": 741,
+ "output_tokens": 42,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:32"
+}

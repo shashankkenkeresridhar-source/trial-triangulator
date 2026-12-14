@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The EMPERIAL-Preserved and EMPERIAL-Reduced trials did not reach the enrolment they planned according to their design papers. [S2]",
+ "latency_s": 0.563,
+ "prompt_tokens": 565,
+ "output_tokens": 33,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:27"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials that analyzed their primary endpoint with a win ratio are:\n\n[NCT03619213](DELIVER), [NCT04157751](EMPULSE), and [NCT04564742](DAPA-MI).",
+ "latency_s": 0.846,
+ "prompt_tokens": 1250,
+ "output_tokens": 61,
+ "device": "cuda",
+ "created": "2026-12-14T11:22:03"
+}

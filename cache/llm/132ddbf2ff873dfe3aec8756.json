@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPERION-Preserved trial showed significant benefits in HFrEF, particularly in reducing the risk of major HF outcomes among patients with HFpEF. Empagliflozin's impact was observed across the entire range of baseline HRQoL, indicating its effectiveness in improving patient outcomes in this specific heart failure subtype.",
+ "latency_s": 0.929,
+ "prompt_tokens": 592,
+ "output_tokens": 67,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:51"
+}

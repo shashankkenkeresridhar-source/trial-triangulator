@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DAPA-HF, the hazard ratio for cardiovascular death was 0.88 (95% CI 0.74 to 1.05), p = 0.1678, indicating no significant difference compared to placebo [S1]. However, in DELIVER, the hazard ratio for cardiovascular death was higher at 0.92 (95% CI 0.78 to 1.08), suggesting a slightly lower risk but still statistically non-significant [S1]. [S2]",
+ "latency_s": 1.91,
+ "prompt_tokens": 887,
+ "output_tokens": 113,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:06"
+}

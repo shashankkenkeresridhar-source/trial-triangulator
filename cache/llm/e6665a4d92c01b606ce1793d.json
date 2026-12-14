@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "In DAPA-HF, the CV death component of the primary endpoint included death of undetermined cause, whereas in DELIVER, it excluded death of undetermined cause. This difference impacts the risk of cardiovascular death between the two trials. [S1] showed a hazard ratio of 0.88 (0.74 to 1.05), indicating a lower risk of cardiovascular death in DAPA-HF compared to DELIVER. [S3] also reported a hazard ratio of 0.88 (0.74 to 1.05), suggesting similar risks but with a slight reduction in cardiovascular events. These results suggest that DAPA-HF may have a lower risk of cardiovascular death compared to DELIVER. [S1]",
+ "latency_s": 2.138,
+ "prompt_tokens": 781,
+ "output_tokens": 155,
+ "device": "cuda",
+ "created": "2026-12-14T11:20:00"
+}

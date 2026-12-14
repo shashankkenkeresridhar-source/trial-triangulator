@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, higher baseline ET-1 concentration was independently associated with worse clinical outcomes and more rapid decline in kidney function in DAPA-HF [S2].",
+ "latency_s": 0.572,
+ "prompt_tokens": 1344,
+ "output_tokens": 32,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:41"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The DAPA-HF trial reached its primary completion in 2020. [S2]",
+ "latency_s": 0.392,
+ "prompt_tokens": 1066,
+ "output_tokens": 22,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:44"
+}

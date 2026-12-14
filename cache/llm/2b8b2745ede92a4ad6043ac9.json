@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The hazard ratio for time to first adjudicated hospitalisation for heart failure in EMPEROR-Reduced was 0.69 (95% CI 0.59 to 0.81). This indicates a significant reduction in adverse events compared to placebo, suggesting a favorable safety profile for Empagliflozin in patients with HF [S1].",
+ "latency_s": 1.068,
+ "prompt_tokens": 814,
+ "output_tokens": 77,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:34"
+}

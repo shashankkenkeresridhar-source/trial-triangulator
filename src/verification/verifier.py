@@ -137,7 +137,26 @@ class Verifier:
                 cc.reasons.append("says information is missing, but the missing-information check found no such gap")
             return cc
         if not nums and not trials:
-            return ClaimCheck(claim, cited, "connective", {"citation": None})
+            words = re.findall(r"[A-Za-z]{2,}", CITE_RE.sub(" ", claim))
+            if len(words) < 6:                    # "Yes.", "In summary:" -> nothing to check
+                return ClaimCheck(claim, cited, "connective", {"citation": None})
+            # P8c: a qualitative statement ("Yes, the drug helped people whose heart still pumps normally") passed
+            # unchecked before. It must now cite a source; its wording is only checked by NLI (advisory, see eval).
+            cc = ClaimCheck(claim, cited, "qualitative")
+            valid = [sources[c] for c in cited if c in sources]
+            if "citation" in self.enabled:
+                cc.checks["citation"] = bool(valid)
+                if not valid:
+                    cc.reasons.append("qualitative statement without a valid citation")
+            if "nli" in self.enabled and self.nli is not None and valid:
+                hyp = CITE_RE.sub("", claim).strip()
+                score = max(self.nli.probs(best_premise(s.text, hyp), hyp).get("contradiction", 0.0) for s in valid)
+                if self.nli_mode == "gate":
+                    cc.checks["nli"] = score < NLI_THRESHOLD
+                if score >= NLI_THRESHOLD:
+                    cc.reasons.append(f"NLI{' warning' if self.nli_mode != 'gate' else ''}: the cited source may "
+                                      f"contradict the claim (p={score:.2f})")
+            return cc
         cc = ClaimCheck(claim, cited, "factual")
         valid = [sources[c] for c in cited if c in sources]
         if "citation" in self.enabled:
@@ -178,7 +197,7 @@ class Verifier:
         abstaining = len(claims) <= 2 and any(ABSENCE_RE.search(c) for c in claims) and not any(
             CITE_RE.search(c) for c in claims)
         checked = [self.check_claim(c, srcs, missing_text, abstaining) for c in claims]
-        factual = [c for c in checked if c.kind == "factual"]
+        factual = [c for c in checked if c.kind in ("factual", "qualitative")]
         supported = [c for c in factual if c.supported]
         return {"claims": checked, "n_factual": len(factual), "n_supported": len(supported),
                 "n_unsupported": sum(1 for c in checked if not c.supported),

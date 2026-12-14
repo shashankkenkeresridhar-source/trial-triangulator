@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPULSE, patients treated with empagliflozin had a greater reduction in NT-proBNP concentration compared to those on placebo, with an adjusted geometric mean ratio of 0.90 (95% CI: 0.82-0.98) at day 30 [S3].",
+ "latency_s": 1.151,
+ "prompt_tokens": 665,
+ "output_tokens": 68,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:21"
+}

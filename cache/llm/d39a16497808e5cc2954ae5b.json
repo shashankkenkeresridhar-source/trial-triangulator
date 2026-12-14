@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The sources do not contain this information.",
+ "latency_s": 0.179,
+ "prompt_tokens": 1153,
+ "output_tokens": 9,
+ "device": "cuda",
+ "created": "2026-12-14T11:18:19"
+}

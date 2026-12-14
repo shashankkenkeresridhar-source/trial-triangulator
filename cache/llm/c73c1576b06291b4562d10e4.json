@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trials that tested dapagliflozin in patients with preserved ejection fraction include DELIVER (NCT03619213), which deliberately permitted testing in patients with preserved ejection fraction, and other studies such as NCT03448406, NCT03619213, NCT03877224, NCT03877237, and NCT04564742. [S4]",
+ "latency_s": 1.859,
+ "prompt_tokens": 778,
+ "output_tokens": 110,
+ "device": "cuda",
+ "created": "2026-12-14T11:23:06"
+}

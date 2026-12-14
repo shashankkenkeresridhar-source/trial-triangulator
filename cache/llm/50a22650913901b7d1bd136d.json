@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The hazard ratio for all-cause mortality in NCT03036124 was 0.81 (95% CI, 0.63-1.03; P-interaction = 0.59) [S3].",
+ "latency_s": 0.788,
+ "prompt_tokens": 746,
+ "output_tokens": 57,
+ "device": "cuda",
+ "created": "2026-12-14T11:21:30"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In the registry NCT03448406, the median difference in 6-minute walk distance at 12 weeks was 4.0 (95% CI -5.0 to 13.0) with a p-value of 0.3660 [S1].",
+ "latency_s": 1.15,
+ "prompt_tokens": 1765,
+ "output_tokens": 66,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:15"
+}

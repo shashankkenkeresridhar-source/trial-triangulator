@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPULSE, the adjusted geometric mean ratio of NT-proBNP change from baseline to day 30 was 0.90 (95% CI 0.82-0.98), indicating a statistically significant decrease compared to the placebo group [S1].",
+ "latency_s": 1.02,
+ "prompt_tokens": 1252,
+ "output_tokens": 59,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:21"
+}

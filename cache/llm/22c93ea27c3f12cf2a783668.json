@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, empagliflozin caused more serious side effects than placebo in patients hospitalised for heart failure. For example, serious adverse events such as cardiac failure, pneumonia, acute kidney injury, atrial fibrillation, and acute myocardial infarction occurred more frequently in the empagliflozin group compared to the placebo group. Additionally, there were higher rates of death and serious adverse events overall in the empagliflozin group. [S3] [S4] [S5]",
+ "latency_s": 1.834,
+ "prompt_tokens": 2551,
+ "output_tokens": 106,
+ "device": "cuda",
+ "created": "2026-12-14T11:19:51"
+}
