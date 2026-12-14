@@ -436,7 +436,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T35 · multi_hop · expected: `answer_with_scope_note`
+### - [x] T35 · multi_hop · expected: `answer_with_scope_note`
 
 **Query:** Compare the primary-endpoint hazard ratios of DAPA-HF and EMPEROR-Reduced.
 
@@ -449,7 +449,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T36 · multi_hop · expected: `answer`
+### - [x] T36 · multi_hop · expected: `answer`
 
 **Query:** Did empagliflozin reduce cardiovascular death in either EMPEROR trial?
 
@@ -462,7 +462,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T37 · multi_hop · expected: `answer`
+### - [x] T37 · multi_hop · expected: `answer`
 
 **Query:** How many patients were randomised in total across the two EMPEROR trials?
 
@@ -475,7 +475,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T38 · multi_hop · expected: `answer`
+### - [x] T38 · multi_hop · expected: `answer`
 
 **Query:** Which dapagliflozin trial enrolled the most patients?
 
@@ -494,7 +494,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T39 · multi_hop · expected: `answer`
+### - [x] T39 · multi_hop · expected: `answer`
 
 **Query:** Compare DETERMINE-Reduced and DETERMINE-Preserved on six-minute walk distance at week 16.
 
@@ -507,7 +507,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T40 · multi_hop · expected: `answer`
+### - [x] T40 · multi_hop · expected: `answer`
 
 **Query:** Across both EMPERIAL trials, did empagliflozin improve the KCCQ total symptom score at week 12?
 
@@ -520,7 +520,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T41 · multi_hop · expected: `consistent`
+### - [x] T41 · multi_hop · expected: `consistent`
 
 **Query:** Do the registry and the FDA review agree on the DELIVER primary result?
 
@@ -533,7 +533,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T42 · multi_hop · expected: `answer_with_scope_note`
+### - [x] T42 · multi_hop · expected: `answer_with_scope_note`
 
 **Query:** How large was the effect of dapagliflozin on step count in DETERMINE-Reduced compared with the pooled DETERMINE analysis?
 
@@ -546,7 +546,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T43 · multi_hop · expected: `answer`
+### - [x] T43 · multi_hop · expected: `answer`
 
 **Query:** Did the EMPERIAL trials reach the enrolment their design paper planned?
 
@@ -585,7 +585,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T45 · conflict · expected: `flag_scope`
+### - [x] T45 · conflict · expected: `flag_scope`
 
 **Query:** The EMPEROR-Preserved registry gives a primary HR of 0.79 but the blood-pressure analysis paper gives 0.80. Which one is right?
 
@@ -607,7 +607,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T46 · conflict · expected: `flag_terminology`
+### - [x] T46 · conflict · expected: `flag_terminology`
 
 **Query:** Is DELIVER's KCCQ result a rate ratio or a win ratio?
 
@@ -620,7 +620,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T47 · conflict · expected: `flag_reporting`
+### - [x] T47 · conflict · expected: `flag_reporting`
 
 **Query:** Do the EMPULSE registry record and the EMPULSE paper report the same primary result?
 
@@ -636,7 +636,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T48 · conflict · expected: `flag_reporting`
+### - [x] T48 · conflict · expected: `flag_reporting`
 
 **Query:** DELIVER planned about 11000 patients but enrolled far fewer. Does the record contradict itself?
 
@@ -651,7 +651,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T49 · conflict · expected: `flag_scope`
+### - [x] T49 · conflict · expected: `flag_scope`
 
 **Query:** EMPEROR-Reduced shows an overall benefit, but in Europe the hazard ratio was 0.94. Do these conflict?
 
@@ -668,7 +668,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T50 · unanswerable · expected: `partial_missing`
+### - [x] T50 · unanswerable · expected: `partial_missing`
 
 **Query:** What were the main findings of the published DAPA-MI trial paper?
 
@@ -679,7 +679,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T51 · unanswerable · expected: `abstain`
+### - [x] T51 · unanswerable · expected: `abstain`
 
 **Query:** What did the FDA clinical review conclude about the EMPEROR-Reduced trial?
 
@@ -689,7 +689,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T52 · unanswerable · expected: `abstain`
+### - [x] T52 · unanswerable · expected: `abstain`
 
 **Query:** What was the effect of sotagliflozin on cardiovascular death in SOLOIST-WHF?
 
@@ -699,7 +699,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T53 · unanswerable · expected: `partial_missing`
+### - [x] T53 · unanswerable · expected: `partial_missing`
 
 **Query:** What does the FDA review of EMPEROR-Preserved say about the primary endpoint?
 
