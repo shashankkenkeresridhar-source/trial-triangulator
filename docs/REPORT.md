@@ -6,8 +6,8 @@ Domain A (healthcare research). Repository: `https://github.com/shashankkenkeres
 > **Status of the numbers.** All results below were measured on the final system (`results/`), but the evaluation
 > set's reference answers were drafted with AI assistance and are verified item by item by the student
 > (`eval/VERIFICATION_CHECKLIST.md`, `python -m eval.mark_verified`). Test-set numbers are final only for verified
-> items; the number of verified items is printed in every evaluation output. **Status (2026-12-14): 19 of 53 test items
-> verified by hand against the original sources** (T35–T53: all multi-hop, conflict and missing-information items).
+> items; the number of verified items is printed in every evaluation output. **Status (2026-12-14): 33 of 53 test items
+> verified by hand against the original sources** (T35–T53: all multi-hop, conflict and missing-information items; plus T01, T02, T04–T08, T10, T20–T22, T27, T31, T33, checked against ClinicalTrials.gov on 14 Dec). T03 and T09 were not marked because the check found errors (see eval/VERIFICATION_CHECKLIST.md). The evaluation results were computed before this second round, which changed no reference values.
 > The other 34 (exact, semantic, temporal, relational) are drafted from the registry records and cross-checked
 > automatically (`python -m eval.check_registry_answers`), but not yet verified by hand.
 
