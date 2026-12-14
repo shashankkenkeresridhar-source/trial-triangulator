@@ -110,6 +110,12 @@ python -m scripts.train_intent          # generates data, overlap check, rule ro
 ```
 Results: `results/p6_intent/report.md`; weights in `models/intent_distilbert/` (gitignored).
 
+### Contradiction engine and planner (P7)
+```
+python tests/test_contradiction.py     # engine on the real conflict cases (no models needed)
+python -m scripts.p7_check             # planner + engine on the DEV queries -> results/p7_triangulation/dev_check.md
+```
+
 ### Evaluation set (P5)
 ```
 python -m eval.build_eval                    # checks every evidence snippet against the DB, writes eval/queries.jsonl,

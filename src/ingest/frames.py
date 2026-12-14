@@ -13,6 +13,17 @@ Two ways to get them:
      so); the trial comes from the sentence, or else from the document if it belongs to exactly one
      trial. Anything not found stays empty.
      Missing slots are what the contradiction checker later treats as "cannot compare", never a guess.
+
+P7 fixes (problems found while drafting the evaluation set, P5, and in the app, P4b):
+  * effect direction: intervention = the non-placebo arm, comparator = placebo (the registry lists groups in
+    arbitrary order, e.g. "Placebo vs 10 mg Empagliflozin");
+  * statistic: a registry "Rate Ratio" whose method is "Win Ratio" is a win ratio (DELIVER KCCQ);
+  * ci_level: the stated confidence level (EMPEROR: 95.04 / 95.03, alpha spending), not assumed 95;
+  * scope: "overall" vs "subpopulation"/"subgroup" (DELIVER "for LVEF <60% Subpopulation"; text sentences about
+    HFimpEF, tertiles, regions ...), so a subgroup estimate is never compared with the overall one as if equal;
+  * text frames: the outcome is taken from the text between the previous estimate and this one (a sentence with
+    three estimates for three outcomes no longer gives all three the first outcome), and the trial from the
+    nearest trial named before the sentence when the chunk names several.
 """
 from __future__ import annotations
 
@@ -30,6 +41,12 @@ EFFECT_RE = re.compile(
     r"[^0-9]{0,25}?(?:(?P<pct>9[05])\s*%\s*(?i:CI|confidence interval|CrI))?"   # optional "95% CI"
     r"[^0-9-]{0,12}?(?P<lo>-?\d+\.\d+)\s*(?:-|to|,)\s*(?P<hi>-?\d+\.\d+)")
 P_RE = re.compile(r"\b[Pp]\s*(?:value)?\s*(?P<op>[<=>≤])\s*(?P<p>0?\.\d+|1\.0|<0\.001)")
+SUBGROUP_RE = re.compile(
+    r"\b(?:in|among|for)\s+(?:the\s+)?(?:participants|patients|those|individuals|subjects|people|women|men)\s+"
+    r"(?:who|with|without|aged|in|from|whose)\b[^,;()]{0,60}"
+    r"|\bsub-?groups?\b|\bsub-?populations?\b|\btertiles?\b|\bquartiles?\b|\bHFimpEF\b"
+    r"|\bLVEF\s*(?:of\s*)?[<>≤≥]|\b(?:Europe|Asia|North America|Latin America)\b|\baccording to\b[^,;()]{0,40}status",
+    re.IGNORECASE)
 TIME_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(weeks?|months?|days?|years?)\b", re.IGNORECASE)
 STAT_CANON = {"hazard ratio": "hazard_ratio", "hr": "hazard_ratio", "odds ratio": "odds_ratio", "or": "odds_ratio",
               "relative risk": "relative_risk", "risk ratio": "relative_risk", "rr": "relative_risk",
@@ -58,6 +75,8 @@ class Frame:
     unit: str = ""
     evidence: str = ""
     method: str = ""
+    ci_level: float | None = None      # P7
+    scope: str = "overall"             # P7: overall | subpopulation | subgroup
 
     def row(self) -> dict:
         return asdict(self)
@@ -89,17 +108,26 @@ def registry_frames(data: dict, doc_id: str, tagger, outcome_text_fn) -> list[Fr
         outcome_canon, _ = canonical_outcome(om.get("title", ""), tagger)
         pop_ents = tagger.tag(om.get("populationDescription", "") or "")
         evidence = outcome_text_fn(om)
+        scope_text = f"{om.get('title', '')} {om.get('populationDescription', '') or ''}"
+        scope = "subpopulation" if re.search(r"sub-?population|subgroup|\bLVEF\s*[<>≤≥]", scope_text, re.IGNORECASE) else "overall"
         for an in om.get("analyses", []) or []:
             arms = [groups.get(g, g) for g in an.get("groupIds", []) or []]
+            placebo = [a for a in arms if "placebo" in a.lower()]
+            active = [a for a in arms if "placebo" not in a.lower()]
+            stat = _canon_stat(an.get("paramType", ""))
+            if "win ratio" in (an.get("statisticalMethod") or "").lower():
+                stat = "win_ratio"          # DELIVER KCCQ: paramType "Rate Ratio", method "Win Ratio"
             frames.append(Frame(
                 trial_id=nct, source_type="registry", doc_id=doc_id,
                 population=next((e.canonical for e in pop_ents if e.label == "POPULATION"), ""),
                 analysis_set=next((e.canonical for e in pop_ents if e.label == "ANALYSIS_SET"), "")
                              or (om.get("populationDescription", "") or "")[:200],
-                intervention=arms[0] if arms else "", comparator=" / ".join(arms[1:]),
+                intervention=" / ".join(active) if placebo else (arms[0] if arms else ""),
+                comparator=" / ".join(placebo) if placebo else " / ".join(arms[1:]),
                 outcome=om.get("title", ""), outcome_canonical=outcome_canon,
                 outcome_type=(om.get("type") or "").lower(), timepoint=om.get("timeFrame", ""),
-                statistic_type=_canon_stat(an.get("paramType", "")), value=_float(an.get("paramValue")),
+                statistic_type=stat, value=_float(an.get("paramValue")), ci_level=_float(an.get("ciPctValue")),
+                scope=scope,
                 ci_low=_float(an.get("ciLowerLimit")), ci_high=_float(an.get("ciUpperLimit")),
                 p_value=str(an.get("pValue", "") or ""), unit=om.get("unitOfMeasure", ""),
                 evidence=evidence[:2000], method="registry_structured"))
@@ -111,8 +139,11 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
     """Regex frames from one chunk. `entities` are the dictionary entities of the same chunk."""
     frames = []
     spans = sentences(text)
+    trial_mentions = sorted((e.start, e.canonical) for e in entities if e.label == "TRIAL")
     for idx, (s_start, s_end) in enumerate(spans):
         sent = text[s_start:s_end]
+        prev_end = 0
+        sub = SUBGROUP_RE.search(sent)
         for m in EFFECT_RE.finditer(sent):
             lo, hi, val = _float(m.group("lo")), _float(m.group("hi")), _float(m.group("val"))
             if lo is None or hi is None or val is None or not (lo <= val <= hi):
@@ -123,11 +154,16 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
                 return next((e.canonical for e in ents if e.label == label), "")
 
             chunk_trials = {e.canonical for e in entities if e.label == "TRIAL"}
+            nearest = [c for pos, c in trial_mentions if pos < s_start + m.start()]
             trial = (first("TRIAL")
                      or (next(iter(chunk_trials)) if len(chunk_trials) == 1 else "")   # the one trial this chunk names
-                     or (doc_trials[0] if len(doc_trials) == 1 else ""))             # the one trial this document is about
-            # the outcome is normally named BEFORE its estimate: "... CV death or HHF (HR 0.79; ...)"
-            outcome_canon, outcome_text = canonical_outcome(sent[:m.start()], tagger) if tagger else ("", "")
+                     or (doc_trials[0] if len(doc_trials) == 1 else "")              # the one trial this document is about
+                     or (nearest[-1] if nearest else ""))                            # P7: nearest trial named before
+            # the outcome is named BEFORE its estimate, after the previous estimate (P7):
+            # "reduced the primary composite (HR 0.74 ...), first worsening HF event (HR 0.60 ...) and CV death (HR 0.62 ...)"
+            outcome_canon, outcome_text = canonical_outcome(sent[prev_end:m.start()], tagger) if tagger else ("", "")
+            if not outcome_canon and tagger:
+                outcome_canon, outcome_text = canonical_outcome(sent[:m.start()], tagger)
             if not outcome_canon and tagger:
                 outcome_canon, outcome_text = canonical_outcome(sent, tagger)
             method = "regex_sentence"
@@ -147,5 +183,10 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
                 outcome=outcome_text, outcome_canonical=outcome_canon,
                 timepoint=t.group(0) if t else "", statistic_type=_canon_stat(m.group("stat")) if len(m.group("stat")) > 2 else STAT_CANON[m.group("stat").lower()],
                 value=val, ci_low=lo, ci_high=hi, p_value=(p.group("op") + p.group("p")) if p else "",
-                evidence=sent.strip()[:1000], method=method))
+                evidence=sent.strip()[:1000], method=method,
+                ci_level=_float(m.group("pct")) if m.group("pct") else None,
+                scope="subgroup" if sub else "overall"))
+            if sub and not frames[-1].population:
+                frames[-1].population = sub.group(0).strip()[:80]
+            prev_end = m.end()
     return frames

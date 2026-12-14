@@ -108,71 +108,176 @@ def highlight(text: str, query: str, width: int = 420) -> str:
     return ("…" if start else "") + piece + ("…" if start + width < len(flat) else "")
 
 
-def investigate(engine: RetrievalEngine, query: str, k: int = 5) -> dict:
-    with LOCK:
-        results, info = engine.search(query, "router", k)
-        frames = frames_for_chunks(engine, [r.chunk_id for r in results])
-    r = info.get("router", {})
-    focus = r.get("focus_trials", [])
-    outcomes = set(info.get("graph", {}).get("entities", {}).get("OUTCOME", []))
-    order = {"registry": 0, "publication": 1, "regulatory_review": 2, "fda": 2}
+_NLI = {"model": None, "tried": False}
 
-    def key(f):
-        return (0 if f.get("outcome_canonical") in outcomes else 1, 0 if f.get("trial_id") in focus else 1,
-                order.get(f.get("source_type"), 3))
-    def row(f):
-        return {"trial": label_trial(f.get("trial_id")), "outcome (as written)": f.get("outcome") or "?",
-                "outcome id": f.get("outcome_canonical") or "", "type": f.get("outcome_type") or "",
-                "estimate": fmt_frame(f), "analysis set": (f.get("analysis_set") or "")[:40],
-                "timepoint": (f.get("timepoint") or "")[:50], "source": f"{f['doc_id']} · {(f.get('heading') or '')[:50]}",
-                "chunk_id": f["chunk_id"]}
-    # P4b: only registry frames count as "supported facts". Text-extracted frames (regex over publication/FDA
-    # sentences) were found to mislabel subgroup results as the primary outcome, mix statistics, and miss the
-    # trial: they are shown separately as candidates, with their sentence, until P7 fixes the extraction.
-    reg = sorted([f for f in frames if f.get("method") == "registry_structured"], key=key)
-    txt = sorted([f for f in frames if f.get("method") != "registry_structured" and f.get("trial_id")], key=key)
-    # Sibling analyses: the same trial + outcome + primary/secondary can have several registry analyses (DELIVER:
-    # full analysis set 0.82 and LVEF <60% subpopulation 0.83). If only one was retrieved, the table would show it
-    # alone as "the" result, so the other analyses are added from the database and marked.
-    seen = {f["frame_id"] for f in reg}
-    extra = []
+
+def get_nli(engine: RetrievalEngine):
+    if not _NLI["tried"]:
+        _NLI["tried"] = True
+        try:
+            from src.nlu.nli import NLI
+            _NLI["model"] = NLI(engine.config["nlu"]["nli"]["model"])
+        except Exception:  # noqa: BLE001  (no sentence-transformers / model on this machine)
+            _NLI["model"] = None
+    return _NLI["model"]
+
+
+def registry_siblings(engine: RetrievalEngine, frames: list[dict]) -> list[dict]:
+    """Other registry analyses of the same trial + outcome + primary/secondary (P4b): DELIVER 0.82 and 0.83."""
+    keys = {(f.get("trial_id"), f.get("outcome_canonical"), f.get("outcome_type")) for f in frames
+            if f.get("method") == "registry_structured" and f.get("outcome_canonical")}
+    have, extra = {f["frame_id"] for f in frames}, []
+    for t, oc, ot in keys:
+        for r in engine.conn.execute(
+                "SELECT f.*, c.heading FROM frames f JOIN chunks c ON c.chunk_id=f.chunk_id WHERE f.method='registry_structured' "
+                "AND f.trial_id=? AND f.outcome_canonical=? AND f.outcome_type=?", (t, oc, ot)):
+            if r["frame_id"] not in have:
+                have.add(r["frame_id"])
+                extra.append(dict(r) | {"retrieved": False})
+    return extra
+
+
+def inference_for(f: dict) -> str:
+    from src.triangulate.contradiction import null_value, significance
+    sig = significance(f)
+    stat = (f.get("statistic_type") or "estimate").replace("_", " ")
+    arm = f.get("intervention") or "the drug"
+    if sig is None:
+        return f"{label_trial(f['trial_id'])}: {stat} {f.get('value')} without an interval: significance cannot be judged."
+    if sig == "null":
+        return (f"{label_trial(f['trial_id'])} · {f.get('outcome_canonical')}: the interval includes {null_value(f.get('statistic_type') or ''):g}, "
+                f"so no statistically significant difference.")
+    return (f"{label_trial(f['trial_id'])} · {f.get('outcome_canonical')}: the interval lies entirely {sig} "
+            f"{null_value(f.get('statistic_type') or ''):g} ({arm} vs {f.get('comparator') or 'comparator'}): statistically significant.")
+
+
+def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool = True) -> dict:
+    """P7: plan (4D) -> retrieve per step -> frames -> contradiction engine (4E) -> five separate sections:
+    supported facts, conflicting evidence (+ explained differences), inferences, missing information, uncertainty."""
+    from src.triangulate.contradiction import EXPLAINED, triangulate
+    from src.triangulate.planner import execute, plan
     with LOCK:
-        for t, oc, ot in {(f.get("trial_id"), f.get("outcome_canonical"), f.get("outcome_type")) for f in reg if f.get("outcome_canonical")}:
-            for f in engine.conn.execute(
-                    "SELECT f.*, c.heading FROM frames f JOIN chunks c ON c.chunk_id=f.chunk_id WHERE f.method='registry_structured' "
-                    "AND f.trial_id=? AND f.outcome_canonical=? AND f.outcome_type=?", (t, oc, ot)):
-                f = dict(f)
-                if f["frame_id"] not in seen:
-                    seen.add(f["frame_id"])
-                    extra.append(f)
-    reg_all = reg + extra
-    facts = [row(f) | {"retrieved": "yes"} for f in reg] + [row(f) | {"retrieved": "no: other analysis of the same outcome"} for f in extra]
-    candidates = [{**row(f), "sentence": " ".join((f.get("evidence") or "").split())[:220]} for f in txt]
+        p = execute(engine, plan(engine, query), k)
+        frames = frames_for_chunks(engine, p["chunk_ids"])
+        for f in frames:
+            f["retrieved"] = True
+        if p["trials"]:                       # keep frames of the trials asked about (when trials were named/found)
+            frames = [f for f in frames if not f.get("trial_id") or f["trial_id"] in p["trials"]]
+        if p["outcomes"]:
+            focus = [f for f in frames if f.get("outcome_canonical") in p["outcomes"]]
+            frames = focus or frames
+        else:
+            # "primary outcome" / "secondary outcome" without naming it: keep the trial's registered primary
+            # (secondary) outcomes, and text frames about those same outcome ids
+            want = "primary" if re.search(r"\bprimary\b", query, re.I) else ("secondary" if re.search(r"\bsecondary\b", query, re.I) else None)
+            if want:
+                ids = {(f["trial_id"], f["outcome_canonical"]) for f in frames
+                       if f.get("method") == "registry_structured" and f.get("outcome_type") == want}
+                frames = [f for f in frames if (f.get("trial_id"), f.get("outcome_canonical")) in ids] or frames
+        frames += registry_siblings(engine, frames)
+        tri = triangulate([f for f in frames if f.get("trial_id")], get_nli(engine) if use_nli else None)
+        seen_c, results = set(), []
+        for st_ in p["steps"]:                 # passages of all steps, each chunk once
+            for r_ in st_["results"]:
+                if r_.chunk_id not in seen_c:
+                    seen_c.add(r_.chunk_id)
+                    results.append(r_)
+
+    def row(f, extra=None):
+        return {"trial": label_trial(f.get("trial_id")), "outcome id": f.get("outcome_canonical") or "",
+                "outcome (as written)": (f.get("outcome") or "")[:110], "type": f.get("outcome_type") or "",
+                "estimate": fmt_frame(f), "scope": f.get("scope") or "", "population": (f.get("population") or "")[:50],
+                "timepoint": (f.get("timepoint") or "")[:40], "source": f"{f['doc_id']} · {(f.get('heading') or '')[:40]}",
+                "extraction": "registry" if f.get("method") == "registry_structured" else "text",
+                "retrieved": "yes" if f.get("retrieved") else "no: other analysis of the same outcome",
+                "chunk_id": f["chunk_id"]} | (extra or {})
+
+    facts, conflicts, explained, inferences, uncertainty = [], [], [], [], []
+    for g in tri:
+        agree = {id(c["frame"]): c for c in g["comparisons"] if c["category"] == "consistent"}
+        for a in g["anchors"]:
+            corr = [c["frame"]["doc_id"] for c in g["comparisons"] if c["anchor"] is a and c["category"] == "consistent"]
+            facts.append(row(a, {"corroborated by": ", ".join(sorted(set(corr))) or "–"}))
+            inferences.append(inference_for(a))
+            if a.get("method") != "registry_structured":
+                uncertainty.append(f"{label_trial(g['trial_id'])} · {g['outcome']}: only text-extracted evidence (no registry result).")
+        for c in g["comparisons"]:
+            item = {"trial": label_trial(g["trial_id"]), "outcome": g["outcome"], "category": c["label"],
+                    "reason": "; ".join(c["reasons"]), "a": f"{fmt_frame(c['anchor'])} [{c['anchor']['doc_id']}]",
+                    "b": f"{fmt_frame(c['frame'])} [{c['frame']['doc_id']}]",
+                    "b sentence": " ".join((c["frame"].get("evidence") or "").split())[:200]
+                    if c["frame"].get("method") != "registry_structured" else "(registry)",
+                    "nli contradiction": c.get("nli_contradiction")}
+            if c["category"] in ("genuine_contradiction", "unexplained_difference"):
+                conflicts.append(item)
+            elif c["category"] in EXPLAINED:
+                explained.append(item)
+        if len({fmt_frame(a) for a in g["anchors"]}) == 1 and len(g["anchors"]) == 1 and not g["comparisons"]:
+            uncertainty.append(f"{label_trial(g['trial_id'])} · {g['outcome']}: a single source; nothing to corroborate it.")
+    # cross-trial inference (entity differences are comparisons, not contradictions)
+    by_outcome: dict[str, list] = defaultdict(list)
+    for g in tri:
+        a = next((x for x in g["anchors"] if x.get("method") == "registry_structured"), None)
+        if a:
+            by_outcome[g["outcome"]].append(a)
+    from src.triangulate.contradiction import significance
+    for oc, anchors in by_outcome.items():
+        if len({a["trial_id"] for a in anchors}) >= 2:
+            sigs = {label_trial(a["trial_id"]): significance(a) for a in anchors}
+            same = len(set(sigs.values())) == 1
+            inferences.append(f"Across trials, `{oc}`: " + "; ".join(f"{t}: {s or 'n/a'}" for t, s in sigs.items())
+                              + (" → same conclusion in every trial." if same else " → the trials point in different "
+                                 "directions or differ in significance (different trials: a comparison, not a contradiction)."))
+
+    graph_answer = []
+    if p["intent"] == "relational" and p["graph_paths"]:
+        # relational questions are answered by the graph (which trials / sponsors / populations), with the
+        # registry record as the source of each link; numbers are only context
+        graph_answer = [{"link": path, "source": f"registry:{path.split('-> ')[-1]}" if "-> NCT" in path else "registry"}
+                        for path in p["graph_paths"]]
+        if not asks_for_result(query):
+            facts = []
     missing = []
-    groups = defaultdict(list)
-    for f in reg_all:
-        groups[(f.get("trial_id"), f.get("outcome_canonical"), f.get("outcome_type"))].append(f)
-    for (t, oc, ot), fs in groups.items():
-        vals = sorted({fmt_frame(f) for f in fs})
-        if len(vals) > 1:
-            missing.append(f"{label_trial(t)} has {len(vals)} different {ot or ''} estimates for `{oc}`: {'; '.join(vals)}. "
-                           "Compare the outcome titles: they can differ in population, analysis or statistic "
-                           "(e.g. a subpopulation). Not yet classified (contradiction engine, P7).")
-    if candidates:
-        missing.append(f"{len(candidates)} estimate(s) were extracted from publication/FDA text. Their outcome and "
-                       "population labels are not reliable yet (subgroup results can appear as the main result): "
-                       "read the sentence before using them.")
-    ev_trials = list(dict.fromkeys(list(focus) + [f.get("trial_id") for f in reg_all if f.get("trial_id")] + [
-        t for x in results for t in (engine.conn.execute("SELECT trial_ids FROM documents WHERE doc_id=?", (x.doc_id,)).fetchone()[0] or "").split(";")
-        if t and len((engine.conn.execute("SELECT trial_ids FROM documents WHERE doc_id=?", (x.doc_id,)).fetchone()[0] or "").split(";")) <= 2]))
+    if p["decomposed"]:
+        cov = p["coverage"]
+        if len(cov["single"]) < len(cov["trials"]):
+            missing.append(f"Without decomposition, one retrieval found evidence for {len(cov['single'])} of "
+                           f"{len(cov['trials'])} trials; the plan retrieved per trial and found {len(cov['decomposed'])}.")
+    asked = p["outcomes"]
+    for t in p["trials"]:
+        if asks_for_result(query) and not any(g["trial_id"] == t and (not asked or g["outcome"] in asked) for g in tri):
+            missing.append(f"No extracted result for {label_trial(t)}" + (f" on {', '.join(asked)}" if asked else "") + ".")
+    if not results:
+        missing.append("Nothing retrieved: the corpus may not cover this question.")
+    if p["intent"] == "unanswerable":
+        missing.append("The intent classifier judges this question out of scope for the corpus: treat any evidence with care.")
+    ev_trials = list(dict.fromkeys(p["trials"] + [g["trial_id"] for g in tri]))
     coverage, known = source_coverage(engine, ev_trials[:8])
     missing += [f"Known corpus gap: {g}" for g in known]
+    for f in [x for g in tri for x in g["anchors"]] :
+        from src.triangulate.contradiction import significance as _sig
+        if _sig(f) == "null":
+            uncertainty.append(f"{label_trial(f['trial_id'])} · {f.get('outcome_canonical')}: interval crosses the null "
+                               f"({fmt_frame(f)}).")
+    if conflicts:
+        uncertainty.append(f"{len(conflicts)} difference(s) could not be explained by scope, time, measure or reporting.")
+
     passages = [{"rank": x.rank, "chunk_id": x.chunk_id, "doc_id": x.doc_id, "source_type": x.source_type,
                  "heading": x.heading, "score": x.score, "snippet": highlight(x.text, query),
                  "ranks": x.explain.get("ranks", {}), "coverage_for": x.explain.get("coverage_for"),
                  "timepoint_match": x.explain.get("timepoint_match", False)} for x in results]
-    return {"query": query, "router": r, "graph": info.get("graph", {}), "seconds": info.get("seconds"),
-            "facts": facts, "candidates": candidates, "passages": passages, "missing": missing, "coverage": coverage}
+    plan_view = {k2: p[k2] for k2 in ("intent", "intent_source", "intent_confidence", "router_intent", "trials",
+                                       "outcomes", "decomposed", "coverage", "graph_paths")}
+    plan_view["steps"] = [{"step": st["id"], "purpose": st["purpose"], "sub-query": st["subquery"],
+                           "results": len(st["results"]), "ms": round((st["seconds"] or 0) * 1000, 1),
+                           "router": st["router"].get("intent")} for st in p["steps"]]
+    first_router = p["steps"][0]["router"] if p["steps"] else {}
+    return {"query": query, "plan": plan_view, "router": first_router,
+            "seconds": sum(st["seconds"] or 0 for st in p["steps"]), "facts": facts, "conflicts": conflicts,
+            "explained": explained, "inferences": list(dict.fromkeys(inferences)), "missing": missing,
+            "uncertainty": list(dict.fromkeys(uncertainty)), "passages": passages, "coverage": coverage,
+            "graph_answer": graph_answer,
+            "graph": {"paths": p["graph_paths"]}}
 
 
 def source_coverage(engine: RetrievalEngine, trials: list[str]) -> tuple[list[dict], list[str]]:
@@ -182,15 +287,14 @@ def source_coverage(engine: RetrievalEngine, trials: list[str]) -> tuple[list[di
     import yaml
     gaps_cfg = yaml.safe_load((REPO_ROOT / "configs" / "corpus.yaml").read_text(encoding="utf-8")).get("known_gaps", [])
     rows, gaps = [], []
-    with LOCK:
-        for t in trials:
-            n = {st: 0 for st in ("registry", "publication", "regulatory_review")}
-            for (st,) in engine.conn.execute("SELECT source_type FROM documents WHERE ';' || trial_ids || ';' LIKE ?", (f"%;{t};%",)):
-                n[st] = n.get(st, 0) + 1
-            rows.append({"trial": label_trial(t), "registry": n["registry"], "publications": n["publication"],
-                         "FDA reviews": n["regulatory_review"]})
-            name = trial_names().get(t, t)
-            gaps += [g for g in gaps_cfg if g.split(":")[0].strip().lower() == name.lower()]
+    for t in trials:
+        n = {st: 0 for st in ("registry", "publication", "regulatory_review")}
+        for (st,) in engine.conn.execute("SELECT source_type FROM documents WHERE ';' || trial_ids || ';' LIKE ?", (f"%;{t};%",)):
+            n[st] = n.get(st, 0) + 1
+        rows.append({"trial": label_trial(t), "registry": n["registry"], "publications": n["publication"],
+                     "FDA reviews": n["regulatory_review"]})
+        name = trial_names().get(t, t)
+        gaps += [g for g in gaps_cfg if g.split(":")[0].strip().lower() == name.lower()]
     return rows, gaps
 
 
@@ -266,6 +370,27 @@ def triangulation_rows(engine: RetrievalEngine, outcome: str, trial: str | None 
              "outcome (as written)": (r.get("outcome") or "")[:90], "type": r.get("outcome_type") or "",
              "analysis set": (r.get("analysis_set") or "")[:50], "timepoint": (r.get("timepoint") or "")[:40],
              "method": r.get("method"), "document": r["doc_id"], "chunk_id": r["chunk_id"]} for r in rows]
+
+
+def triangulation_view(engine: RetrievalEngine, outcome: str, trial: str | None = None, include_text: bool = True,
+                       use_nli: bool = True) -> list[dict]:
+    from src.triangulate.contradiction import triangulate
+    q = ("SELECT f.*, c.heading FROM frames f LEFT JOIN chunks c ON c.chunk_id=f.chunk_id WHERE f.outcome_canonical=? "
+         "AND f.trial_id != ''" + ("" if include_text else " AND f.method='registry_structured'") + (" AND f.trial_id=?" if trial else ""))
+    with LOCK:
+        frames = [dict(r) for r in engine.conn.execute(q, (outcome, trial) if trial else (outcome,))]
+        groups = triangulate(frames, get_nli(engine) if use_nli else None)
+    out = []
+    for g in groups:
+        rows = [{"role": "anchor", "category": "–", "estimate": fmt_frame(a), "scope": a.get("scope") or "",
+                 "source": a["doc_id"], "outcome (as written)": (a.get("outcome") or "")[:90], "reason": "",
+                 "chunk_id": a["chunk_id"]} for a in g["anchors"]]
+        rows += [{"role": "compared", "category": c["label"], "estimate": fmt_frame(c["frame"]),
+                  "scope": c["frame"].get("scope") or "", "source": c["frame"]["doc_id"],
+                  "outcome (as written)": (c["frame"].get("outcome") or "")[:90], "reason": "; ".join(c["reasons"]),
+                  "chunk_id": c["frame"]["chunk_id"]} for c in g["comparisons"]]
+        out.append({"trial": label_trial(g["trial_id"]), "outcome": g["outcome"], "rows": rows})
+    return out
 
 
 # ---------------------------------------------------------------------------------------------- corpus

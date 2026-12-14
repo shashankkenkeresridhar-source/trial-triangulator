@@ -1,11 +1,11 @@
 {
-  "run": "2026-12-13T23:07:02",
+  "run": "2026-12-14T09:42:30",
   "config_hash": "cec2cc99d5",
   "chunk_size_tokens": 256,
   "chunk_overlap_tokens": 32,
   "documents_processed_this_run": 24,
   "documents_skipped_unchanged": 0,
-  "ingest_seconds_this_run": 39.98,
+  "ingest_seconds_this_run": 40.21,
   "classifiers": {
     "doc_type": {
       "chunks": 1191,

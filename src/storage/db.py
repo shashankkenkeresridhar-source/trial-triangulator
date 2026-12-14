@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS frames (
     frame_id INTEGER PRIMARY KEY AUTOINCREMENT, trial_id TEXT, source_type TEXT, doc_id TEXT, chunk_id INTEGER,
     population TEXT, analysis_set TEXT, intervention TEXT, comparator TEXT, outcome TEXT, outcome_canonical TEXT,
     outcome_type TEXT, timepoint TEXT, statistic_type TEXT, value REAL, ci_low REAL, ci_high REAL, p_value TEXT,
-    unit TEXT, evidence TEXT, method TEXT
+    unit TEXT, evidence TEXT, method TEXT, ci_level REAL, scope TEXT
 );
 CREATE TABLE IF NOT EXISTS ingest_log (
     doc_id TEXT, started_at TEXT, seconds_total REAL, timings_json TEXT, n_chunks INTEGER, status TEXT

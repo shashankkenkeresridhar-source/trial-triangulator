@@ -17,9 +17,9 @@ def run():
     assert not at.exception, at.exception
     assert len(at.tabs) == 6, len(at.tabs)
     at.text_input[0].set_value("Which trials used six-minute walk distance as an endpoint?").run()
-    at.button[0].click().run()
+    [b for b in at.button if b.label == "Investigate"][0].click().run()
     assert not at.exception, at.exception
-    assert any("Router decision" in m.label for m in at.metric), [m.label for m in at.metric]
+    assert any("Intent" in m.label for m in at.metric), [m.label for m in at.metric]
     at.text_input[1].set_value("win ratio clinical benefit").run()
     [b for b in at.button if b.label == "Compare"][0].click().run()
     assert not at.exception, at.exception

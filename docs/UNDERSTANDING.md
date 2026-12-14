@@ -354,3 +354,43 @@ TF-IDF + LR: 0.34 accuracy on held-out templates, 0.61 on the evaluation queries
 - **Isn't template data too easy?** That's why validation holds out whole templates and the real test is the separately written evaluation set. If DistilBERT only memorised templates, it would fail both.
 - **Why can't the classifier spot "the DAPA-MI paper isn't in the corpus"?** It reads the question, not the corpus. Missing evidence is found after retrieval by the verifier (P8). The two jobs are separate on purpose.
 - **Did you look at the evaluation results and then change the templates?** No. Templates were written first; after seeing results, nothing was changed based on evaluation queries (any change would need to be justified on the held-out templates).
+
+## P7: Multi-step retrieval (4D) and the contradiction engine (4E)
+
+### Brief → code
+| Brief | Code | What it does |
+|---|---|---|
+| 4D decompose complex queries | `src/triangulate/planner.py` `plan()` | intent (fine-tuned DistilBERT, else rules) + trials/outcomes from the graph; ≥ 2 trials or multi-hop intent → one retrieval step per trial (`"<trial> <question without the other trial names>"`) |
+| 4D retrieve intermediate evidence | `execute()` | each step has its own top-k, so trial B's evidence can't be crowded out by trial A |
+| 4D combine findings / depends on combined evidence | `investigate()` in `src/app/backend.py` | Evidence Frames from all steps → contradiction engine per trial and outcome → cross-trial inference. Each plan also runs the undecomposed query and reports its trial coverage ("single 1/2 vs decomposed 2/2"); P9 measures this over the evaluation set |
+| 4E conflicts vs reporting period / entity / scope / terminology | `src/triangulate/contradiction.py` `compare()` | one category per pair: entity, different measure, terminology, scope, time point, consistent, reporting, **genuine contradiction**, unexplained difference |
+| 4E present separately | Investigate tab | 1 supported facts · 2 conflicting evidence (+ explained differences) · 3 inferences · 4 missing information · 5 uncertainty, each with source references |
+| 4C NLI | `src/nlu/nli.py` | pretrained DeBERTa-v3 NLI cross-encoder, a second signal only for unexplained text-vs-text differences |
+
+### The decision rules (in order, first match wins)
+1. Different trials → **entity** (a comparison, never a contradiction).
+2. Different statistic: same value *and* interval → **terminology** (DELIVER KCCQ: registry "Rate Ratio" = FDA "win ratio" 1.11); otherwise → **different measure** (DAPA-HF first-event HR 0.75 (0.65–0.85) vs total-events rate ratio 0.75 (0.65–0.88): equal by coincidence, not comparable).
+3. Different scope (overall vs subpopulation/subgroup, or different population) and different value → **scope** (DELIVER 0.82 full set vs 0.83 LVEF <60%).
+4. Different time points and different value → **reporting period**.
+5. Same value: interval differs, p differs by > 25 %, or confidence level differs → **reporting** (EMPULSE win ratio 1.36, p 0.0027 vs 0.0054); else **consistent**.
+6. Different value: intervals on opposite sides of the null (both significant) → **genuine contradiction**. Two text sentences with NLI P(contradiction) ≥ 0.80 → **genuine contradiction**.
+7. Otherwise → **unexplained difference**: shown under "conflicting evidence" for a human, not called a contradiction.
+Value tolerance 0.005 (equal at two decimals): 0.82 vs 0.83 is a real difference.
+
+### Extraction fixes (found in P5 / P4b)
+- **Direction:** intervention = non-placebo arm, comparator = placebo (registry lists groups in any order).
+- **Statistic:** registry "Rate Ratio" with method "Win Ratio" → win ratio.
+- **Confidence level** kept (95.04 % / 95.03 % in EMPEROR: alpha spending).
+- **Scope:** registry "…Subpopulation", "LVEF <60%" → subpopulation; text sentences about subgroups (HFimpEF, tertiles, regions, "in patients with …") → subgroup, with the phrase as population.
+- **Outcomes:** "(First and Recurrent)", "Recurrent Heart Failure Event", "total … events" → total-events outcomes (`total_hhf`, `total_hhf_and_cv_death`), checked before the first-event composites; "heart failure event" → worsening HF (EMPULSE). Checked on all 67 registry outcomes: 6 secondary outcomes changed (all correct), the 14 primary outcomes unchanged.
+- **Text frames:** the outcome is read between the previous estimate and this one (three estimates in one sentence get three outcomes); the trial is the nearest one named before, if the chunk names several.
+
+### Known limits (for the failure analysis)
+- **FDA table rows** ("CV Death 245 (2.9) 249 (2.9) 0.98 (0.82, 1.17)") are not extracted: the label tables mix trials outside the corpus (DECLARE-TIMI 58, DAPA-CKD) with no trial name in the row, so the numbers would be attributed to the wrong trial and create false contradictions. Consequence: DAPA-HF's CV-death HR 0.82, which exists only in an FDA table, is retrieved as a passage but not as a frame.
+- **Unstated analysis differences:** EMPEROR-Preserved registry 0.79 vs the SBP paper's 0.80 (its own model, 5,793 patients) comes out as "unexplained difference", because the paper's sentence doesn't state a different population. The evaluation set expects "scope" (T45). I left this as a failure instead of adding a rule for this one case.
+- **NLI** is weak on numbers; it's only a second signal, never the main rule.
+
+### Likely questions
+- **Why rules for contradictions, not a model?** The categories are defined by structured fields (trial, measure, scope, time, value, interval), which the frames already hold. Rules are exact, explainable ("scope: overall vs subpopulation") and testable on the real cases (`tests/test_contradiction.py`). NLI adds a learned signal only where structure runs out.
+- **What makes something a *genuine* contradiction?** Same trial, outcome, measure, scope and time, and the results point in opposite significant directions, or the two statements contradict each other according to NLI. A small numeric difference without a stated reason is not enough. It's flagged as unexplained, because declaring a contradiction that is really an analysis detail is exactly the error the brief warns about.
+- **How do you prove the answer needs the combined evidence?** Every multi-trial plan reports how many trials one undecomposed retrieval covers vs the decomposed plan, and the final table has one row per trial from different steps; the P9 ablation runs this over all multi-hop evaluation queries.

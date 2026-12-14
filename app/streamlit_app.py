@@ -62,10 +62,12 @@ with st.sidebar:
     if not dense_available:
         st.caption("Dense index or sentence-transformers not found: run `python -m scripts.build_index`.")
     k = st.slider("Results per query (top-k)", 3, 15, config["retrieval"]["top_k"])
+    use_nli = st.toggle("NLI check for unexplained differences", value=importlib.util.find_spec("sentence_transformers") is not None,
+                        help="cross-encoder/nli-deberta-v3-small; only used when two text-extracted results differ and no rule explains why")
     st.caption(f"Embedding model: `{config['retrieval']['dense']['embedding_model']}`")
     st.divider()
-    st.caption("Mode: **extractive** (no LLM). The answer is the extracted evidence. Conflict classification (4E) "
-               "and verified generated answers (4F) are added in later phases.")
+    st.caption("Mode: **extractive** (no LLM yet). Answers are the extracted evidence, compared across sources by the "
+               "contradiction engine. Generated, verified answers (4F) come in P8.")
 
 if not resolve_path(config, "sqlite_db").exists():
     st.error("No database yet. Build it first: `python -m scripts.build_corpus_db` and `python -m scripts.build_index`.")
@@ -73,7 +75,7 @@ if not resolve_path(config, "sqlite_db").exists():
 engine = get_engine(use_dense)
 
 tab_inv, tab_cmp, tab_ev, tab_up, tab_tri, tab_corp = st.tabs(
-    ["Investigate", "Compare retrievers", "Evidence inspector", "Upload", "Triangulation (preview)", "Corpus & evaluation"])
+    ["Investigate", "Compare retrievers", "Evidence inspector", "Upload", "Triangulation", "Corpus & evaluation"])
 
 # ---------------------------------------------------------------- Investigate
 with tab_inv:
@@ -81,43 +83,64 @@ with tab_inv:
     pick = st.selectbox("Example (development queries)", [""] + ex, index=0)
     query = st.text_input("Question", value=pick, placeholder="e.g. What was the primary outcome hazard ratio in DELIVER?")
     if st.button("Investigate", type="primary") and query.strip():
-        st.session_state["inv"] = B.investigate(engine, query.strip(), k)
+        with st.spinner("Planning, retrieving, comparing…"):
+            st.session_state["inv"] = B.investigate(engine, query.strip(), k, use_nli=use_nli)
     res = st.session_state.get("inv")
     if res:
-        r = res["router"]
-        c1, c2, c3 = st.columns([1, 2, 1])
-        c1.metric("Router decision", r.get("intent", "?"))
-        c2.write("**Why:** " + "; ".join(r.get("features", [])))
-        c3.metric("Retrieval time", f"{res['seconds'] * 1000:.0f} ms")
-        with st.expander("Router details: weights, focus trials, graph paths"):
-            st.json({"weights": r.get("weights"), "focus_trials": r.get("focus_trials"), "frame_list": r.get("frame_list"),
-                     "coverage": r.get("coverage"), "temporal": r.get("temporal"), "graph_paths": res["graph"].get("paths")})
-        st.subheader("Supported facts (registry results in the retrieved evidence)")
+        pl, r = res["plan"], res["router"]
+        c1, c2, c3, c4 = st.columns([1, 1, 2, 1])
+        c1.metric("Intent", pl["intent"], f"{pl['intent_source']}" + (f" {pl['intent_confidence']:.2f}" if pl["intent_confidence"] else ""))
+        c2.metric("Router decision", r.get("intent", "?"))
+        c3.write("**Why (router):** " + "; ".join(r.get("features", [])))
+        c4.metric("Retrieval time", f"{res['seconds'] * 1000:.0f} ms")
+        with st.expander(f"Plan: {'decomposed into ' + str(len(pl['steps'])) + ' retrieval steps' if pl['decomposed'] else 'one retrieval step'}"
+                         + (f" · coverage single {len(pl['coverage']['single'])}/{len(pl['trials'])} vs decomposed "
+                            f"{len(pl['coverage']['decomposed'])}/{len(pl['trials'])} trials" if pl["decomposed"] else ""),
+                         expanded=pl["decomposed"]):
+            st.dataframe(pd.DataFrame(pl["steps"]), hide_index=True, width="stretch")
+            st.caption(f"Trials: {', '.join(B.label_trial(t) for t in pl['trials']) or '–'} · outcomes: "
+                       f"{', '.join(pl['outcomes']) or '–'} · graph paths: {', '.join(pl['graph_paths'][:5]) or '–'}")
+        st.subheader("1 · Supported facts")
+        if res.get("graph_answer"):
+            st.markdown("**From the knowledge graph** (each link comes from a registry record):")
+            st.dataframe(pd.DataFrame(res["graph_answer"]), hide_index=True)
         if res["facts"]:
             st.dataframe(pd.DataFrame(res["facts"]), hide_index=True, width="stretch")
         else:
-            st.info("No structured registry result in the retrieved evidence.")
-        if res["candidates"]:
-            with st.expander(f"Candidate estimates extracted from publication/FDA text ({len(res['candidates'])}): not reliable yet, read the sentence"):
-                st.dataframe(pd.DataFrame(res["candidates"]), hide_index=True, width="stretch")
-        st.subheader("Missing information / uncertainty")
-        if res["missing"]:
-            for m in res["missing"]:
-                st.warning(m)
+            if not res.get("graph_answer"):
+                st.info("No extracted result for this question in the retrieved evidence.")
+        st.subheader("2 · Conflicting evidence")
+        if res["conflicts"]:
+            st.error(f"{len(res['conflicts'])} difference(s) that scope, time, measure or reporting cannot explain")
+            st.dataframe(pd.DataFrame(res["conflicts"]), hide_index=True, width="stretch")
         else:
-            st.caption("No gaps found by the simple checks (missing result for a named trial, several estimates for one "
-                       "outcome, text-extracted estimates). The full verifier comes in P8.")
+            st.success("No genuine or unexplained conflicts among the extracted results.")
+        if res["explained"]:
+            with st.expander(f"Apparent conflicts that are explained ({len(res['explained'])}): scope, terminology, reporting, time, different measure, different trial"):
+                st.dataframe(pd.DataFrame(res["explained"]), hide_index=True, width="stretch")
+        st.subheader("3 · Inferences")
+        for x in res["inferences"] or ["–"]:
+            st.markdown(f"- {x}")
+        st.caption("Inferences are derived by rules from the facts above (significance from the interval, agreement across trials); they are not quoted from a source.")
+        st.subheader("4 · Missing information")
+        for m in res["missing"] or []:
+            st.warning(m)
+        if not res["missing"]:
+            st.caption("Nothing missing found by the checks.")
         if res.get("coverage"):
             st.markdown("**Sources in the corpus for the trials in this evidence** (0 = missing source type)")
             st.dataframe(pd.DataFrame(res["coverage"]), hide_index=True)
+        st.subheader("5 · Uncertainty")
+        for u in res["uncertainty"] or ["–"]:
+            st.markdown(f"- {u}")
         st.subheader("Evidence passages")
-        for p in res["passages"]:
+        for i_p, p in enumerate(res["passages"]):
             tags = [p["source_type"]] + (["timepoint match"] if p["timepoint_match"] else []) + \
                    ([f"coverage: {B.label_trial(p['coverage_for'])}"] if p["coverage_for"] else [])
             with st.container(border=True):
                 st.markdown(f"**{p['rank']}. `{p['doc_id']}`** · {p['heading'][:90]}  \n*{' · '.join(tags)}* · ranks per retriever: `{p['ranks']}`")
                 st.markdown(p["snippet"])
-                inspect_button(p["chunk_id"], f"inv_{p['chunk_id']}")
+                inspect_button(p["chunk_id"], f"inv_{i_p}_{p['chunk_id']}")
 
 # ---------------------------------------------------------------- Compare retrievers
 with tab_cmp:
@@ -201,19 +224,23 @@ with tab_up:
         st.caption("The dense index of the default model is updated now; other embedding models at the next "
                    "`python -m scripts.build_index --models all`.")
 
-# ---------------------------------------------------------------- Triangulation preview
+# ---------------------------------------------------------------- Triangulation
 with tab_tri:
-    st.markdown("All Evidence Frames for one outcome, side by side across trials and sources. "
-                "**Preview:** values are shown as extracted; classifying differences as genuine contradiction vs "
-                "scope / terminology / reporting period is the P7 contradiction engine.")
+    st.markdown("Every extracted result for one outcome, compared across sources by the **contradiction engine**: each "
+                "difference gets one category (different trial, different measure, terminology, scope, time point, "
+                "reporting, consistent, genuine contradiction, unexplained).")
     opts = B.outcome_options(engine)
     if opts:
         oc = st.selectbox("Outcome", opts)
         names = B.trial_names()
         tr = st.selectbox("Trial", ["(all)"] + list(names), format_func=lambda x: x if x == "(all)" else f"{names[x]} ({x})")
-        inc = st.checkbox("Include frames extracted from text (publications, FDA reviews; lower precision)", value=False)
-        rows = B.triangulation_rows(engine, oc, None if tr == "(all)" else tr, include_text=inc)
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        inc = st.checkbox("Include results extracted from text (publications, FDA reviews)", value=True)
+        tri = B.triangulation_view(engine, oc, None if tr == "(all)" else tr, include_text=inc, use_nli=use_nli)
+        for g in tri:
+            st.markdown(f"#### {g['trial']} · `{g['outcome']}`")
+            st.dataframe(pd.DataFrame(g["rows"]), hide_index=True, width="stretch")
+        if not tri:
+            st.info("No results for this selection.")
     else:
         st.info("No Evidence Frames yet.")
 

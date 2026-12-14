@@ -37,9 +37,11 @@ DATE_LIKE = re.compile(r"[A-Za-z]|\d{4}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4}")   # "598
 # Composite outcomes are often written with extra words ("cardiovascular death or ADJUDICATED hospitalisation
 # for heart failure"), which breaks exact dictionary matching. If both components occur, joined by "or",
 # the text describes the composite.
-COMPOSITES = [({"cv_death", "hhf", "worsening_hf"}, "cv_death_or_worsening_hf"),   # DAPA-HF: CV death, HHF or urgent HF visit
+COMPOSITES = [({"cv_death", "total_hhf"}, "total_hhf_and_cv_death"),                 # recurrent/total events + CV death
+              # (P7: checked FIRST; "CV Death or Recurrent Heart Failure Event (Hospitalization ... or Urgent Visit)"
+              #  also contains hhf + worsening_hf words, and was mis-mapped to the time-to-first-event composite)
+              ({"cv_death", "hhf", "worsening_hf"}, "cv_death_or_worsening_hf"),   # DAPA-HF: CV death, HHF or urgent HF visit
               ({"cv_death", "worsening_hf"}, "cv_death_or_worsening_hf"),
-              ({"cv_death", "total_hhf"}, "total_hhf_and_cv_death"),                 # recurrent events + CV death
               ({"cv_death", "hhf"}, "cv_death_or_hhf")]
 OUTCOME_PRIORITY = ["cv_death_or_hhf", "cv_death_or_worsening_hf", "total_hhf_and_cv_death", "total_hhf", "clinical_benefit",
                     "kccq_tss", "kccq_pls", "kccq_css", "kccq_oss", "kccq",
@@ -131,12 +133,18 @@ def canonical_outcome(text: str, tagger: "DictionaryTagger") -> tuple[str, str]:
                 re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", " ", text)]      # "Questionnaire-Physical" -> "Questionnaire Physical"
     ents = [e for v in variants for e in tagger.tag(v) if e.label == "OUTCOME"]
     found = {e.canonical for e in ents}
+    # P7: "(First and Recurrent)", "Recurrent Heart Failure Event", "total ... events" count ALL events, not the first
+    # one: a different estimand (rate ratio of event counts) from time-to-first-event (hazard ratio). Without this
+    # rule they were mapped to the first-event outcomes and would be compared with them.
+    if found & {"hhf", "worsening_hf"} and re.search(r"\brecurrent\b|\btotal (number of )?(hf|heart failure|events)",
+                                                     text, re.IGNORECASE):
+        found = (found - {"hhf", "worsening_hf"}) | {"total_hhf"}
     for parts, composite in COMPOSITES:
         if parts <= found and re.search(r"\bor\b|\band\b|,|composite", text, re.IGNORECASE):
             return composite, text.strip()[:200]
     for canon in OUTCOME_PRIORITY:
         if canon in found:
-            return canon, next(e.text for e in ents if e.canonical == canon)
+            return canon, next((e.text for e in ents if e.canonical == canon), text.strip()[:200])
     return (ents[0].canonical, ents[0].text) if ents else ("", "")
 
 

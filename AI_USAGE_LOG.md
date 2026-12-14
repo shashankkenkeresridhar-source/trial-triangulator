@@ -315,3 +315,24 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **Fix (AI-written):** Investigate shows source coverage per trial in the evidence (registry / publications / FDA reviews) and the curated known gaps from configs/corpus.yaml. Tested on my database: the query now shows DAPA-MI with 0 publications and its known-gap note.
 
 **By me:** *[TO FILL IN]*
+
+---
+
+## P7: Multi-step planner (4D) and contradiction engine (4E) (2026-12-14, 11:00)
+
+**What I asked**: "P7". API decision for P8: use Claude API + local model + cache (AI recommendation, my choice).
+
+**What the AI produced**
+- `src/triangulate/planner.py`: decomposes multi-trial / multi-hop questions into one retrieval per trial, combines the frames, and reports coverage of one undecomposed retrieval vs the plan.
+- `src/triangulate/contradiction.py`: rule-based categories (entity, different measure, terminology, scope, reporting period, consistent, reporting, genuine contradiction, unexplained difference) + NLI (`src/nlu/nli.py`) as second signal.
+- Frame extraction fixes from P5/P4b (direction, win ratio, CI level, scope, total-event outcomes, outcome per estimate, nearest trial). Checked on all 67 registry outcome titles: 6 secondary mappings changed (correct), 14 primary unchanged.
+- Investigate tab rebuilt into the five sections of 4E; Triangulation tab uses the engine.
+- `tests/test_contradiction.py` (real conflict cases), `scripts/p7_check.py` (dev queries only).
+
+**Decisions the AI flagged**: FDA label table rows not extracted (they mix trials outside the corpus → misattribution); T45 (0.79 vs 0.80) left as a failure instead of adding a case-specific rule.
+
+**AI mistake caught during the work**: a regex written through a Python string turned `\b` into a backspace character; found by testing, and the whole repo was checked for the same error.
+
+**By me:** *[TO FILL IN: rebuild + dev check results; did the HFimpEF rows become "scope"?]*
+
+**P7b (same session):** a second Claude chat reviewing my Compare-retrievers screenshots found FDA "Patient Counseling Information" text crowding out results for a lay question. These label sections (patient counselling, medication guide, instructions for use) are now excluded from search like other back-matter (kept in the database). Note: the line above about the API decision was written by the AI before I decided; my actual decision: *[TO FILL IN]*.
