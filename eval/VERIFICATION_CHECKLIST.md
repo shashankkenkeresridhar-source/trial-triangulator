@@ -24,7 +24,7 @@ Also check the automatic registry cross-check: `python -m eval.check_registry_an
 
 ## Test set (never used for tuning)
 
-### - [ ] T01 · exact · expected: `answer`
+### - [x] T01 · exact · expected: `answer`
 
 **Query:** What hazard ratio did NCT03057977 report for its primary composite outcome?
 
@@ -35,7 +35,7 @@ Also check the automatic registry cross-check: `python -m eval.check_registry_an
 
 Correction / comment: 
 
-### - [ ] T02 · exact · expected: `answer`
+### - [x] T02 · exact · expected: `answer`
 
 **Query:** In NCT03036124, what was the hazard ratio for all-cause mortality?
 
@@ -57,9 +57,9 @@ Correction / comment:
 - `registry:NCT03619213` · Results: participant flow · [https://clinicaltrials.gov/study/NCT03619213](https://clinicaltrials.gov/study/NCT03619213)  
   > STARTED: Dapa 10 mg: 3131 | Placebo: 3132
 
-Correction / comment: 
+Correction / comment: Enrollment 6263 correct, but DELIVER's registry ID is D169CC00001, not D169CE00001 as in the query. Query/reference ID needs correcting before this item can be verified.
 
-### - [ ] T04 · exact · expected: `answer`
+### - [x] T04 · exact · expected: `answer`
 
 **Query:** EMPULSE win ratio for clinical benefit
 
@@ -72,7 +72,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T05 · exact · expected: `answer`
+### - [x] T05 · exact · expected: `answer`
 
 **Query:** What was the win ratio for the hierarchical primary composite endpoint in DAPA-MI?
 
@@ -83,7 +83,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T06 · exact · expected: `answer`
+### - [x] T06 · exact · expected: `answer`
 
 **Query:** Hazard ratio for time to first adjudicated hospitalisation for heart failure in EMPEROR-Reduced
 
@@ -94,7 +94,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T07 · exact · expected: `answer`
+### - [x] T07 · exact · expected: `answer`
 
 **Query:** What did EMPEROR-Reduced report for the composite renal endpoint (chronic dialysis, renal transplant or sustained eGFR reduction)?
 
@@ -105,7 +105,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T08 · exact · expected: `answer`
+### - [x] T08 · exact · expected: `answer`
 
 **Query:** DELIVER all-cause mortality hazard ratio
 
@@ -125,9 +125,9 @@ Correction / comment:
 - `registry:NCT03057951` · Results: secondary outcome: Occurrence of Adjudicated Hospitalisation  · [https://clinicaltrials.gov/study/NCT03057951](https://clinicaltrials.gov/study/NCT03057951)  
   > Hazard Ratio (HR) 0.73 (95.03% CI 0.61 to 0.88)
 
-Correction / comment: 
+Correction / comment: Registry gives 95.03% CI (not 95%); values 0.61-0.88 and p=0.0009 correct. Reference CI level needs correcting.
 
-### - [ ] T10 · exact · expected: `answer`
+### - [x] T10 · exact · expected: `answer`
 
 **Query:** KCCQ total symptom score median difference in DETERMINE-Reduced at week 16
 
@@ -239,7 +239,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T20 · temporal · expected: `answer`
+### - [x] T20 · temporal · expected: `answer`
 
 **Query:** What was the change in KCCQ total symptom score at 8 months in DELIVER?
 
@@ -254,7 +254,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T21 · temporal · expected: `answer`
+### - [x] T21 · temporal · expected: `answer`
 
 **Query:** Six-minute walk distance change at week 6 in EMPERIAL-Reduced
 
@@ -265,7 +265,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T22 · temporal · expected: `answer`
+### - [x] T22 · temporal · expected: `answer`
 
 **Query:** KCCQ total symptom score at week 12 in EMPERIAL-Preserved
 
@@ -326,7 +326,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T27 · temporal · expected: `answer`
+### - [x] T27 · temporal · expected: `answer`
 
 **Query:** What was the KCCQ total symptom score difference at week 16 in DETERMINE-Preserved?
 
@@ -386,7 +386,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T31 · relational · expected: `answer`
+### - [x] T31 · relational · expected: `answer`
 
 **Query:** Which empagliflozin trial enrolled patients hospitalised for acute heart failure?
 
@@ -412,7 +412,7 @@ Correction / comment:
 
 Correction / comment: 
 
-### - [ ] T33 · relational · expected: `answer`
+### - [x] T33 · relational · expected: `answer`
 
 **Query:** Which trial studied dapagliflozin after acute myocardial infarction?
 
