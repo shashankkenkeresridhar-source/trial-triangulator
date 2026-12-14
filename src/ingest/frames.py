@@ -53,6 +53,14 @@ INTERACTION_RE = re.compile(r"\binteraction\b", re.IGNORECASE)   # a P for inter
 SENSITIVITY_RE = re.compile(r"sensitivity analys|worst\W{0,3}case|per[- ]protocol analys|on[- ]treatment analys|"
                             r"excluded from the primary (?:composite )?end ?point", re.IGNORECASE)
 PRIMARY_PLACEHOLDER = "primary_endpoint"   # resolved to the trial's registry primary outcome in the pipeline
+BULLET_RE = re.compile(r"^\s*[xo\u2022\u25aa-]\s+[A-Z]")   # PDF bullets come out as "x " / "o " before a capital
+
+
+def _is_fragment(sent: str) -> bool:
+    """A sentence cut in the middle: starts lower-case, and is not a bullet ("x A worst case scenario ...")."""
+    return sent.lstrip()[:1].islower() and not BULLET_RE.match(sent)
+
+
 TOTAL_EVENTS_RE = re.compile(r"\brecurrent\b|\btotal (?:number of )?(?:\w+ ){0,3}events?\b|first and recurrent", re.IGNORECASE)
 TIME_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(weeks?|months?|days?|years?)\b", re.IGNORECASE)
 STAT_CANON = {"hazard ratio": "hazard_ratio", "hr": "hazard_ratio", "odds ratio": "odds_ratio", "or": "odds_ratio",
@@ -150,6 +158,8 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
     for idx, (s_start, s_end) in enumerate(spans):
         sent = text[s_start:s_end]
         prev_end = 0
+        if idx == 0 and s_start == 0 and _is_fragment(sent):
+            continue   # P7f: cut-off sentence at a chunk start (overlap): the full sentence is in the previous chunk
         sub = SUBGROUP_RE.search(sent)
         for m in EFFECT_RE.finditer(sent):
             lo, hi, val = _float(m.group("lo")), _float(m.group("hi")), _float(m.group("val"))
@@ -178,7 +188,7 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
             # (HR 0.72 ...)" and "a subgroup analysis of the primary composite endpoint by NYHA class (HR 0.90 ...)":
             # the nearest outcome WORD is "death", but the estimate is for the trial's PRIMARY endpoint.
             seg_before = sent[prev_end:m.start()]
-            if prev_end == 0 and idx > 0 and sent.lstrip()[:1].islower() and tagger:   # P7e: a fragment
+            if prev_end == 0 and idx > 0 and _is_fragment(sent) and tagger:   # P7e: a fragment
                 joined = text[spans[idx - 1][0]:spans[idx - 1][1]] + " " + sent[:m.start()]
                 jc = canonical_outcome(joined, tagger)[0]
                 if jc and (PRIMARY_RE.search(joined) or jc != outcome_canon):
@@ -203,8 +213,13 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
             # P7e: scope per ESTIMATE, not per sentence. "primary end point (HR 0.74 [0.65-0.85] in the trial overall) was
             # consistent in patients with (HR 0.74 [0.58-0.92]) and without (HR 0.81 ...) iron deficiency (interaction P=0.59)"
             # has one overall and two subgroup estimates; the whole-sentence rule called all three "subgroup".
-            local = sent[prev_end:m.end() + 40]
-            sub = SUBGROUP_RE.search(local)
+            # P7f: a subgroup phrase anywhere BEFORE the estimate in the same sentence applies to it ("In participants
+            # with HFimpEF, dapagliflozin reduced the primary (HR 0.74 ...), first worsening HF (HR 0.84 ...), CV death
+            # (HR 0.62 ...) and total events (RR 0.68 ...)": all four are HFimpEF). After the estimate, only a phrase that
+            # follows it directly ("HR 0.83 (...) for patients with LVEF <60%") counts.
+            before = list(SUBGROUP_RE.finditer(sent[:m.start()]))
+            after = SUBGROUP_RE.match(sent, m.end() + len(sent[m.end():]) - len(sent[m.end():].lstrip(" ,;)]")))
+            sub = before[-1] if before else (after if after and after.start() - m.end() <= 6 else None)
             if OVERALL_RE.search(sent[m.start():m.end() + 40]):
                 scope_here, sub = "overall", None
             elif sub:
@@ -213,8 +228,6 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
                 scope_here = "subgroup"
             elif SENSITIVITY_RE.search(sent):
                 scope_here = "sensitivity"
-            elif frames and frames[-1].evidence == sent.strip()[:1000] and frames[-1].scope == "subgroup" and len(sent[prev_end:m.start()]) < 40:
-                scope_here = "subgroup"           # "... in NYHA class III/IV (HR 0.90 ...) compared to NYHA class II (HR 0.63 ...)"
             else:
                 scope_here = "overall"
             p = P_RE.search(sent[m.end():m.end() + 60])

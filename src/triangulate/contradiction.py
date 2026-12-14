@@ -95,7 +95,9 @@ def compare(a: dict, b: dict, nli=None) -> dict:
     ka, kb = _scope_key(a), _scope_key(b)
     if ka[0] != kb[0] or (ka[1] and kb[1] and ka[1] != kb[1]):
         reasons.append(f"scope {ka[0]}{' (' + ka[1] + ')' if ka[1] else ''} vs {kb[0]}{' (' + kb[1] + ')' if kb[1] else ''}")
-        if not same_value:
+        ci_same_s = all(x is None or y is None or abs(x - y) <= VALUE_TOL
+                        for x, y in ((a.get("ci_low"), b.get("ci_low")), (a.get("ci_high"), b.get("ci_high"))))
+        if not same_value or not ci_same_s:   # P7f: same point estimate in another population is still a scope difference
             return out("scope")
     ta, tb = _times(a.get("timepoint")), _times(b.get("timepoint"))
     if ta and tb and not (ta & tb):
@@ -120,7 +122,9 @@ def compare(a: dict, b: dict, nli=None) -> dict:
     if ga and gb and ga != gb and "null" not in (ga, gb):
         reasons.append(f"opposite significant directions ({ga} vs {gb} the null)")
         return out("genuine_contradiction")
-    if nli is not None and a.get("method") != "registry_structured" and b.get("method") != "registry_structured":
+    # P7f: two results that reach the SAME conclusion (both significantly below 1) cannot contradict each other, however
+    # the sentences read: NLI said 0.949 "contradiction" for DELIVER total events 0.68 (HFimpEF) vs 0.77 (overall).
+    if nli is not None and not (ga and gb and ga == gb) and a.get("method") != "registry_structured" and b.get("method") != "registry_structured":
         try:
             nli_score = round(float(nli.contradiction(a.get("evidence") or "", b.get("evidence") or "")), 3)
         except Exception:  # noqa: BLE001

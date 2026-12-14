@@ -376,3 +376,13 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **Fix (AI-written)**: marks are kept across rebuilds while the item (query, reference answer, values, behaviour, evidence) is unchanged; a changed item becomes unverified again and is listed. The checklist shows [x] for verified items.
 **Disclosed limits of P5 (AI-drafted eval set)**: see docs/UNDERSTANDING.md, "Eval set: what is and is not checked".
 **By me:** *[TO FILL IN]*
+
+---
+
+## P7f: Fourth dev check: a regression from P7e (2026-12-14, 11:30)
+
+**What I sent**: `dev_check.md` after P7e.
+**What worked**: D14 now shows DAPA-HF's overall primary result 0.74 (0.65–0.85) as the fact and the iron-deficient 0.74 (0.58–0.92) as a subgroup; D12 states which result each asked number belongs to.
+**What the review found**: P7e's per-estimate scope lost the subgroup for later estimates in a sentence → "the DELIVER hazard ratio one" showed a false GENUINE CONTRADICTION (HFimpEF total events 0.68 vs overall 0.77, NLI 0.949) and an unexplained CV-death conflict. The remaining false DAPA-HF facts (CV death 0.85, worsening HF 0.74) came from sentences cut at a chunk start.
+**Fix (AI-written)**: subgroup phrase anywhere earlier in the sentence applies; cut-off chunk-start sentences give no frame; same estimate in another population = scope; NLI cannot overrule two results with the same conclusion. Regression tests on the real sentences.
+**By me:** *[TO FILL IN]*

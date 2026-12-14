@@ -72,3 +72,22 @@ frag = ("The primary composite endpoint of CV death or\n\na HF event (hospitaliz
         "21.2% in dapagliflozin versus placebo group with a HR 0.74 (95% CI 0.65, 0.85), p<0.0001 in favor of dapagliflozin.")
 print("fragment ->", frames(frag)[0.74].outcome_canonical)
 print("all P7e scope checks passed")
+
+# P7f: subgroup phrase at the start of a sentence covers every estimate after it (DELIVER HFimpEF, PMC9800271)
+hf = ("In participants with HFimpEF, dapagliflozin reduced the primary composite outcome (hazard ratio (HR) = 0.74, 95% confidence "
+      "interval (CI) = 0.56-0.97), first worsening heart failure events (HR = 0.84, 95% CI = 0.61-1.14), cardiovascular death "
+      "(HR = 0.62, 95% CI = 0.41-0.96) and total worsening heart failure events (rate ratio = 0.68, 95% CI = 0.50-0.94) to a "
+      "similar extent as for individuals with an EF consistently >40%.")
+sc = {f.value: f.scope for f in text_frames(hf, T.tag(hf), "d", "publication", ["NCT03619213"], T)}
+assert set(sc.values()) == {"subgroup"} and len(sc) == 4, sc
+# a cut-off sentence at a chunk start gives no frame (the overlap means the full sentence is in the previous chunk)
+cut = ("those censored due to non-CV death, as having experienced the composite endpoint (HR 0.85, 95% CI 0.74, 0.96; p-value = 0.0103)")
+assert not text_frames(cut, T.tag(cut), "d", "fda", DAPA, T)
+# the iron sentence still splits overall / subgroup / subgroup
+assert {(f.value, f.ci_low): f.scope for f in text_frames(iron, T.tag(iron), "d", "publication", DAPA, T)} == \
+    {(0.74, 0.65): "overall", (0.74, 0.58): "subgroup", (0.81, 0.63): "subgroup"}
+from src.triangulate.contradiction import compare
+b0 = {"trial_id": "T", "outcome_canonical": "x", "statistic_type": "hazard_ratio", "method": "regex_sentence", "source_type": "publication"}
+assert compare(b0 | {"value": 0.74, "ci_low": 0.65, "ci_high": 0.85, "scope": "overall"},
+               b0 | {"value": 0.74, "ci_low": 0.58, "ci_high": 0.92, "scope": "subgroup"}, None)["category"] == "scope"
+print("all P7f checks passed")

@@ -27,7 +27,7 @@
 - GRAPH dapagliflozin -tested_in-> NCT03877237
 - GRAPH dapagliflozin -tested_in-> NCT04564742
 - MISSING Known corpus gap: DAPA-MI: no open-access publication linked from the registry (deliberate gap).
-- PASSAGE 1 publication:PMC9800271 · Discussion
+- PASSAGE 1 fda:202293Orig1s026 · 7.3 Results of Analyses of Clinical Trials/Studies
 - PASSAGE 2 fda:202293Orig1s026 · 7.3 Results of Analyses of Clinical Trials/Studies
 - PASSAGE 3 fda:202293Orig1s026 · 6.1 Clinical Trials Experience
 
@@ -51,9 +51,7 @@
 *D05 · expected `partial_missing`* · intent **multi_hop** (distilbert) · decomposed: 2 steps, coverage single 2 / decomposed 2 of 2
 
 - FACT DELIVER (NCT03619213) · cv_death · hazard ratio 0.88 (0.74 to 1.05), p 0.1678 · scope overall · registry · corroborated by fda:202293Orig1s026
-- CONFLICT unexplained difference (needs review): values 0.88 vs 0.94, same measure/scope/time as far as extracted | hazard ratio 0.88 (0.74 to 1.05), p 0.1678 [registry:NCT03619213] vs hazard ratio 0.94 (0.75 to 1.19) [publication:PMC9800271]
-- EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup (among individuals with hfimpef) | hazard ratio 0.62 (0.41 to 0.96) [publication:PMC9800271]
-- EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup (in those with lvef consistently over 40%) | hazard ratio 0.95 (0.78 to 1.15), p 0.09 [publication:PMC9800271]
+- EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup (according to hfimpef status) | hazard ratio 0.94 (0.75 to 1.19) [publication:PMC9800271]
 - MISSING No extracted result for DAPA-HF (NCT03036124) on cv_death.
 - INFERENCE DELIVER (NCT03619213) · cv_death: the interval includes 1, so no statistically significant difference.
 - PASSAGE 1 fda:202293Orig1s026 · 14.4 Heart Failure
@@ -108,8 +106,8 @@
 - GRAPH NCT04564742 -sponsored_by-> AstraZeneca
 - MISSING Known corpus gap: DAPA-MI: no open-access publication linked from the registry (deliberate gap).
 - PASSAGE 1 fda:202293Orig1s026 · 19 Involvement in the planning and/or conduct of the study (
-- PASSAGE 2 fda:202293Orig1s026 · Front matter
-- PASSAGE 3 publication:PMC9800271 · Discussion
+- PASSAGE 2 fda:202293Orig1s020 · 9 Human Patients Protections/Clinical Site
+- PASSAGE 3 fda:202293Orig1s026 · 1 REASON FOR REVIEW
 
 ## Compare first HHF hazard ratios between EMPEROR-Reduced and EMPEROR-Preserved
 *D11 · expected `answer`* · intent **multi_hop** (distilbert) · decomposed: 2 steps, coverage single 2 / decomposed 2 of 2
@@ -128,19 +126,20 @@
 ## DAPA-HF reports 0.74 and 0.75 for its composite endpoints. Contradiction?
 *D12 · expected `flag_terminology`* · intent **exact** (distilbert) · one step
 
-- FACT DAPA-HF (NCT03036124) · cv_death · hazard ratio 0.85 (0.74 to 0.96) · scope overall · text · corroborated by fda:202293Orig1s020
+- FACT DAPA-HF (NCT03036124) · cv_death · hazard ratio 0.85 (0.74 to 0.96) · scope sensitivity · text · corroborated by –
 - FACT DAPA-HF (NCT03036124) · cv_death_or_hhf · hazard ratio 0.75 (0.65 to 0.85), p <0.0001 · scope overall · registry · corroborated by fda:202293Orig1s020
 - FACT DAPA-HF (NCT03036124) · cv_death_or_worsening_hf · hazard ratio 0.74 (0.65 to 0.85), p <0.0001 · scope overall · registry · corroborated by –
 - FACT DAPA-HF (NCT03036124) · total_hhf_and_cv_death · rate ratio 0.75 (0.65 to 0.88), p 0.0002 · scope overall · text · corroborated by –
-- FACT DAPA-HF (NCT03036124) · worsening_hf · hazard ratio 0.74 (0.65 to 0.85), p <0.0001 · scope overall · text · corroborated by –
 - EXPLAINED different population / subgroup / analysis set: scope overall vs sensitivity | hazard ratio 0.72 (0.63 to 0.83) [fda:202293Orig1s020]
-- INFERENCE The numbers in the question are different results, not one result reported twice: 0.74 = cv_death_or_worsening_hf (hazard ratio), worsening_hf (hazard ratio); 0
+- EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup (subgroup) | hazard ratio 0.9 (0.74 to 1.09) [fda:202293Orig1s020]
+- EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup (subgroup) | hazard ratio 0.63 (0.52 to 0.75) [fda:202293Orig1s020]
+- INFERENCE The numbers in the question are different results, not one result reported twice: 0.74 = cv_death_or_worsening_hf (hazard ratio); 0.75 = cv_death_or_hhf (hazard
 - INFERENCE DAPA-HF (NCT03036124) · cv_death: the interval lies entirely below 1 (the drug vs comparator): statistically significant.
 - INFERENCE DAPA-HF (NCT03036124) · cv_death_or_hhf: the interval lies entirely below 1 (the drug vs Placebo): statistically significant.
 - INFERENCE DAPA-HF (NCT03036124) · cv_death_or_worsening_hf: the interval lies entirely below 1 (the drug vs Placebo): statistically significant.
 - PASSAGE 1 fda:202293Orig1s020 · 5.6 Results of Analyses of Clinical Trials/Studies
 - PASSAGE 2 fda:202293Orig1s020 · 5.6 Results of Analyses of Clinical Trials/Studies
-- PASSAGE 3 fda:202293Orig1s020 · 5.6 Results of Analyses of Clinical Trials/Studies
+- PASSAGE 3 registry:NCT03036124 · Results: secondary outcome: Subjects Included in the Composi
 
 ## What was the effect of empagliflozin on stroke in EMPEROR-Preserved?
 *D13 · expected `partial_missing`* · intent **exact** (distilbert) · one step
@@ -155,8 +154,8 @@
 *D14 · expected `answer`* · intent **unanswerable** (distilbert) · one step
 
 - FACT DAPA-HF (NCT03036124) · cv_death_or_worsening_hf · hazard ratio 0.74 (0.65 to 0.85) · scope overall · text · corroborated by –
-- EXPLAINED same estimate, reported differently: scope overall vs subgroup; same estimate, different interval | hazard ratio 0.74 (0.58 to 0.92) [publication:PMC9508991]
-- EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup | hazard ratio 0.81 (0.63 to 1.03), p 0.59 [publication:PMC9508991]
+- EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup | hazard ratio 0.74 (0.58 to 0.92) [publication:PMC9508991]
+- EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup (in patients with) | hazard ratio 0.81 (0.63 to 1.03), p 0.59 [publication:PMC9508991]
 - INFERENCE DAPA-HF (NCT03036124) · cv_death_or_worsening_hf: the interval lies entirely below 1 (dapagliflozin vs placebo): statistically significant.
 - PASSAGE 1 publication:PMC9508991 · Abstract > Results:
 - PASSAGE 2 publication:PMC9508991 · Results > Effects of Dapagliflozin on Markers of Iron Metabo
@@ -175,16 +174,16 @@
 - FACT DELIVER (NCT03619213) · all_cause_death · hazard ratio 0.94 (0.83 to 1.07), p 0.3425 · scope overall · registry · corroborated by –
 - FACT DELIVER (NCT03619213) · cv_death · hazard ratio 0.88 (0.74 to 1.05), p 0.1678 · scope overall · registry · corroborated by –
 - FACT DELIVER (NCT03619213) · cv_death_or_worsening_hf · hazard ratio 0.82 (0.73 to 0.92), p 0.0008 · scope overall · registry · corroborated by –
-- FACT DELIVER (NCT03619213) · total_hhf_and_cv_death · rate ratio 0.68 (0.5 to 0.94) · scope overall · text · corroborated by –
-- FACT DELIVER (NCT03619213) · worsening_hf · hazard ratio 0.84 (0.61 to 1.14) · scope overall · text · corroborated by –
-- CONFLICT unexplained difference (needs review): significance differs (null vs below); values 0.88 vs 0.62 | hazard ratio 0.88 (0.74 to 1.05), p 0.1678 [registry:NCT03619213] vs hazard ratio 0.62 (0.41 to 0.96) [publication:PMC9800271]
-- CONFLICT GENUINE CONTRADICTION: NLI contradiction 0.949 | rate ratio 0.68 (0.5 to 0.94) [publication:PMC9800271] vs rate ratio 0.77 (0.67 to 0.89), p 0.0003 [fda:202293Orig1s026]
+- FACT DELIVER (NCT03619213) · total_hhf_and_cv_death · rate ratio 0.77 (0.67 to 0.89), p 0.0003 · scope overall · text · corroborated by –
+- FACT DELIVER (NCT03619213) · worsening_hf · hazard ratio 0.84 (0.61 to 1.14) · scope subgroup · text · corroborated by –
+- EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup (in participants with hfimpef) | hazard ratio 0.62 (0.41 to 0.96) [publication:PMC9800271]
 - EXPLAINED different population / subgroup / analysis set: scope overall vs subpopulation | hazard ratio 0.83 (0.73 to 0.95), p 0.0085 [registry:NCT03619213]
 - EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup (in participants with hfimpef) | hazard ratio 0.74 (0.56 to 0.97) [publication:PMC9800271]
+- EXPLAINED different population / subgroup / analysis set: scope overall vs subgroup (in participants with hfimpef) | rate ratio 0.68 (0.5 to 0.94) [publication:PMC9800271]
 - INFERENCE DELIVER (NCT03619213) · all_cause_death: the interval includes 1, so no statistically significant difference.
 - INFERENCE DELIVER (NCT03619213) · cv_death: the interval includes 1, so no statistically significant difference.
 - INFERENCE DELIVER (NCT03619213) · cv_death_or_worsening_hf: the interval lies entirely below 1 (Dapa 10 mg vs Placebo): statistically significant.
-- INFERENCE DELIVER (NCT03619213) · total_hhf_and_cv_death: the interval lies entirely below 1 (dapagliflozin vs comparator): statistically significant.
+- INFERENCE DELIVER (NCT03619213) · total_hhf_and_cv_death: the interval lies entirely below 1 (dapagliflozin vs placebo): statistically significant.
 - PASSAGE 1 fda:202293Orig1s026 · 14.4 Heart Failure
 - PASSAGE 2 publication:PMC9800271 · Abstract
 - PASSAGE 3 registry:NCT03619213 · Results: secondary outcome: Subjects Included in the Endpoin
