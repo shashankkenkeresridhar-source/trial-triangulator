@@ -131,8 +131,8 @@ llm:
   models: [Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-3B-Instruct]   # 4G model-size experiment
   temperature: 0.0                  # greedy decoding -> repeatable
   max_new_tokens: 220
-  max_context_passages: 3           # P9, chosen on DEV from the grid passages {1,3,6} x chars {300,600,1200}
-  context_chars: 300
+  max_context_passages: 6           # P9 rerun after P10e, chosen on DEV from the grid passages {1,3,6} x chars {300,600,1200}
+  context_chars: 1200
 
 planner:                            # 4D; both switches exist only for the ablation (scripts.run_experiments decomposition)
   decompose: true                   # one retrieval step per named trial

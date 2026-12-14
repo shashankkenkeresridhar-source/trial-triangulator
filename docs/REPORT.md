@@ -269,6 +269,7 @@ empty); the official numbers in this report are from `03062cb`.
 - **Consequence:** differences of about ±0.01–0.02 between runs are noise, well inside every confidence interval.
   The fix is a deterministic tie-break (sort by score, then chunk id; ordered trial lists). It was not applied, so
   that the reported run matches the submitted code (§9).
+- **After P10e** only the generation experiment was rerun (retrieval, indexing, chunk and decomposition results are identical to `03062cb`). Because the answer-type check changes the prompts of D06/D14, the dev context grid changed, and the selection rule now picks 6 × 1200 instead of 3 × 300 (§6.7). The generation numbers in §6.7 are from this rerun.
 
 ### 6.5 Multi-step retrieval (4D ablation, `results/p9/report_decomposition.md`)
 
@@ -340,26 +341,28 @@ setting M=32, ef=64 keeps more than 99% of the exact results if the corpus grows
 
 ### 6.7 Generation: context length, model size, latency (`results/p9/report_generation.md`)
 
-**Context length:** a 9-setting grid on dev with Qwen2.5-1.5B (passages × characters per source).
-- 3 passages × 300 characters (median prompt 781 tokens) gave the best value accuracy (0.364), answered all open questions and had the fewest unsupported sentences (0.158).
-- Longer contexts did not help: 6 × 600 (1456 tokens) reached 0.273 accuracy with 0.40 unsupported. Earlier runs showed the small models fall back to "the sources do not contain this information" on long prompts.
+**Context length:** a 9-setting grid on dev with Qwen2.5-1.5B (passages × characters per source). Selection rule, fixed in the script before any run: highest value accuracy + share of open questions answered; ties → fewer unsupported sentences, then faster.
+- Official run (after the P10e answer-type change, which changes the prompts for D06/D14): **6 passages × 1200 characters** (median prompt 2015 tokens) was chosen: value accuracy 0.364, all open questions answered, 0.222 unsupported sentences.
+- **The choice is not robust.** 3 × 300 (781 tokens) has the same accuracy and the same answered share, and lost only on the tie-break (0.238 unsupported, about one sentence). In the previous official run (`03062cb`) the same rule picked 3 × 300. With 11 dev value questions, context length has no measurable effect between the top settings; the rule's result is used anyway, because changing it after seeing the result would be a post-hoc choice.
 
-**Model size and generator:**
+**Model size and generator** (test numbers at the chosen 6 × 1200):
 
-| Generator | Params | dev value acc. | test value acc. [95% CI] | test: unsupported sentences (raw) | test abstain rate | tokens/s | median generation s |
-|---|---|---|---|---|---|---|---|
-| Template (no model) | – | 0.455 | **0.610** [0.463, 0.756] | **0.058** | 0.226 | – | ≈ 0 |
-| Qwen2.5-0.5B-Instruct | 0.49 B | 0.091 | 0.073 [0.0, 0.171] | 0.846 | 0.774 | 71.7 | 0.65 |
-| Qwen2.5-1.5B-Instruct | 1.54 B | 0.364 | 0.317 [0.195, 0.463] | 0.321 | 0.189 | 59.2 | 0.88 |
-| Qwen2.5-3B-Instruct | 3.09 B | 0.364 | 0.488 [0.341, 0.659] | 0.312 | 0.472 | 39.4 | 0.88 |
-| **Template → Qwen 1.5B (final)** | – | **0.545** | 0.610 | – | 0.075 | – | – |
+| Generator | Params | dev value acc. | test value acc. [95% CI] | test: unsupported sentences (raw) | test abstain rate | test: abstains when it should | tokens/s | median generation s |
+|---|---|---|---|---|---|---|---|---|
+| Template (no model) | – | 0.455 | 0.610 [0.463, 0.756] | **0.013** | 0.264 | 1/2 | – | ≈ 0 |
+| Qwen2.5-0.5B-Instruct | 0.49 B | 0.182 | 0.171 [0.073, 0.293] | 0.823 | 0.792 | 1/2 | 69.1 | 0.61 |
+| Qwen2.5-1.5B-Instruct | 1.54 B | 0.364 | 0.195 [0.073, 0.317] | 0.570 | 0.377 | 0/2 | 56.0 | 1.04 |
+| Qwen2.5-3B-Instruct | 3.09 B | 0.455 | 0.512 [0.366, 0.683] | 0.239 | 0.283 | 2/2 | 42.5 | 1.31 |
+| **Template → Qwen 1.5B (final)** | – | 0.455 | **0.634** [0.488, 0.780] | 0.100 | 0.132 | 0/2 | – | – |
 
-- **Accuracy grows with model size** (0.07 → 0.32 → 0.49 on test), and throughput falls (72 → 59 → 39 tokens/s on the GPU).
-- **Even the 3B model doesn't reach the template,** and about a third of every model's raw sentences are unsupported. The verifier removes them before anything is shown, so this is the measured case for verification.
-- **The final generator was chosen on dev:** the template answers whenever extracted results exist, and Qwen 1.5B is used only when the template has nothing (questions answered from passages).
-  - On dev this combination was best (value accuracy 0.545, every open question answered, abstain rate 0.067).
-  - On test it keeps the template's 0.61 value accuracy and answers 70% of open questions (template alone: 60%).
-  - **Its cost on test:** it no longer abstains on the two `abstain` items (§7).
+The final row is computed per item from the template and 1.5B rows of `results/p9/generation.json` (template answer if it does not abstain, otherwise the 1.5B answer), exactly as the generator works; the same computation reproduces the previous run's published values.
+
+- **Accuracy grows with model size** (test 0.17 → 0.20 → 0.51), and throughput falls (69 → 56 → 43 tokens/s on the GPU).
+- **No model reaches the template.** The 1.5B model is worse at the long 6 × 1200 context than it was at 3 × 300 in the previous run (test 0.195 vs 0.317); the 3B model is slightly better (0.512 vs 0.488). Between 24% and 82% of the models' raw sentences are unsupported; the verifier removes them before anything is shown, which is the measured case for verification.
+- **The final generator was chosen on dev:** template first, Qwen 1.5B only when the template has nothing.
+  - On dev it ties with the template and the 3B model on value accuracy (0.455) and is the only one that answers every open question (template 0.5, 3B 0.75), so the rule picks it. Template → 3B would give the same dev accuracy but answer only 0.75 of open questions.
+  - On test (reported only): value accuracy 0.634 (template alone 0.61: one more item, T50, correct), 60% of open questions answered (template 60%), abstain rate 0.132.
+  - **Its cost on test:** it no longer abstains on the two `abstain` items (§7), and it answers the count questions the template now declines (T03; D06 on dev) with a wrong value (§7.3).
 - **Latency:**
   - End to end, a median of 0.06 s with the template and about 1 s when the LLM runs, on the GPU.
   - On a laptop CPU the 1.5B model is slower; the app shows the measured time.
@@ -390,6 +393,8 @@ setting M=32, ef=64 keeps more than 99% of the exact results if the corpus grows
    **Partial fix, decided on a DEV query (P10e).** D06 "How many participants were randomised in NCT03036124?" was answered with four hazard ratios, all supported and none relevant. The template now checks the *kind* of answer asked for:
    - A count ("how many …", "number of participants …") or a date ("when did …", "which year …") cannot be an Evidence Frame.
    - So the template states that this kind of answer was not extracted, instead of listing effect estimates; the server configuration then hands the question to the LLM with the passages.
+
+   **Measured effect (official generation run):** the template now abstains on D06, D14, T03, T25 and T37. With the final generator the 1.5B model then answers D06 and T03, with a verified but wrong value; D14, T25 and T37 end in abstention. The partial fix therefore removes irrelevant answers but does not yet produce correct counts; recommendation 2 (§9) is the real fix.
 
    The pattern first also matched "enrolment", which wrongly caught "What LVEF threshold was required for enrolment …" (T34). It was narrowed when the list of affected evaluation queries was printed. That list contains test items, so this is reported here. Affected items: D06, D14, T03, T25, T37. The relevance check for trials, drugs and source types (T51/T52) is still missing.
 4. **Direction errors in wording** are not caught by rules, and NLI is unreliable on registry text (§6.4).
@@ -422,7 +427,7 @@ Every setting was chosen on dev or by a measured trade-off:
 | Dense index | FAISS flat (exact) | §6.6 |
 | Intent | fine-tuned DistilBERT, rule router as fallback | §6.3 |
 | NLI | contradiction engine (≥ 0.80, only when no rule applies); advisory in the verifier | §6.4 |
-| Generator | template, Qwen2.5-1.5B-Instruct when the template has nothing; 3 passages × 300 characters | §6.7 |
+| Generator | template, Qwen2.5-1.5B-Instruct when the template has nothing; 6 passages × 1200 characters (dev rule; 3 × 300 is equivalent within noise) | §6.7 |
 | Demo laptop (macOS) | template only; cached Qwen answers are replayed, no model is loaded | Qwen 1.5B/3B crash the process (segmentation fault) when loading on the demo Mac, so loading is disabled there (`TT_ALLOW_LLM=1` overrides). This is the 4G hardware constraint in practice: the template needs no model and was the most accurate generator on test. |
 | Verifier | citation + numbers + trial names, up to 2 retries with k × 2, abstention | §4F |
 

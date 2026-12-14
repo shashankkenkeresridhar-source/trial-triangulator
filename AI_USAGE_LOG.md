@@ -481,3 +481,10 @@ one retrieval, and one passage was worse.
 ## P10f (2026-12-14): T44 evidence extended after manual verification
 - **By me:** verified T44 on ClinicalTrials.gov (NCT03619213): HR 0.82 (0.73–0.92), p 0.0008, full analysis set, 3131 + 3132; HR 0.83 (0.73–0.95), p 0.0085, LVEF < 60%, 2200 + 2172; Baseline Characteristics total 6263. Marked T44 verified.
 - **By Claude:** added the results lines (chunks 55, 56) and the enrolment line (chunk 45) to T44's evidence, plus a note that 4372 is a sum. Answer text and values unchanged. REPORT §6 verifier bullet and §7.7 updated. The earlier retrieval, generation and verifier numbers were computed with the original evidence list and are not rerun.
+
+## P10g (2026-12-14): generation numbers from the P10e rerun
+- **Run (by me, Data Lab):** `run_experiments generation` and `decomposition` after P10e; no errors in `logs_p10e.txt`. Retrieval, indexing, chunk and decomposition results unchanged from 03062cb.
+- **What changed:** the dev context grid. 6 × 1200 and 3 × 300 tie on value accuracy (0.364) and open questions answered (1.0); the fixed tie-break (fewer unsupported sentences, 0.222 vs 0.238) now picks 6 × 1200, where 03062cb picked 3 × 300. Cause: the P10e answer-type check changes the prompts of D06/D14, plus the run-to-run variance of §6.4b.
+- **Decision:** the pre-specified dev rule is followed (config changed to 6 passages × 1200 chars), not overridden after seeing the result. Generator choice unchanged (template → 1.5B; computed per item from generation.json, the same computation reproduces the 03062cb values 0.545 / 0.61 / 0.075).
+- **By Claude:** REPORT §6.4b, §6.7 table and text, §7.3 measured effect of P10e (template abstains on D06, D14, T03, T25, T37; the 1.5B then answers D06/T03 with a wrong value), §8 config row; CHEAT_SHEET, UNDERSTANDING, DEMO_SCRIPT numbers; configs/default.yaml.
+- **By me:** *[TO FILL IN: numbers in REPORT §6.7 checked against results/p9/report_generation.md]*

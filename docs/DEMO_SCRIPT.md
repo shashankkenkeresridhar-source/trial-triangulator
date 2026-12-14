@@ -51,4 +51,4 @@ Query: **`which trials tested dapagliflozin`**
 
 **If something breaks:** the generator is already `template` (no model needed); switch dense OFF; the evidence sections still work. **Don't select an `hf:` generator on the Mac:** a question without a cached answer falls back to the template anyway.
 
-**If asked about the LLM:** "On the server the final generator is template-first with Qwen 1.5B for open questions (chosen on dev). On this laptop, loading Qwen crashes the process, so the demo uses the template, which was also the most accurate generator on test (0.61 vs 0.49 for 3B). The LLM numbers in the report come from the GPU server."
+**If asked about the LLM:** "On the server the final generator is template-first with Qwen 1.5B for open questions (chosen on dev). On this laptop, loading Qwen crashes the process, so the demo uses the template, which is more accurate on test than any model alone (0.61 vs 0.51 for 3B; template → 1.5B reaches 0.634). The LLM numbers in the report come from the GPU server."

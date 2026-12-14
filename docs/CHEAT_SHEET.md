@@ -109,8 +109,8 @@
 ## 4G
 | Factor | Result | Choice |
 |---|---|---|
-| Model size (test value accuracy) | template 0.61, Qwen 0.5B 0.07, 1.5B 0.32, 3B 0.49; tokens/s 72 / 59 / 39; ~1/3 of LLM sentences unsupported | template first, 1.5B when the template has nothing (dev 0.545) |
-| Context (dev grid) | 3 passages × 300 characters best; longer prompts → the small model abstains more | 3 × 300 |
+| Model size (test value accuracy) | template 0.61, Qwen 0.5B 0.17, 1.5B 0.20, 3B 0.51; tokens/s 69 / 56 / 43; 24–82% of raw LLM sentences unsupported | template first, 1.5B when the template has nothing: dev 0.455 + every open question answered; test 0.634 |
+| Context (dev grid) | rule picks 6 passages × 1200 chars; 3 × 300 ties on accuracy and lost only on the tie-break (was the pick in 03062cb) → not a robust difference | 6 × 1200 |
 | Chunk size (dev) | 256 best or tied for BM25 and dense; 128 loses context, 512 dilutes | 256 |
 | Embedding model | bge-small slightly better than MiniLM (one dev query); no measurable effect inside the router | MiniLM (smallest/fastest); recommend bge-small |
 | Exact vs HNSW | ~1,000 vectors: exact < 0.004 ms; HNSW 70× build time, up to −5.5 % recall | flat |
