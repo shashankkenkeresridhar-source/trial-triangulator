@@ -55,3 +55,20 @@ g = triangulate([base | {"value": 0.68, "ci_low": 0.5, "ci_high": 0.94, "scope":
                  base | {"value": 0.77, "ci_low": 0.67, "ci_high": 0.89, "scope": "overall", "source_type": "fda", "doc_id": "f"}], None)
 assert g[0]["anchors"][0]["value"] == 0.77
 print("all P7d frame checks passed")
+
+# P7e: scope per estimate (DAPA-HF iron paper, PMC9508991), worst-case sensitivity, lower-case fragment
+iron = ("The beneficial effect of dapagliflozin, compared with placebo, on the primary end point (hazard ratio, 0.74 [95% CI, "
+        "0.65-0.85] in the trial overall) was consistent in patients with (hazard ratio, 0.74 [95% CI, 0.58-0.92]) and without "
+        "(hazard ratio, 0.81 [95% CI, 0.63-1.03]) iron deficiency (interaction P =0.59).")
+sc = {(f.value, f.ci_low): f.scope for f in text_frames(iron, T.tag(iron), "d", "publication", DAPA, T)}
+assert sc == {(0.74, 0.65): "overall", (0.74, 0.58): "subgroup", (0.81, 0.63): "subgroup"}, sc
+iron2 = ("The effect of dapagliflozin on the primary outcome was consistent in iron-deficient compared with iron-replete patients "
+         "(hazard ratio, 0.74 [95% CI, 0.58-0.92] versus 0.81 [95% CI, 0.63-1.03]; P -interaction=0.59).")
+assert {f.scope for f in text_frames(iron2, T.tag(iron2), "d", "publication", DAPA, T)} == {"subgroup"}
+wc = ("x A “worst case scenario” analysis that considered patients censored before PACD, including those censored due to "
+      "non-CV death, as having experienced the composite endpoint (HR 0.85, 95% CI 0.74, 0.96; p-value = 0.0103)")
+assert frames(wc)[0.85].scope == "sensitivity", frames(wc)[0.85].scope
+frag = ("The primary composite endpoint of CV death or\n\na HF event (hospitalization for HF or urgent HF visit) was 16.3% versus "
+        "21.2% in dapagliflozin versus placebo group with a HR 0.74 (95% CI 0.65, 0.85), p<0.0001 in favor of dapagliflozin.")
+print("fragment ->", frames(frag)[0.74].outcome_canonical)
+print("all P7e scope checks passed")

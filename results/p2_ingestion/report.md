@@ -1,8 +1,8 @@
 # P2 ingestion report
 
-Run 2026-12-14T10:01:41 · config hash cec2cc99d5 · chunk size 256 / overlap 32 tokens
+Run 2026-12-14T10:09:44 · config hash cec2cc99d5 · chunk size 256 / overlap 32 tokens
 
-This run: 24 documents ingested, 0 unchanged documents skipped (hash check), 40.42 s.
+This run: 24 documents ingested, 0 unchanged documents skipped (hash check), 40.61 s.
 
 ## Corpus by format
 
@@ -110,16 +110,11 @@ Cross-trial twins (same text in records of DIFFERENT trials; detected, but kept 
 
 Five examples (check them against the source):
 
-- (NCT03877237, **reports_effect_on**, six_min_walk) · registry:NCT03877237 · "Outcome measure (primary): Change From Baseline in 6-minute Walk Distance (6MWD) at Week 16 (Larger Distances Represent Better Functional Ca"
-- (NCT01730534, **mentions_drug**, dapagliflozin) · fda:202293Orig1s026 · "Dapagliflozin Effect on Cardiovascular Events (DECLARE, NCT01730534) was an international,
-multicenter, randomized, double-blind, placebo-co"
-- (NCT00528879, **mentions_drug**, dapagliflozin) · fda:202293Orig1s020 · "study to evaluate FARXIGA in combination with
-metformin (NCT00528879)."
-- (NCT04157751, **reports_effect_on**, kccq_tss) · registry:NCT04157751 · "Outcome measure (secondary): Number of Participants With Improvement of at Least 10 Points in KCCQ-TSS After 90 Days of Treatment
-Time frame"
-- (NCT00984867, **mentions_drug**, dapagliflozin) · fda:202293Orig1s020 · "+E$FDQGDWUDQGRPL]DWLRQ
-SDUWLFLSDWHGLQD-week, placebo-controlled study to
-evaluate FARXIGA in combination with sitagliptin (a "
+- (NCT03619213, **reports_effect_on**, all_cause_death) · fda:202293Orig1s026 · "There was no difference in all-cause mortality between arms (HR: 0.94; 95% CI: 0.83, 1.07;"
+- (NCT03877237, **reports_effect_on**, physical_activity) · registry:NCT03877237 · "Outcome measure (secondary): Change From Baseline at the End of the Study in the Total Time Spent in Light to Vigorous Physical Activity, as"
+- (NCT03036124, **has_secondary_outcome**, egfr) · registry:NCT03036124 · "Subjects Included in the Composite Endpoint of ≥50% Sustained Decline in eGFR, ESRD or Renal Death."
+- (empagliflozin, **tested_in**, NCT03057951) · registry:NCT03057951 · "Empagliflozin"
+- (NCT03057977, **mentions_drug**, empagliflozin) · publication:PMC6774309 · "The long-term effects of empagliflozin on cardiovascular death and hospitalisation for HF across the spectrum of patients with HFpEF and HFr"
 
 ## Evidence Frames
 
@@ -137,19 +132,19 @@ evaluate FARXIGA in combination with sitagliptin (a "
 
 Five registry_structured frames:
 
-- NCT03619213 · kccq_tss · win_ratio 1.11 (1.03–1.21) p 0.0086 · pop – · set itt · time Baseline and 8 months or death before 8  · registry:NCT03619213
-- NCT03057951 · egfr · treatment_by_time_interaction 1.363 (0.861–1.865) p <0.0001 · pop – · set safety_set · time At baseline, week 4, 12, 32, 52, 76, 100 · registry:NCT03057951
-- NCT03877224 · kccq_tss · hodges_lehmann_median_diff_vs_placebo 3.16 (0.36–6.01) p 0.07905 · pop – · set itt · time At baseline and at week 16 or death befo · registry:NCT03877224
-- NCT03448406 · Change From Baseline in Clinical Congestion Score at Week 12 · difference_of_adjusted_mean -0.09 (-0.31–0.14) p 0.4440 · pop – · set Only participants in the randomised set  · time At baseline and at Week 12 · registry:NCT03448406
-- NCT03448406 · six_min_walk · median_difference_hl_estimate 3.0 (-4.0–11.0) p 0.3657 · pop – · set Randomised Set: All participants that we · time At baseline and at Week 6 · registry:NCT03448406
+- NCT03057977 · cv_death · hazard_ratio 0.92 (0.75–1.12) p 0.4133 · pop – · set Randomised Set: All randomised patients. · time From randomisation until completion of t · registry:NCT03057977
+- NCT04157751 · nt_probnp · adjusted_geometric_mean_ratio 0.9 (0.82–0.98) p 0.0176 · pop – · set Patients included the randomised set (RS · time From baseline to day 30. · registry:NCT04157751
+- NCT03057977 · cv_death_or_hhf · hazard_ratio 0.75 (0.65–0.86) p <0.0001 · pop – · set Randomised Set: All randomised patients. · time From randomisation until completion of t · registry:NCT03057977
+- NCT03877224 · kccq_pls · hodges_lehmann_median_diff_vs_placebo 3.12 (-0.09–5.37) p 0.23215 · pop – · set itt · time At baseline and at week 16 or death befo · registry:NCT03877224
+- NCT03448419 · nt_probnp · adjusted_geometric_mean_ratio 0.91 (0.81–1.03) p 0.1410 · pop – · set Only participants in the randomised set  · time Within 3 weeks prior to treatment start  · registry:NCT03448419
 
 Five regex_sentence frames:
 
-- NCT03619213 · cv_death · hazard_ratio 0.78 (0.67–0.91) p =0.69 · pop in those with HFimpEF · set – · time – · publication:PMC9800271
-- NCT03057977 · all_cause_death · hazard_ratio 0.92 (0.77–1.1) p – · pop – · set – · time – · publication:PMC8599073
+- NCT03036124 · egfr · hazard_ratio 1.95 (1.53–2.5) p – · pop – · set – · time – · publication:PMC10212584
+- NCT03619213 · total_hhf · relative_risk 0.79 (0.67–0.93) p =0.43 · pop in patients with LVEF consistently over 40% · set – · time – · publication:PMC9800271
+- NCT03036124 · ? · odds_ratio 2.26 (1.57–3.26) p <0.001 · pop – · set – · time – · publication:PMC9508991
 - NCT03619213 · clinical_benefit · win_ratio 1.11 (1.03–1.21) p – · pop – · set – · time – · fda:202293Orig1s026
-- NCT03619213 · clinical_benefit · win_ratio 1.11 (1.03–1.21) p – · pop – · set – · time – · fda:202293Orig1s026
-- ? · all_cause_death · hazard_ratio 0.69 (0.53–0.88) p =0.0035 · pop – · set – · time – · fda:202293Orig1s026
+- NCT03057951 · kccq_css · hazard_ratio 0.82 (0.61–1.08) p – · pop tertiles · set – · time – · publication:PMC8763045
 
 ## Registry primary outcomes → canonical outcome id (CHECK EACH ROW BY EYE)
 
@@ -177,27 +172,27 @@ Requirement 4E compares frames by this id, so a wrong mapping produces a wrong c
 
 | document | status | chunks | seconds | slowest step |
 |---|---|---|---|---|
-| registry:NCT03057977 | ok | 22 | 4.103 | entities |
+| registry:NCT03057977 | ok | 22 | 4.154 | entities |
 | registry:NCT03057951 | ok | 22 | 0.703 | entities |
-| registry:NCT03619213 | ok | 20 | 0.56 | entities |
-| registry:NCT04157751 | ok | 27 | 0.768 | entities |
-| registry:NCT03877224 | ok | 20 | 0.555 | entities |
-| registry:NCT03877237 | ok | 19 | 0.535 | entities |
-| registry:NCT03448406 | ok | 27 | 0.819 | entities |
+| registry:NCT03619213 | ok | 20 | 0.561 | entities |
+| registry:NCT04157751 | ok | 27 | 0.773 | entities |
+| registry:NCT03877224 | ok | 20 | 0.56 | entities |
+| registry:NCT03877237 | ok | 19 | 0.539 | entities |
+| registry:NCT03448406 | ok | 27 | 0.827 | entities |
 | registry:NCT03448419 | ok | 26 | 0.814 | entities |
-| registry:NCT03036124 | ok | 20 | 0.47 | entities |
-| registry:NCT04564742 | ok | 14 | 0.378 | entities |
-| publication:PMC8599073 | ok | 32 | 1.031 | entities |
-| publication:PMC8599078 | ok | 34 | 1.009 | entities |
-| publication:PMC8763045 | ok | 24 | 0.568 | entities |
-| publication:PMC9890225 | ok | 33 | 0.91 | entities |
-| publication:PMC9800271 | ok | 32 | 1.063 | entities |
-| publication:PMC9815819 | ok | 33 | 0.775 | entities |
-| publication:PMC9311476 | ok | 31 | 0.733 | entities |
-| publication:PMC8938265 | ok | 30 | 0.852 | entities |
-| publication:PMC11472896 | ok | 35 | 0.817 | entities |
-| publication:PMC6774309 | ok | 22 | 0.604 | entities |
-| publication:PMC9508991 | ok | 41 | 1.015 | entities |
-| publication:PMC10212584 | ok | 37 | 0.92 | entities |
-| fda:202293Orig1s026 | ok | 275 | 10.169 | entities |
-| fda:202293Orig1s020 | ok | 315 | 9.918 | entities |
+| registry:NCT03036124 | ok | 20 | 0.468 | entities |
+| registry:NCT04564742 | ok | 14 | 0.39 | entities |
+| publication:PMC8599073 | ok | 32 | 1.041 | entities |
+| publication:PMC8599078 | ok | 34 | 1.014 | entities |
+| publication:PMC8763045 | ok | 24 | 0.574 | entities |
+| publication:PMC9890225 | ok | 33 | 0.915 | entities |
+| publication:PMC9800271 | ok | 32 | 1.06 | entities |
+| publication:PMC9815819 | ok | 33 | 0.781 | entities |
+| publication:PMC9311476 | ok | 31 | 0.735 | entities |
+| publication:PMC8938265 | ok | 30 | 0.854 | entities |
+| publication:PMC11472896 | ok | 35 | 0.818 | entities |
+| publication:PMC6774309 | ok | 22 | 0.595 | entities |
+| publication:PMC9508991 | ok | 41 | 1.01 | entities |
+| publication:PMC10212584 | ok | 37 | 0.924 | entities |
+| fda:202293Orig1s026 | ok | 275 | 10.211 | entities |
+| fda:202293Orig1s020 | ok | 315 | 9.97 | entities |

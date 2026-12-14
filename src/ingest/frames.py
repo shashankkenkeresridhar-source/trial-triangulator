@@ -48,7 +48,9 @@ SUBGROUP_RE = re.compile(
     r"|\bLVEF\s*(?:of\s*)?[<>≤≥]|\b(?:Europe|Asia|North America|Latin America)\b|\baccording to\b[^,;()]{0,40}status",
     re.IGNORECASE)
 PRIMARY_RE = re.compile(r"\bprimary (?:composite |efficacy )?(?:end ?-?points?|outcomes?)\b", re.IGNORECASE)
-SENSITIVITY_RE = re.compile(r"sensitivity analys|worst[- ]case|per[- ]protocol analys|on[- ]treatment analys|"
+OVERALL_RE = re.compile(r"\b(?:in the (?:trial|study) overall|overall population|whole (?:trial )?population|full analysis set|all randomi[sz]ed)\b", re.IGNORECASE)
+INTERACTION_RE = re.compile(r"\binteraction\b", re.IGNORECASE)   # a P for interaction = a subgroup comparison
+SENSITIVITY_RE = re.compile(r"sensitivity analys|worst\W{0,3}case|per[- ]protocol analys|on[- ]treatment analys|"
                             r"excluded from the primary (?:composite )?end ?point", re.IGNORECASE)
 PRIMARY_PLACEHOLDER = "primary_endpoint"   # resolved to the trial's registry primary outcome in the pipeline
 TOTAL_EVENTS_RE = re.compile(r"\brecurrent\b|\btotal (?:number of )?(?:\w+ ){0,3}events?\b|first and recurrent", re.IGNORECASE)
@@ -176,6 +178,11 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
             # (HR 0.72 ...)" and "a subgroup analysis of the primary composite endpoint by NYHA class (HR 0.90 ...)":
             # the nearest outcome WORD is "death", but the estimate is for the trial's PRIMARY endpoint.
             seg_before = sent[prev_end:m.start()]
+            if prev_end == 0 and idx > 0 and sent.lstrip()[:1].islower() and tagger:   # P7e: a fragment
+                joined = text[spans[idx - 1][0]:spans[idx - 1][1]] + " " + sent[:m.start()]
+                jc = canonical_outcome(joined, tagger)[0]
+                if jc and (PRIMARY_RE.search(joined) or jc != outcome_canon):
+                    outcome_canon, outcome_text, method = (PRIMARY_PLACEHOLDER if PRIMARY_RE.search(joined) else jc), joined[-200:], "regex_sentence+fragment_join"
             if PRIMARY_RE.search(seg_before) or (not canonical_outcome(seg_before, tagger)[0] if tagger else True) \
                     and PRIMARY_RE.search(sent[:m.start()]):
                 outcome_canon, outcome_text, method = PRIMARY_PLACEHOLDER, PRIMARY_RE.search(sent[:m.start()]).group(0), "regex_sentence+primary_endpoint"
@@ -193,6 +200,23 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
                     (TOTAL_EVENTS_RE.search(sent) and (stat_now == "rate_ratio" or TOTAL_EVENTS_RE.search(sent[prev_end:m.start()]))):
                 outcome_canon = "total_hhf_and_cv_death" if re.search(r"\b(?:CV|cardiovascular) death\b", sent, re.I) else "total_hhf"
                 method += "+total_events_rule"
+            # P7e: scope per ESTIMATE, not per sentence. "primary end point (HR 0.74 [0.65-0.85] in the trial overall) was
+            # consistent in patients with (HR 0.74 [0.58-0.92]) and without (HR 0.81 ...) iron deficiency (interaction P=0.59)"
+            # has one overall and two subgroup estimates; the whole-sentence rule called all three "subgroup".
+            local = sent[prev_end:m.end() + 40]
+            sub = SUBGROUP_RE.search(local)
+            if OVERALL_RE.search(sent[m.start():m.end() + 40]):
+                scope_here, sub = "overall", None
+            elif sub:
+                scope_here = "subgroup"
+            elif INTERACTION_RE.search(sent):
+                scope_here = "subgroup"
+            elif SENSITIVITY_RE.search(sent):
+                scope_here = "sensitivity"
+            elif frames and frames[-1].evidence == sent.strip()[:1000] and frames[-1].scope == "subgroup" and len(sent[prev_end:m.start()]) < 40:
+                scope_here = "subgroup"           # "... in NYHA class III/IV (HR 0.90 ...) compared to NYHA class II (HR 0.63 ...)"
+            else:
+                scope_here = "overall"
             p = P_RE.search(sent[m.end():m.end() + 60])
             t = TIME_RE.search(sent)
             frames.append(Frame(
@@ -205,7 +229,7 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
                 value=val, ci_low=lo, ci_high=hi, p_value=(p.group("op") + p.group("p")) if p else "",
                 evidence=sent.strip()[:1000], method=method,
                 ci_level=_float(m.group("pct")) if m.group("pct") else None,
-                scope="subgroup" if sub else ("sensitivity" if SENSITIVITY_RE.search(sent) else "overall")))
+                scope=scope_here))
             if sub and not frames[-1].population:
                 frames[-1].population = sub.group(0).strip()[:80]
             prev_end = m.end()

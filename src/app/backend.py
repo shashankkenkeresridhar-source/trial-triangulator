@@ -239,7 +239,8 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
     # cross-trial inference (entity differences are comparisons, not contradictions)
     by_outcome: dict[str, list] = defaultdict(list)
     for g in tri:
-        a = next((x for x in g["anchors"] if x.get("method") == "registry_structured"), None)
+        a = next((x for x in g["anchors"] if x.get("method") == "registry_structured"), None) or \
+            next((x for x in g["anchors"] if (x.get("scope") or "overall") == "overall"), None)   # P7e: DELIVER win ratio is text-only
         if a:
             by_outcome[g["outcome"]].append(a)
     from src.triangulate.contradiction import significance
@@ -251,6 +252,17 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
                               + (" → same conclusion in every trial." if same else " → the trials point in different "
                                  "directions or differ in significance (different trials: a comparison, not a contradiction)."))
 
+    # P7e (4E terminology): "DAPA-HF reports 0.74 and 0.75 ... Contradiction?" -> say which result each number is
+    asked_nums = {float(x) for x in re.findall(r"(?<![\d.])[01]\.\d{1,3}(?![\d.])", query)}
+    if len(asked_nums) >= 2:
+        where = defaultdict(set)
+        for g in tri:
+            for a in g["anchors"]:
+                if a.get("value") in asked_nums and (a.get("scope") or "overall") == "overall":
+                    where[a["value"]].add(f"{g['outcome']} ({(a.get('statistic_type') or '').replace('_', ' ')})")
+        if len(where) >= 2 and len({frozenset(v) for v in where.values()}) == len(where):
+            inferences.insert(0, "The numbers in the question are different results, not one result reported twice: " + "; ".join(
+                f"{v:g} = {', '.join(sorted(where[v]))}" for v in sorted(where)) + ". Different endpoints or measures, so not a contradiction.")
     graph_answer = []
     if p["intent"] == "relational" and p["graph_paths"]:
         # relational questions are answered by the graph (which trials / sponsors / populations), with the

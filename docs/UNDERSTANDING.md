@@ -400,6 +400,13 @@ Value tolerance 0.005 (equal at two decimals): 0.82 vs 0.83 is a real difference
 - **Anchor choice without a registry frame:** the first frame was the anchor, so DELIVER's HFimpEF subgroup rate ratio 0.68 became the fact and the overall 0.77 the "explained" one. Now overall scope first, then publication before FDA.
 - **Sponsor questions** (D10): the `sponsored_by` relation existed but the graph produced no path for it → added.
 
+### P7e: third dev check (fixed, dev queries only)
+- **Scope is decided per estimate, not per sentence.** The DAPA-HF iron paper writes "primary end point (HR 0.74 [0.65-0.85] in the trial overall) was consistent in patients with (0.74 [0.58-0.92]) and without (0.81 [...]) iron deficiency". The sentence rule called all three "subgroup" and missed the subgroup wording in the abstract, so the iron-deficient subgroup HR became DAPA-HF's primary-endpoint fact (D14). Now: an explicit "overall" next to the number → overall; subgroup wording before it → subgroup; a P for interaction in the sentence → subgroup; sensitivity wording → sensitivity.
+- **"Worst case scenario"** (curly quotes in the FDA PDF) now counts as a sensitivity analysis: the HR 0.85 was shown as a DAPA-HF CV-death fact (D12).
+- **Sentence fragments** starting lower-case ("a HF event (...) was 16.3% versus 21.2% ... HR 0.74") are read together with the previous sentence for the outcome; it was labelled "worsening HF" instead of the primary composite.
+- **Numbers in the question** (D12 "0.74 and 0.75 ... contradiction?") are matched to the results they belong to, and the answer says they are different endpoints/measures (4E terminology).
+- **Cross-trial inference** also uses overall text results when a trial has no registry result (DELIVER win ratio).
+
 ### Known limits (for the failure analysis)
 - **FDA table rows** ("CV Death 245 (2.9) 249 (2.9) 0.98 (0.82, 1.17)") are not extracted: the label tables mix trials outside the corpus (DECLARE-TIMI 58, DAPA-CKD) with no trial name in the row, so the numbers would be attributed to the wrong trial and create false contradictions. Consequence: DAPA-HF's CV-death HR 0.82, which exists only in an FDA table, is retrieved as a passage but not as a frame.
 - **Unstated analysis differences:** EMPEROR-Preserved registry 0.79 vs the SBP paper's 0.80 (its own model, 5,793 patients) comes out as "unexplained difference", because the paper's sentence doesn't state a different population. The evaluation set expects "scope" (T45). I left this as a failure instead of adding a rule for this one case.

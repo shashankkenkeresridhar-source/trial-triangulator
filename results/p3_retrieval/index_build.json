@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-14T10:02:02",
+  "run": "2026-12-14T10:09:55",
   "config_hash": "cec2cc99d5",
   "searchable_chunks": 1051,
   "new_chunks_this_run": 1051,
@@ -7,20 +7,20 @@
     "sentence-transformers/all-MiniLM-L6-v2": {
       "device": "cuda",
       "dim": 384,
-      "load_seconds": 8.59,
+      "load_seconds": 7.99,
       "added": 1051,
-      "encode_seconds": 0.811,
-      "chunks_per_second": 1295.9,
-      "rss_mb_increase": 1559.5
+      "encode_seconds": 0.816,
+      "chunks_per_second": 1288.0,
+      "rss_mb_increase": 1558.5
     },
     "BAAI/bge-small-en-v1.5": {
       "device": "cuda",
       "dim": 384,
       "load_seconds": 0.59,
       "added": 1051,
-      "encode_seconds": 1.661,
-      "chunks_per_second": 632.8,
-      "rss_mb_increase": 40.0
+      "encode_seconds": 1.672,
+      "chunks_per_second": 628.6,
+      "rss_mb_increase": 39.9
     },
     "NeuML/pubmedbert-base-embeddings": {
       "device": "cuda",
@@ -29,7 +29,7 @@
       "added": 1051,
       "encode_seconds": 2.851,
       "chunks_per_second": 368.6,
-      "rss_mb_increase": 14.8
+      "rss_mb_increase": 15.9
     }
   },
   "bm25": {

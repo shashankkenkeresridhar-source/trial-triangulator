@@ -356,3 +356,13 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What the review found** (checked against the source sentences in the database): DAPA-HF "CV death" facts HR 0.72 / 0.90 / 0.63 were really a sensitivity analysis and an NYHA subgroup of the *primary composite*; EMPULSE NT-proBNP still missing (registry title spelled "NTproBNP"); stroke / serious-adverse-event questions showed unrelated outcomes; no missing-result line for "compare X and Y on Z"; a subgroup result anchored over the overall one; no graph path for sponsors.
 **Fix (AI-written)**: primary-endpoint placeholder resolved from the registry (only if unique), `sensitivity` scope, vocabulary additions, no fall-back to unrelated outcomes, missing check for asked outcomes, anchor ordering, sponsor paths, passages in the check output. Regression test `tests/test_p7d_frames.py` uses the real sentences. Decided on dev queries only.
 **By me:** *[TO FILL IN]*
+
+---
+
+## P7e: Fixes from the third dev check (2026-12-14, 11:15)
+
+**What I sent**: `dev_check.md` after P7d (commit 9b11660).
+**What worked**: D05 now reports DAPA-HF has no CV-death result; D07 NT-proBNP 0.90 (0.82–0.98); D10 lists the 5 AstraZeneca trials from the graph; D13 reports stroke as missing; the 0.72 sensitivity analysis is explained as scope.
+**What the review found** (checked against the stored sentences): DAPA-HF "CV death HR 0.85" is a worst-case sensitivity analysis; D14 shows the iron-deficient subgroup HR as the overall primary-endpoint fact (scope decided per sentence); a sentence fragment labelled the primary composite as worsening HF; D12 never says which result each asked number is.
+**Fix (AI-written)**: scope per estimate (overall marker, subgroup wording, P for interaction, sensitivity), fragment joining, number-to-result note, cross-trial inference with text anchors. Regression tests on the real sentences. Dev queries only.
+**By me:** *[TO FILL IN]*
