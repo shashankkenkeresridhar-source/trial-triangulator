@@ -52,6 +52,17 @@ def close(a, b) -> bool:
     return a is not None and b is not None and abs(a - b) <= TOL
 
 
+def trial_of_label(label: str, root: Path = REPO) -> str | None:
+    """If a value's label names a trial ('DAPA-HF', 'EMPERIAL-Reduced'), return its NCT id, so the value is only
+    compared with THAT trial's record (D05 fix: DAPA-HF's 0.82 from the FDA review was compared with DELIVER's 0.82)."""
+    import yaml
+    trials = yaml.safe_load((root / "configs" / "domain_terms.yaml").read_text(encoding="utf-8"))["trials"]
+    lab = re.sub(r"[^a-z0-9]", "", label.lower())
+    hits = [nct for nct, syns in trials.items() for s in syns if re.sub(r"[^a-z0-9]", "", s.lower()) and
+            re.sub(r"[^a-z0-9]", "", s.lower()) == lab]
+    return hits[0] if hits else None
+
+
 def check_item(item: dict, root: Path = REPO) -> list[tuple[str, str, str]]:
     ncts = sorted({e["doc_id"].split(":")[1] for e in item.get("evidence", []) if e["doc_id"].startswith("registry:")})
     out = []
@@ -60,7 +71,11 @@ def check_item(item: dict, root: Path = REPO) -> list[tuple[str, str, str]]:
     regs = {n: registry_numbers(n, root) for n in ncts}
     for v in item.get("reference_values", []):
         status, where = "NOT_IN_REGISTRY", ""
-        for nct, reg in regs.items():
+        own = trial_of_label(v["label"], root)
+        targets = {own: regs[own]} if own in regs else ({} if own else regs)
+        if own and own not in regs:
+            where = f"value belongs to {own}, whose registry record is not cited (from publication/FDA)"
+        for nct, reg in targets.items():
             if reg is None:
                 status, where = "NO_RAW_FILE", nct
                 continue

@@ -49,7 +49,7 @@
 | D02 | DELIVER | MATCH | NCT03619213: Subjects Included in the Composite Endpoint of CV Death, Hospitalizati |
 | D04 | EMPERIAL-Preserved | MATCH | NCT03448406: Change From Baseline to Week 12 in Exercise Capacity as Measured by th |
 | D04 | EMPERIAL-Reduced | MATCH | NCT03448419: Change From Baseline to Week 12 in Exercise Capacity as Measured by th |
-| D05 | DAPA-HF | MISMATCH | NCT03619213: value found, CI differs (0.73..0.92) |
+| D05 | DAPA-HF | NOT_IN_REGISTRY | value belongs to NCT03036124, whose registry record is not cited (from publication/FDA) |
 | D05 | DELIVER | MATCH | NCT03619213: Subjects Included in the Endpoint of Cardiovascular Death |
 | D06 | enrolled | MATCH | NCT03036124 enrolment |
 | D07 | GMR | MATCH | NCT04157751: Change From Baseline in Log-transformed N-Terminal Pro-Brain Natriuret |
@@ -58,7 +58,7 @@
 | D12 | primary | MATCH | NCT03036124: Subjects Included in the Composite Endpoint of CV Death, Hospitalizati |
 | D12 | CV death or HHF | MATCH | NCT03036124: Subjects Included in the Composite Endpoint of CV Death or Hospitaliza |
 
-Totals: {'MATCH': 51, 'NOT_IN_REGISTRY': 3, 'MISMATCH': 1}
+Totals: {'MATCH': 51, 'NOT_IN_REGISTRY': 4}
 
 MATCH = registry agrees. NOT_IN_REGISTRY = the value comes from a publication/FDA review, or is derived (e.g. a sum): check by hand.
 MISMATCH = fix the item. NO_RAW_FILE = data/raw/registry is missing (fresh clone: run scripts.fetch_corpus).
