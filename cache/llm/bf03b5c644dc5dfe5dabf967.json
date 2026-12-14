@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, dapagliflozin continues to show efficacy in patients with ejection fractions above 40%, even after recovery. The results indicate that patients with HFimpEF who have recovered their ejection fraction also benefit from dapagliflozin, demonstrating its potential to reduce the risk of cardiovascular death, hospitalization for HF, or an urgent HF visit in this previously underrepresented group.",
+ "latency_s": 1.17,
+ "prompt_tokens": 2338,
+ "output_tokens": 82,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:37"
+}

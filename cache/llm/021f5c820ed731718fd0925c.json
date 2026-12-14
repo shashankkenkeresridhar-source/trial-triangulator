@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The EMPULSE registry record reports a stratified win ratio of 1.36 (1.09 to 1.68) with a p-value of 0.0054 for the primary endpoint of clinical benefit, while the EMPULSE paper reports a composite of death from any cause, number of heart failure events, and time to first heart failure event as the primary outcome. Both documents refer to the same study but present different ways to measure the primary result. [S1]",
+ "latency_s": 2.334,
+ "prompt_tokens": 1387,
+ "output_tokens": 103,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:58"
+}

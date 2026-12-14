@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The DAPA-HF trial evaluated a single dose of 10 mg of dapagliflozin.",
+ "latency_s": 0.471,
+ "prompt_tokens": 2094,
+ "output_tokens": 24,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:53"
+}

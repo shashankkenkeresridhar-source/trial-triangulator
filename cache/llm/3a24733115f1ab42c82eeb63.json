@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trial mentioned in S5 used the six-minute walk distance as a primary outcome. [S5]",
+ "latency_s": 0.436,
+ "prompt_tokens": 1805,
+ "output_tokens": 22,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:19"
+}

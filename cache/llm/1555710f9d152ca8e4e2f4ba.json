@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The main finding of the published DAPA-MI trial paper was that dapagliflozin reduced the risk of hospitalization for heart failure (HHF) compared to placebo, with a hazard ratio of 0.80 (95% CI 0.70 to 0.91; p<0.001) [S1].",
+ "latency_s": 1.334,
+ "prompt_tokens": 1224,
+ "output_tokens": 77,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:24"
+}

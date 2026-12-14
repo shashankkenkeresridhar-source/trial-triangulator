@@ -66,9 +66,11 @@ with st.sidebar:
                         help="cross-encoder/nli-deberta-v3-small; only used when two text-extracted results differ and no rule explains why")
     st.caption(f"Embedding model: `{config['retrieval']['dense']['embedding_model']}`")
     st.divider()
-    gen_opts = list(dict.fromkeys([config["llm"].get("generator", "template"), "template"] + [f"hf:{m}" for m in config["llm"].get("models", [])]))
-    generator = st.selectbox("Answer generator", gen_opts, index=gen_opts.index(config["llm"].get("generator", "template"))
-                             if config["llm"].get("generator", "template") in gen_opts else 0,
+    from src.llm.generate import default_generator   # noqa: E402
+    _default = default_generator(config)
+    gen_opts = list(dict.fromkeys([_default, config["llm"].get("generator", "template"), "template"]
+                                  + [f"hf:{m}" for m in config["llm"].get("models", [])]))
+    generator = st.selectbox("Answer generator", gen_opts, index=0,
                              help="auto = template first, local Qwen only when the template has nothing (chosen on dev, P9). template = "
                                   "deterministic baseline. hf:… = small local instruction model (no API key; first use downloads "
                                   "it). Every answer is verified claim by claim.")

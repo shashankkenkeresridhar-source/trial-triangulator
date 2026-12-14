@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DAPA-HF, the hazard ratio for the primary endpoint was 0.74 (95% CI 0.65 to 0.85), p <0.0001. In EMPEROR-Reduced, the hazard ratio was 0.75 (95% CI 0.65 to 0.86), p <0.0001. Both studies found similar hazard ratios, indicating comparable effectiveness of empagliflozin in reducing the primary endpoint of cardiovascular death or heart failure hospitalization. However, the specific values differ slightly, with DAPA-HF showing a slightly higher hazard ratio compared to EMPEROR-Reduced.",
+ "latency_s": 2.614,
+ "prompt_tokens": 3247,
+ "output_tokens": 148,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:41"
+}

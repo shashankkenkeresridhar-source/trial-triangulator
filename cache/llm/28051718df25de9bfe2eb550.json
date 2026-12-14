@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The empagliflozin trial that enrolled patients hospitalised for acute heart failure was EMPULSE (NCT04157751).",
+ "latency_s": 0.595,
+ "prompt_tokens": 1323,
+ "output_tokens": 33,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:28"
+}

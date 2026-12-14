@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The KCCQ total symptom score at week 12 in EMPERIAL-Preserved showed a median difference of -2.08 (-6.25 to 20.83), with a p-value of 0.2783 [S1].",
+ "latency_s": 1.036,
+ "prompt_tokens": 1928,
+ "output_tokens": 58,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:10"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials analyzed their primary endpoint with a win ratio:\n\n[NCT03619213](S1)[S2][S3]\n\n[NCT04157751](S2)\n\n[NCT04564742](S3)",
+ "latency_s": 0.866,
+ "prompt_tokens": 2614,
+ "output_tokens": 60,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:50"
+}

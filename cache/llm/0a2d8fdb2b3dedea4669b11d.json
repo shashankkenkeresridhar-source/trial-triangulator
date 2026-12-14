@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The results show DAPGLOFZED vs PLACEBO: 3.2 (-6.5 to 13) | PLACEBO: 1.6 (-5.9 to 9)",
+ "latency_s": 0.635,
+ "prompt_tokens": 2163,
+ "output_tokens": 44,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:11"
+}

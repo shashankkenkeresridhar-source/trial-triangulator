@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The primary composite outcome of HF hospitalization or cardiovascular death occurred in 823 (22%) of 3730 patients: 361 in the empagliflozin group and 462 in the placebo group [hazard ratio (HR) 0.75, 95% confidence interval (CI) 0.65-0.86; P < 0.001].",
+ "latency_s": 1.339,
+ "prompt_tokens": 2513,
+ "output_tokens": 94,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:06"
+}

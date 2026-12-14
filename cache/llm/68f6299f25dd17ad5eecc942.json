@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "dapagliflozin was tested in NCT03036124, NCT03619213, NCT03877224, NCT03877237, and NCT04564742 [S7].",
+ "latency_s": 1.644,
+ "prompt_tokens": 2409,
+ "output_tokens": 69,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:36"
+}

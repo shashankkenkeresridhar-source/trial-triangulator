@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The change in KCCQ total symptom score at 8 months in DELIVER was 8.3 points, falling below the range deemed clinically meaningful and unknown statistical significance [S1].",
+ "latency_s": 0.561,
+ "prompt_tokens": 1802,
+ "output_tokens": 39,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:38"
+}

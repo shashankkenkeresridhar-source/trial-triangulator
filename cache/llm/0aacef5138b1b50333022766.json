@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In EMPERIAL-Reduced, the median difference in six-minute walk distance from baseline to week 6 was 0 meters (95% CI -9 to 9) [S2]. This result was not statistically significant (p=0.9830) [S2].",
+ "latency_s": 1.459,
+ "prompt_tokens": 1751,
+ "output_tokens": 62,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:58"
+}

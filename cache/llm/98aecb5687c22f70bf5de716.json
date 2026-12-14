@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The FDA reviewed the EMPEROR-Reduced trial and approved the HFrEF indication as NDA 204629 SUPPL-26 (Efficacy-New Indication, 08/18/2021). However, there is no review document available in the corpus for this approval. [S1]",
+ "latency_s": 1.282,
+ "prompt_tokens": 1460,
+ "output_tokens": 73,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:27"
+}

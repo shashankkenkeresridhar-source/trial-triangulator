@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The DAPA-HF trial evaluated a single dose of 10 mg of dapagliflozin as this dose has been demonstrated to be safe and effective for glycemic control and prevention of heart failure hospitalization in patients with T2DM. [S4]",
+ "latency_s": 1.359,
+ "prompt_tokens": 2094,
+ "output_tokens": 56,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:48"
+}

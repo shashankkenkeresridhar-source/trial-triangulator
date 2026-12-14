@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "Of the 4744 patients randomized in DAPA-HF, 1314 had ferritin and transferrin saturation measurements available at baseline, and 43.7% of these participants (1314 * 0.437) were iron deficient. Therefore, 576 patients were iron deficient in DAPA-HF. [S2]",
+ "latency_s": 1.88,
+ "prompt_tokens": 2031,
+ "output_tokens": 81,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:57"
+}

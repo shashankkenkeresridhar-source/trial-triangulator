@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The hazard ratio reported for the primary composite outcome in EMPEROR-Reduced (NCT03057977) was 0.75 (95% CI 0.65 to 0.86), p <0.0001 [S2].",
+ "latency_s": 1.141,
+ "prompt_tokens": 2236,
+ "output_tokens": 64,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:38"
+}

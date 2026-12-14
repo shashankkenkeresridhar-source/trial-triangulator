@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "In regions with high prevalence of hypertension, where patients with HFpEF are more common, empagliflozin seemed to help most in HFrEF.",
+ "latency_s": 0.495,
+ "prompt_tokens": 1970,
+ "output_tokens": 34,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:34"
+}

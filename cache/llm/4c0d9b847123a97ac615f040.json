@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The LVEF threshold for enrolment in EMPEROR-Reduced was 40% or less.",
+ "latency_s": 0.367,
+ "prompt_tokens": 2987,
+ "output_tokens": 24,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:00"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In DELIVER, the change in KCCQ total symptom score (TSS) from baseline at 8 months was 8.3 points in the dapagliflozin group and 5.2 points in the placebo group [S4].",
+ "latency_s": 1.273,
+ "prompt_tokens": 1802,
+ "output_tokens": 53,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:56"
+}

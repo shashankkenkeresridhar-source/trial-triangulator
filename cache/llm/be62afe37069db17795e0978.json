@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, empagliflozin reduced cardiovascular death in EMPEROR-Reduced trial. The hazard ratio for cardiovascular death was 0.92 (95% CI 0.75 to 1.12), indicating a significant reduction compared to placebo.",
+ "latency_s": 0.838,
+ "prompt_tokens": 2522,
+ "output_tokens": 58,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:04"
+}

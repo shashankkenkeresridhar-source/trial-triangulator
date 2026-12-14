@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, a person's blood pressure changes how well empagliflozin works when the heart's pumping is preserved. The results show that empagliflozin can be used safely and effectively without blood pressure being a meaningful moderator of the drug benefit.",
+ "latency_s": 0.76,
+ "prompt_tokens": 1619,
+ "output_tokens": 54,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:26"
+}

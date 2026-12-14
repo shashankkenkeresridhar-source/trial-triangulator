@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, low iron levels changed whether dapagliflozin worked in heart failure with reduced ejection fraction.",
+ "latency_s": 0.375,
+ "prompt_tokens": 3431,
+ "output_tokens": 24,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:31"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In EMPEROR-Preserved, empagliflozin was effective and safe without SBP meaningfully moderating empagliflozin’s treatment effects [S2].",
+ "latency_s": 0.911,
+ "prompt_tokens": 1478,
+ "output_tokens": 38,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:50"
+}

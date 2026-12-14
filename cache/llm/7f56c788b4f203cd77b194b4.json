@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In EMPEROR-Preserved (NCT03057951), the hazard ratio for cardiovascular death was 0.91 (95% CI 0.76 to 1.09; p=0.2951), which does not reach statistical significance [S1]. For EMPEROR-Reduced (NCT03057977), the hazard ratio for cardiovascular death was 0.92 (95% CI 0.75 to 1.12; p=0.4133), also not reaching statistical significance [S2].",
+ "latency_s": 3.068,
+ "prompt_tokens": 2835,
+ "output_tokens": 133,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:32"
+}

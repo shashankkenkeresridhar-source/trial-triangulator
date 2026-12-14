@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The KCCQ total symptom score difference at week 16 in DETERMINE-Preserved was 1.6 (95% CI -5.9 to 9.0) [S6].",
+ "latency_s": 0.645,
+ "prompt_tokens": 2053,
+ "output_tokens": 45,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:45"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In this study, a subset of participants received wearable activity monitors to wear at home for 3 periods of 7 days. Data collection from the wearable device was challenging and a substantial amount of data was missing. This limits the use of the data based on the wearable activity monitors to investigate the potential impact of study drug on the amount, duration, and intensity of physical activity. [S2][S3]",
+ "latency_s": 1.888,
+ "prompt_tokens": 1389,
+ "output_tokens": 83,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:54"
+}

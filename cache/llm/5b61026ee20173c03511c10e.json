@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The records suggest that DELIVER enrolled approximately 11000 patients, but the actual number of participants is reported as being \"far fewer\" than stated in the records.",
+ "latency_s": 0.535,
+ "prompt_tokens": 2380,
+ "output_tokens": 37,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:26"
+}

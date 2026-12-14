@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The primary outcome in DETERMINE-Reduced at week 16 showed a median difference of 4.23 (0.96 to 8.22) between Dapa 10mg and Placebo, indicating a significant reduction in KCCQ total symptom scores compared to placebo (p=0.02164) [S1].",
+ "latency_s": 1.121,
+ "prompt_tokens": 1905,
+ "output_tokens": 79,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:19"
+}

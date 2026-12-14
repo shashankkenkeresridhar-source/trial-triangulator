@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, patients' blood pressure changes how well empagliflozin works when the heart's pumping is preserved. A hazard ratio of 0.92 (0.75 to 1.12) indicates that empagliflozin was effective and safe without BP significantly moderating its treatment effects.",
+ "latency_s": 0.941,
+ "prompt_tokens": 1478,
+ "output_tokens": 67,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:26"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The KCCQ total symptom score at week 12 in EMPERIAL-Preserved was 4.17 (-3.13 to 16.67) [S2][S3].",
+ "latency_s": 0.645,
+ "prompt_tokens": 1928,
+ "output_tokens": 45,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:39"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The trials EMPERIAL-Preserved and EMPERIAL-Reduced first posted results on ClinicalTrials.gov before 2021, as they were registered on ClinicalTrials.gov with numbers NCT03448406 and NCT03448419 respectively, which are prior to 2021 [S1].",
+ "latency_s": 1.797,
+ "prompt_tokens": 1960,
+ "output_tokens": 77,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:01"
+}

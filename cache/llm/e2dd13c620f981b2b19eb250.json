@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The c-statistic achieved by the EMPEROR-Reduced primary outcome risk score was 0.688, with a 95% confidence interval of 0.658-0.716. This indicates good discrimination ability for predicting all-cause mortality.",
+ "latency_s": 1.089,
+ "prompt_tokens": 2499,
+ "output_tokens": 60,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:55"
+}

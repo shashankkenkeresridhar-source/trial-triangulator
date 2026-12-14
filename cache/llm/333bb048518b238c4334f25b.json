@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPEROR-Reduced, chronic dialysis, renal transplant, or sustained reduction in estimated glomerular filtration rate (eGFR) was reported as the composite renal endpoint. [S2]",
+ "latency_s": 0.785,
+ "prompt_tokens": 1860,
+ "output_tokens": 43,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:47"
+}

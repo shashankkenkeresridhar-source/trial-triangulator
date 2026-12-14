@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "No, the record does not contradict itself. DELIVER planned about 11000 patients but enrolled far fewer, indicating that the actual sample size was smaller than initially anticipated. [S2]",
+ "latency_s": 0.767,
+ "prompt_tokens": 2008,
+ "output_tokens": 42,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:21"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials that reached primary completion in 2020 are:\n\n[DAPA-HF](NCT03036124)\n[DELIVER Study](https://clinicaltrials.gov/ct2/show/NCT03036124)\n\nBoth trials completed their primary endpoints in 2020.",
+ "latency_s": 0.987,
+ "prompt_tokens": 1759,
+ "output_tokens": 70,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:21"
+}

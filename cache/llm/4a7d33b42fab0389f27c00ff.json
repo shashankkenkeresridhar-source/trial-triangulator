@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In EMPERIAL-Reduced, the median difference in six-minute walk distance from baseline to week 6 was estimated to be 0 meters (with a range of -9 to 9 meters), and there was no significant statistical difference (p = 0.9830) between the placebo group and the 10 mg Empagliflozin group using the Wilcoxon rank test, which approximates the normal distribution. This suggests that the change in six-minute walk distance over the 6-week period was similar across both groups. [S2]",
+ "latency_s": 2.047,
+ "prompt_tokens": 1751,
+ "output_tokens": 118,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:09"
+}

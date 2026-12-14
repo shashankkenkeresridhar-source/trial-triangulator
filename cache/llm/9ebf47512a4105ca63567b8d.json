@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "Across both EMPERIAL trials, empagliflozin did not show a statistically significant improvement in the KCCQ total symptom score at week 12, as the median difference (HL-estimate) was 2.08 (95% CI -2.08 to 6.25) in EMPERIAL-Preserved and 3.13 (95% CI 0.00 to 7.29) in EMPERIAL-Reduced, with p-values of 0.2783 and 0.0893 respectively [S1][S2].",
+ "latency_s": 2.945,
+ "prompt_tokens": 1560,
+ "output_tokens": 131,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:47"
+}

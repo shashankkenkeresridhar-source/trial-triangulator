@@ -386,6 +386,12 @@ setting M=32, ef=64 keeps more than 99% of the exact results if the corpus grows
    - the final generator (template → Qwen 1.5B) also answered T52 instead of abstaining (per-item output in `results/p9/generation.json`).
 
    Every sentence was correctly cited, so the verifier accepted them. A relevance check is missing: are the question's trial, drug and source type present in the evidence? It was not added after seeing these test items, to avoid tuning on test.
+
+   **Partial fix, decided on a DEV query (P10e).** D06 "How many participants were randomised in NCT03036124?" was answered with four hazard ratios, all supported and none relevant. The template now checks the *kind* of answer asked for:
+   - A count ("how many …", "number of participants …") or a date ("when did …", "which year …") cannot be an Evidence Frame.
+   - So the template states that this kind of answer was not extracted, instead of listing effect estimates; the server configuration then hands the question to the LLM with the passages.
+
+   The pattern first also matched "enrolment", which wrongly caught "What LVEF threshold was required for enrolment …" (T34). It was narrowed when the list of affected evaluation queries was printed. That list contains test items, so this is reported here. Affected items: D06, D14, T03, T25, T37. The relevance check for trials, drugs and source types (T51/T52) is still missing.
 4. **Direction errors in wording** are not caught by rules, and NLI is unreliable on registry text (§6.4).
 5. **Text-frame extraction** was the main source of wrong facts during development (all on dev queries, fixed before the test run):
    - a total-events rate ratio read as cardiovascular death;
@@ -417,6 +423,7 @@ Every setting was chosen on dev or by a measured trade-off:
 | Intent | fine-tuned DistilBERT, rule router as fallback | §6.3 |
 | NLI | contradiction engine (≥ 0.80, only when no rule applies); advisory in the verifier | §6.4 |
 | Generator | template, Qwen2.5-1.5B-Instruct when the template has nothing; 3 passages × 300 characters | §6.7 |
+| Demo laptop (macOS) | template only; cached Qwen answers are replayed, no model is loaded | Qwen 1.5B/3B crash the process (segmentation fault) when loading on the demo Mac, so loading is disabled there (`TT_ALLOW_LLM=1` overrides). This is the 4G hardware constraint in practice: the template needs no model and was the most accurate generator on test. |
 | Verifier | citation + numbers + trial names, up to 2 retries with k × 2, abstention | §4F |
 
 Hardware footprint:
@@ -427,8 +434,8 @@ Hardware footprint:
 
 ## 9. Recommendations
 
-1. **Add a relevance check to the verifier.** Before answering, the question's named trial, drug and source type must occur in the evidence. Otherwise abstain or answer partially (§7.3).
-2. **Add a structured route for aggregate questions** (counts, earliest/latest dates, largest trial) over registry metadata (§7.1).
+1. **Complete the relevance check.** The answer-type part (counts, dates) exists (§7.3). The trial, drug and source-type part does not: before answering, the question's named trial, drug and source type must occur in the evidence; otherwise abstain or answer partially.
+2. **Add a structured route for counts, dates and aggregates** (enrolment, earliest/latest dates, largest trial) over the registry metadata. The answer-type check currently abstains on these questions (§7.1, §7.3).
 3. **Improve semantic questions:**
    - switch the dense model to bge-small;
    - re-tune the semantic router weights on dev;

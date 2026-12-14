@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The registry entry for NCT03036124 does not provide specific details on the number of participants randomized. However, based on the results provided, there were 2373 participants included in the endpoint analyses for all-cause mortality, which suggests that approximately 2373 participants were randomized into the study. [S1]",
+ "latency_s": 1.279,
+ "prompt_tokens": 1502,
+ "output_tokens": 74,
+ "device": "cuda",
+ "created": "2026-12-14T14:22:56"
+}

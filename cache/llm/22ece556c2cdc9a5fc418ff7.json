@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The FDA review of EMPEROR-Preserved indicates that the treatment effect in the study is similar to those observed in other large-scale double-blind trials of drug therapies, particularly in patients with HFpEF. Additionally, the findings regarding changes in KCCQ scores are consistent with favorable changes in New York Heart Association functional class that were previously reported in the trial. [S1]",
+ "latency_s": 1.336,
+ "prompt_tokens": 1096,
+ "output_tokens": 77,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:29"
+}

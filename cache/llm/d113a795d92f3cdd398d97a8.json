@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The hazard ratio for EMPEROR-Reduced was 0.69 (0.59 to 0.81), while for EMPEROR-Preserved it was 0.71 (0.6 to 0.83). This suggests EMPEROR-Preserved had a lower hazard ratio compared to EMPEROR-Reduced.",
+ "latency_s": 1.08,
+ "prompt_tokens": 3057,
+ "output_tokens": 75,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:23"
+}

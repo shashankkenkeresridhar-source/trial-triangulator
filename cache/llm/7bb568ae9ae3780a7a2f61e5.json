@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The study found that higher baseline endothelin-1 (ET-1) concentration was independently associated with worse clinical outcomes and more rapid decline in kidney function in patients with HFrEF [S2]. However, the relationship between ET-1 levels and serial changes in kidney function in HF has not been reported in this specific study [S5]. Despite this, the results suggest that ET-1 levels are detrimental to patients with HFrEF, indicating that higher ET-1 levels may be indicative of poorer prognosis in this patient population [S2][S5].",
+ "latency_s": 2.533,
+ "prompt_tokens": 1344,
+ "output_tokens": 114,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:46"
+}

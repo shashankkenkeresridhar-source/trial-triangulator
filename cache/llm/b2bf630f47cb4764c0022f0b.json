@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The total number of patients randomised across the two EMPEROR trials cannot be determined from the provided sources. The sources do not contain this information. [S1]",
+ "latency_s": 0.892,
+ "prompt_tokens": 2050,
+ "output_tokens": 35,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:33"
+}

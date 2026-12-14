@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trials that first posted results on ClinicalTrials.gov before 2021 were EMPERIAL-Preserved and EMPERIAL-Reduced [S1].",
+ "latency_s": 0.65,
+ "prompt_tokens": 1960,
+ "output_tokens": 35,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:11"
+}

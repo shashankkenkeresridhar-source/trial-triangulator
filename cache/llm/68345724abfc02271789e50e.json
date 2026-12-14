@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Across both EMPERIAL trials, empagliflozin improved the KCCQ total symptom score at week 12 in both trials. In EMPERIAL-Preserved, the improvement was statistically significant (p=0.001), while in EMPERIAL-Reduced, the improvement was not statistically significant (p=0.0893) [S1].",
+ "latency_s": 1.149,
+ "prompt_tokens": 1560,
+ "output_tokens": 81,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:14"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "In HFrEF, empagliflozin seemed to help most in countries with lower rates of hypertension, where patients often present with a history of hypertension.",
+ "latency_s": 0.485,
+ "prompt_tokens": 1659,
+ "output_tokens": 34,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:33"
+}

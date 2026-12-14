@@ -34,3 +34,13 @@ q = v.check_claim("Yes, the drug helped people whose heart still pumped normally
 assert q.kind == "qualitative" and not q.supported
 assert v.check_claim("Dapagliflozin reduced the risk in this trial population overall [S1].", S).supported
 print("all P8c verifier checks passed")
+# P10e: count/date questions are not answered with effect estimates
+from src.llm.generate import answer_type, template_answer
+assert answer_type("How many participants were randomised in NCT03036124?") == "count"
+assert answer_type("When did DELIVER complete?") == "date"
+assert answer_type("What LVEF threshold was required for enrolment in EMPEROR-Reduced?") is None
+assert answer_type("EMPULSE NT-proBNP change at day 30") is None
+inv = {"query": "How many participants were randomised in NCT03036124?", "missing": ["No extracted participant or event count for DAPA-HF."],
+       "facts": [{"_sid": "S1", "trial": "DAPA-HF", "outcome id": "egfr", "estimate": "hazard ratio 0.71", "scope": "overall"}]}
+assert "hazard ratio" not in template_answer(inv, []) and template_answer(inv, []).startswith("The sources do not contain")
+print("all P10e answer-type checks passed")

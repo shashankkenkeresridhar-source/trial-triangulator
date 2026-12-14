@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In EMPEROR-Preserved, the effect on first and recurrent adjudicated heart failure hospitalisations was a reduction with 10 mg of empagliflozin compared to placebo, as indicated by a hazard ratio of 0.73 (95.03% CI 0.61 to 0.88); p-value 0.0009 [S3].",
+ "latency_s": 1.938,
+ "prompt_tokens": 1733,
+ "output_tokens": 84,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:44"
+}

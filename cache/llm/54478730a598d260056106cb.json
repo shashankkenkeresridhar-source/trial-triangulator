@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "NCT03036124 -sponsored_by-> AstraZeneca; NCT03619213 -sponsored_by-> AstraZeneca; NCT03877224 -sponsored_by-> AstraZeneca; NCT03877237 -sponsored_by-> AstraZeneca; NCT04564742 -sponsored_by-> AstraZeneca [S7]",
+ "latency_s": 2.336,
+ "prompt_tokens": 1286,
+ "output_tokens": 104,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:49"
+}

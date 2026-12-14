@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The enrollment requirement for patients in EMPEROR-Reduced was a left ventricular ejection fraction (LVEF) of 40% or less. Patients with an LVEF between 30% and 35% and those with an LVEF greater than 36% were excluded. Additionally, either a hospitalization within 12 months of study enrolment or a meaningful elevation in NT-proBNP was necessary for study inclusion.",
+ "latency_s": 1.682,
+ "prompt_tokens": 1909,
+ "output_tokens": 96,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:34"
+}

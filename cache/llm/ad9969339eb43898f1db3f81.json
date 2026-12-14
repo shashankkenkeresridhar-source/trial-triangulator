@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The information provided does not specify which trials reached primary completion in 2020. [S1]",
+ "latency_s": 0.585,
+ "prompt_tokens": 1472,
+ "output_tokens": 23,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:46"
+}

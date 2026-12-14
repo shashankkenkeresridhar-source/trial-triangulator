@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The change from baseline at 8 months in the Kansas City Cardiomyopathy Questionnaire (KCCQ) TSS in DELIVER was 3.1 points [S1].",
+ "latency_s": 0.713,
+ "prompt_tokens": 1839,
+ "output_tokens": 39,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:07"
+}

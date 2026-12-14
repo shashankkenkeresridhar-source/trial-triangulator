@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials that used six-minute walk distance as a primary outcome were:\n\n[1] NCT03448406 - Empagliflozin 10 mg vs placebo\n[2] NCT03448419 - Empagliflozin 10 mg vs placebo\n[3] NCT03877224 - Empagliflozin 10 mg vs placebo\n[4] NCT03877237 - Empagliflozin 10 mg vs placebo",
+ "latency_s": 1.735,
+ "prompt_tokens": 1800,
+ "output_tokens": 122,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:49"
+}

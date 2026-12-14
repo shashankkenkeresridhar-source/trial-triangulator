@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPEROR-Reduced primary outcome risk score achieved a c-statistic of 0.688, indicating a statistically identical discrimination between empagliflozin and placebo groups (95% CI 0.658-0.716).",
+ "latency_s": 0.836,
+ "prompt_tokens": 2499,
+ "output_tokens": 58,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:21"
+}

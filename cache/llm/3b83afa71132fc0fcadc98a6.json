@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The win ratio for clinical benefit in EMPULSE was 1.36 (95% CI 1.09 to 1.68), p < 0.0027 [S1].",
+ "latency_s": 0.836,
+ "prompt_tokens": 1876,
+ "output_tokens": 46,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:43"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DETERMINE-Reduced, the mean between-group difference in the number of steps was 920 (95% CI, 153-1688) in favor of dapagliflozin, with no other between-group differences in the other outcomes. In DETERMINE-Pooled, dapagliflozin had a favorable effect on time in LVPA (between-group difference, 0.31 [95% CI, 0.01-0.61] hours), MVPA (0.2 [95% CI, 0.03-0.37]), VMUS (between-group difference, 39 [95% CI, 4-75] counts per minute), and the total number of activity counts (between-group difference, 42 [95% CI, 3-81] counts×10^3).",
+ "latency_s": 3.419,
+ "prompt_tokens": 1780,
+ "output_tokens": 197,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:07"
+}

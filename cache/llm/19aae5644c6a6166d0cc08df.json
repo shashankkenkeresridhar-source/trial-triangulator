@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The drugs help people with normal heart function, specifically those with HFpEF (Heart Failure with Reduced Ejection Fraction).",
+ "latency_s": 0.356,
+ "prompt_tokens": 1450,
+ "output_tokens": 25,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:08"
+}

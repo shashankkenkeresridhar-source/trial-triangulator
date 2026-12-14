@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The hazard ratio for the primary composite outcome of HF hospitalization or cardiovascular death reported in NCT03057977 was 0.75 (95% CI 0.65 to 0.86); p-value <0.0001 [S1].",
+ "latency_s": 1.517,
+ "prompt_tokens": 2236,
+ "output_tokens": 64,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:31"
+}

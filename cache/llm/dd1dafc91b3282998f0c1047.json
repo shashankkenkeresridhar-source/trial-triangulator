@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The primary outcome in EMPERIAL-Reduced was a significant decrease in six-minute walk distance from baseline to week 12, with a median difference of -4 meters (95% CI -16 to 6) [S1].",
+ "latency_s": 0.741,
+ "prompt_tokens": 1751,
+ "output_tokens": 52,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:38"
+}

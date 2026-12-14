@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, across both EMPERIAL-Preserved and EMPERIAL-Reduced trials, empagliflozin improved the KCCQ total symptom score at week 12 compared to placebo. For EMPERIAL-Preserved, the median difference in the HL-estimate was 2.08, which translated into a 95% confidence interval of -2.08 to 6.25, resulting in a p-value of 0.2783. For EMPERIAL-Reduced, the median difference was 3.13, with a 95% confidence interval of 0 to 7.29, leading to a p-value of 0.0893. Both analyses used the Wilcoxon rank test with normal approximation. [S2]",
+ "latency_s": 2.902,
+ "prompt_tokens": 1560,
+ "output_tokens": 168,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:02"
+}

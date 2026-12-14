@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "EMPEROR-Reduced reported a composite renal endpoint (chronic dialysis, renal transplant or sustained eGFR reduction) with a mean (SD) value of 0.00 (0.00) [registry:NCT03057977].",
+ "latency_s": 0.84,
+ "prompt_tokens": 1860,
+ "output_tokens": 59,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:13"
+}

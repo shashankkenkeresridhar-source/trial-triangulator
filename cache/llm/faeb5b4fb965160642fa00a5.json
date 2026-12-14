@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "DELIVER (NCT03619213) analyzed its primary endpoint with a win ratio of 1.11 (95% CI 1.03 to 1.21). DAPA-MI (NCT04564742) also analyzed its primary endpoint with a win ratio of 1.34 (1.2 to 1.5). DAPA-MI did not report a win ratio for its primary endpoint. DAPA-MI's win ratio was calculated based on the same estimates used in DELIVER.",
+ "latency_s": 1.746,
+ "prompt_tokens": 3117,
+ "output_tokens": 121,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:55"
+}

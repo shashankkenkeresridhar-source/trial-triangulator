@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, the registry and the FDA review agree on the DELIVER primary result. Both indicate an adjusted hazard ratio of 0.82 (95% CI: 0.73 to 0.92; p<0.001) favoring dapagliflozin compared to placebo. This finding suggests a statistically significant reduction in cardiovascular death or worsening heart failure. [S1], [S2]",
+ "latency_s": 1.592,
+ "prompt_tokens": 2270,
+ "output_tokens": 90,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:04"
+}

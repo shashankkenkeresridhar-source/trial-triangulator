@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The results for six-minute walk distance at week 16 show that in DETERMINE-Reduced, the median improvement over placebo was 3.2 meters (95% CI -6.5 to 13.0; p=0.68626) [S2]. In DETERMINE-Preserved, the median improvement over placebo was 1.6 meters (95% CI -5.9 to 9.0; p=0.66801) [S1]. These differences indicate that both trials showed similar improvements in 6-minute walk distance, with no statistically significant difference between the two subgroups.",
+ "latency_s": 3.13,
+ "prompt_tokens": 2163,
+ "output_tokens": 140,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:44"
+}

@@ -465,3 +465,15 @@ full plan 7/7 (value accuracy 1.0), one retrieval 5/7 (0.75), one passage 4/7 (0
 one retrieval, and one passage was worse.
 **What the AI changed**: report §6.5 and the cheat sheet, with the small-sample caveat. (The sandbox preview had suggested value accuracy might be *lower* with the full plan; the server run did not confirm this.)
 **By me:** *[TO FILL IN]*
+
+---
+
+## P10e: Answer-type check and the Mac default (2026-12-14, 15:30)
+
+**What I found myself on the Mac**: Qwen 1.5B/3B crash (segmentation fault) when loading; cached answers work; the template works. Dev query D06 "How many participants were randomised in NCT03036124?" got four hazard ratios: all "supported", none relevant. I asked whether the template should abstain when no frame matches the asked quantity, and asked for the template as the Mac default.
+**What the AI changed**:
+- `answer_type()`: count and date questions are not answered with effect estimates; the missing-information section says why.
+- On macOS the default generator is the template and no model is loaded on a cache miss (`TT_GENERATOR`, `TT_ALLOW_LLM=1` override).
+- Tests added. The first pattern also matched "enrolment" and caught T34 (a threshold question), which was visible in the list of affected eval items. It was narrowed and the change is reported (report §7.3).
+**Needs**: one server rerun of `run_experiments generation` and `decomposition` so the report matches the code.
+**By me:** *[TO FILL IN]*

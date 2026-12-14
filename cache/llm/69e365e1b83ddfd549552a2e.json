@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials tested dapagliflozin include:\n\n[DAPA-HF], [NCT03036124], [NCT03619213], [NCT03877224], [NCT03877237], [NCT04564742]",
+ "latency_s": 1.101,
+ "prompt_tokens": 2409,
+ "output_tokens": 77,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:10"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The registry NCT03057977 found that empagliflozin caused more serious adverse events than placebo in patients hospitalized for heart failure. Specifically, the serious adverse event rate for empagliflozin was 1543/2989 compared to 10 mg Empagliflozin's rate of 1436/2996.",
+ "latency_s": 1.226,
+ "prompt_tokens": 2551,
+ "output_tokens": 86,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:28"
+}

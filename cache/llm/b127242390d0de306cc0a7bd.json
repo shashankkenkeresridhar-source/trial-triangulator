@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The dapagliflozin trial that enrolled the most patients was DAPA-HF, which included 4744 randomized patients [S2].",
+ "latency_s": 0.586,
+ "prompt_tokens": 1105,
+ "output_tokens": 33,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:54"
+}

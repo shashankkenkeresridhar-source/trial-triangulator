@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, dapagliflozin was found to be more effective in reducing the incidence of CV death, hospitalization for HF, or an urgent HF visit in patients with mild preserved ejection fraction (HFpEF) compared to those with moderate preserved ejection fraction (HFmrEF).",
+ "latency_s": 0.892,
+ "prompt_tokens": 4746,
+ "output_tokens": 60,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:25"
+}

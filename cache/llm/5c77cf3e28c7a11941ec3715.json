@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The results indicate that low iron levels did not significantly impact the efficacy of dapagliflozin in reducing heart failure events in patients with reduced ejection fraction (S4).",
+ "latency_s": 0.537,
+ "prompt_tokens": 2072,
+ "output_tokens": 37,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:30"
+}

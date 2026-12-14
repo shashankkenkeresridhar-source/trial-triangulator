@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "In EMPEROR-Preserved, the effect on first and recurrent adjudicated heart failure hospitalisations was an increase in the occurrence of all-cause hospitalisations (first and recurrent) by 0.93 (95% CI 0.85 to 1.01) [S5].",
+ "latency_s": 0.909,
+ "prompt_tokens": 1733,
+ "output_tokens": 64,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:17"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The sponsors of the trials are Boehringer Ingelheim.",
+ "latency_s": 0.21,
+ "prompt_tokens": 1919,
+ "output_tokens": 14,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:46"
+}

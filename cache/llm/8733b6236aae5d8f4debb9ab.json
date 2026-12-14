@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The DAPA-HF (NCT03619213) trial enrolled the most patients with 3131 participants in the dapagliflozin arm and 3132 in the placebo arm [S6].",
+ "latency_s": 1.287,
+ "prompt_tokens": 2123,
+ "output_tokens": 53,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:41"
+}

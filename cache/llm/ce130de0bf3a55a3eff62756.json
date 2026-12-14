@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In SOLOIST-WHF, sotagliflozin, a mixed SGLT1/2 inhibitor, showed favorable effects on the 12-item KCCQ score at 4 months, with a mean 4.1-point improvement compared with placebo. [S1]",
+ "latency_s": 1.058,
+ "prompt_tokens": 1253,
+ "output_tokens": 61,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:28"
+}

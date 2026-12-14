@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "There were 2373 participants randomly assigned to receive DAPA-10 mg compared to 2371 participants receiving the placebo.",
+ "latency_s": 0.449,
+ "prompt_tokens": 1619,
+ "output_tokens": 31,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:14"
+}

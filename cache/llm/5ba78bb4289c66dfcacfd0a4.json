@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The EMPULSE study reported a win ratio for clinical benefit of 1.36 (95% CI 1.09 to 1.68) with a p-value of 0.0027 [S1][S2]. This result was based on a hierarchical composite of death, number of heart failure events, and time to first heart failure event, or a 5-point or greater difference in change from baseline in the Kansas City Cardiomyopathy Questionnaire Total Symptom Score at 90 days. [S2]",
+ "latency_s": 2.61,
+ "prompt_tokens": 1876,
+ "output_tokens": 115,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:35"
+}

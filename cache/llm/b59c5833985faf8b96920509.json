@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The results indicate that people on dapagliflozin moved more in daily life according to wearable activity trackers, with a significant increase in physical activity compared to placebo.",
+ "latency_s": 0.508,
+ "prompt_tokens": 1920,
+ "output_tokens": 35,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:33"
+}

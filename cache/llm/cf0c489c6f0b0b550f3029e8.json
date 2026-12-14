@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The hazard ratio for the first and recurrent adjudicated heart failure hospitalisations was 0.73 (95% CI 0.61 to 0.88) [S3].",
+ "latency_s": 0.608,
+ "prompt_tokens": 2031,
+ "output_tokens": 42,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:18"
+}

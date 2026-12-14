@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The EMPULSE registry record shows a win ratio of 1.36 (95% CI 1.09-1.68; p=0.0054). The EMPULSE paper reports a clinical benefit meeting the primary endpoint, which includes a composite of death from any cause, number of heart failure events, and time to first heart failure event, or a 5-point or greater difference in change from baseline in the Kansas City Cardiomyopathy Questionnaire Total Symptom Score at 90 days, as assessed using a win ratio. Both indicate a statistically significant improvement over placebo. [S1]",
+ "latency_s": 2.264,
+ "prompt_tokens": 1387,
+ "output_tokens": 130,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:20"
+}

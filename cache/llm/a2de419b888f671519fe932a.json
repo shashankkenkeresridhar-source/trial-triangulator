@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPERIAL trials did not reach the enrolment their design paper planned. According to the study design, the trials had a planned enrollment of approximately 100 sites in eight countries, but the actual number of patients enrolled varied significantly across the two trials. For EMPERIAL-Preserved, 100 patients were enrolled on 5 April 2018, while for EMPERIAL-Reduced, 100 patients were enrolled on 26 March 2018. This variability suggests that the planned enrollment may not have been achieved due to various factors such as site selection, logistical challenges, or unforeseen circumstances.",
+ "latency_s": 1.883,
+ "prompt_tokens": 1049,
+ "output_tokens": 134,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:20"
+}

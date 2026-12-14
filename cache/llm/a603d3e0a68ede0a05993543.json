@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "No, higher endothelin-1 levels were not considered a negative news item for HFrEF patients in DAPA-HF.",
+ "latency_s": 0.386,
+ "prompt_tokens": 1344,
+ "output_tokens": 27,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:18"
+}

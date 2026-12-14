@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The registry and the FDA review agree on the DELIVER primary result: The hazard ratio for the primary endpoint was 0.82 (95% CI: 0.73, 0.92; p <0.001) [S1].",
+ "latency_s": 0.835,
+ "prompt_tokens": 2270,
+ "output_tokens": 58,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:16"
+}

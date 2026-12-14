@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The DELIVER trial reports two different primary hazard ratios for the primary composite endpoint: one is 0.82 (95% CI 0.73 to 0.92; p=0.0008) [S1], and another is 0.83 (95% CI 0.73 to 0.95; p=0.0085) [S2]. These are not contradictory but represent different subpopulations analyzed, with the second being for a subgroup with LVEF <60% [S2].",
+ "latency_s": 2.808,
+ "prompt_tokens": 2092,
+ "output_tokens": 123,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:55"
+}

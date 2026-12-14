@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, starting empagliflozin in hospital made patients' heart failure symptoms better according to the registry data [S3], where the Patient Global Impression of Change (PGI-C) in Heart Failure Symptoms improved significantly in the group receiving 10 mg Empagliflozin compared to the placebo group. The improvement was statistically significant, with an adjusted mean difference of 2.06 points (95% CI 0.16 to 3.96), indicating a substantial reduction in symptoms over the course of the trial period.",
+ "latency_s": 2.037,
+ "prompt_tokens": 1933,
+ "output_tokens": 116,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:01"
+}

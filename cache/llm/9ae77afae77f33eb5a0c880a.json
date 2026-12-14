@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, dapagliflozin continues to show efficacy in patients with ejection fractions above 40%. The results indicate that patients with ejection fractions above 40% experienced fewer cardiovascular deaths, hospitalizations for HF, or urgent HF visits compared to those with preserved EF levels. This suggests that dapagliflozin remains effective even in patients with higher ejection fractions.",
+ "latency_s": 1.148,
+ "prompt_tokens": 1841,
+ "output_tokens": 80,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:36"
+}

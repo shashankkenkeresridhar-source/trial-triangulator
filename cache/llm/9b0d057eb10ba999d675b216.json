@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "In DETERMINE-Reduced, the mean between-group difference in the number of steps was 920 (95% CI, 153-1688) in favor of dapagliflozin, with no other between-group differences in the other outcomes.",
+ "latency_s": 0.89,
+ "prompt_tokens": 2369,
+ "output_tokens": 62,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:12"
+}

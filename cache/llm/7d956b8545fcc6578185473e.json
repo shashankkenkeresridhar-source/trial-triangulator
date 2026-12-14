@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The KCCQ-TSS median difference in DETERMINE-Reduced at week 16 was 4.23 (95% CI 0.96 to 8.22) [S1], indicating a statistically significant improvement favoring the treatment compared to placebo with a p-value of 0.02164 [S1].",
+ "latency_s": 1.809,
+ "prompt_tokens": 1905,
+ "output_tokens": 78,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:46"
+}

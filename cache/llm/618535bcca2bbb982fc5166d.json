@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "In DAPA-HF, the CV death component of the primary endpoint included death of undetermined cause. In DELIVER, the CV death component of the primary endpoint excluded death of undetermined cause.",
+ "latency_s": 0.595,
+ "prompt_tokens": 2173,
+ "output_tokens": 41,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:12"
+}

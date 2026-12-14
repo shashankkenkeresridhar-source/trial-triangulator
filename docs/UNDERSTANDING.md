@@ -487,3 +487,8 @@ Value tolerance 0.005 (equal at two decimals): 0.82 vs 0.83 is a real difference
 
 ### P10c: the official P9 run is `03062cb`
 Two complete runs with identical code, data and configuration. Only one ablation row (router − dense) and the Qwen abstain/unsupported rates moved, by ≤ 0.02, plus timings. Cause: named trials are kept in a Python set of strings, and string hashing is randomised per process, so tie order in RRF and the order of sources in the prompt can change (19 new cached answers). Documented in report §6.4b; the deterministic tie-break is a recommendation and was not applied, so the reported run matches the submitted code.
+
+### P10e: answer-type check (dev D06) and the Mac default
+- D06 "How many participants were randomised in NCT03036124?" got four supported but irrelevant hazard ratios. `answer_type()` recognises count and date questions; for them the template does not list effect estimates, and the missing-information section says that counts/dates are not extracted. Affected items: D06, D14, T03, T25, T37 (the "enrolment" alternative was dropped because it matched T34, a threshold question).
+- On macOS the app starts with the template generator, and no model is ever loaded on a cache miss: Qwen segfaults on the demo Mac (process crash, can't be caught). `TT_GENERATOR` and `TT_ALLOW_LLM=1` override this.
+- Needs one more server run of `run_experiments generation` and `decomposition` so the report matches the code.

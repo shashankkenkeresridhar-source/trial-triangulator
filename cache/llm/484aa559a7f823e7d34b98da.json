@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "EMPEROR-Reduced reported a composite renal endpoint (chronic dialysis, renal transplant or sustained eGFR reduction) with a mean (SD) rate difference of -3.1 vs. -7.3 per 100 patient-years, respectively, indicating a significant reduction in the occurrence of these endpoints compared to placebo (p<0.26).",
+ "latency_s": 1.096,
+ "prompt_tokens": 2137,
+ "output_tokens": 77,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:14"
+}

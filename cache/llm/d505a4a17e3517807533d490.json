@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In the DELIVER study, which randomized 6263 patients with HF with either mildly reduced ejection fraction (HFmrEF) or preserved ejection fraction (HFpEF) in a 1:1 ratio to dapagliflozin or placebo, there were no significant differences observed between the groups regarding the primary composite endpoint of cardiovascular death or an HF event. The results did not support any subgroup analysis based on frailty status, indicating that dapagliflozin had similar efficacy across different levels of ejection fraction among both groups. [S1]",
+ "latency_s": 2.055,
+ "prompt_tokens": 1582,
+ "output_tokens": 118,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:58"
+}

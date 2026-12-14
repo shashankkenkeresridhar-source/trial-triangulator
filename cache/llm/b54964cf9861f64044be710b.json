@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The adjusted geometric mean ratio for the change in NT-proBNP from baseline to day 30 in the EMPULSE trial was 0.90 (95% CI 0.82 to 0.98) [S1]. This represents a 10% lower NT-proBNP level in the treatment group compared to the placebo group, indicating a potential benefit on NT-proBNP levels at day 30 [S1].",
+ "latency_s": 2.188,
+ "prompt_tokens": 2015,
+ "output_tokens": 95,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:43"
+}

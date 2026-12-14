@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "For enrollment in EMPEROR-Reduced, either a hospitalization within 12 months of study enrolment or a meaningful elevation in NT-proBNP was required. Specifically, the NT-proBNP inclusion criteria were:\n\n- For patients with LVEF ≤30%, ≥600 pg/mL\n- For patients with LVEF ≤31-35%, ≥1000 pg/mL\n- For patients with LVEF ≤36-40%, ≥2500 pg/mL\n\nThese thresholds were doubled in patients with atrial fibrillation.",
+ "latency_s": 2.115,
+ "prompt_tokens": 2557,
+ "output_tokens": 121,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:36"
+}

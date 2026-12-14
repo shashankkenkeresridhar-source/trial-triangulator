@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The effect of dapagliflozin on step count in DETERMINE-Reduced was 778 steps (95% CI, 240-1315) [S1].",
+ "latency_s": 0.676,
+ "prompt_tokens": 2064,
+ "output_tokens": 47,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:18"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The hazard ratio for the time to first adjudicated hospitalisation for heart failure in EMPEROR-Reduced was 0.69 (0.59 to 0.81), indicating a significant reduction in the risk of hospitalization compared to the placebo group.",
+ "latency_s": 0.816,
+ "prompt_tokens": 2076,
+ "output_tokens": 57,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:11"
+}

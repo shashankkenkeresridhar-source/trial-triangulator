@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trial that studied dapagliflozin after acute myocardial infarction was DAPA-MI (NCT04564742). [S1]",
+ "latency_s": 0.707,
+ "prompt_tokens": 1588,
+ "output_tokens": 39,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:32"
+}

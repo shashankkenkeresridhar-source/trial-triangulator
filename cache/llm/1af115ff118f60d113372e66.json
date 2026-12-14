@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trial with the latest primary completion date is **DELIVER (NCT03619213)**. Its primary completion date is 2022-03-27.",
+ "latency_s": 0.626,
+ "prompt_tokens": 2597,
+ "output_tokens": 43,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:43"
+}

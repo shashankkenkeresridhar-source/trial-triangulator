@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The change in 6-minute walk distance at 12 weeks was observed in three studies: [S1], [S2], and [S4]. In [S1], the change from baseline to week 12 was 4 meters (-5 to 13), while in [S2], it was 3 meters (-4 to 11). In [S4], it was -4 meters (-16 to 6). These results suggest that there was a significant improvement in 6-minute walking distance over the 12-week period in the majority of participants.",
+ "latency_s": 1.713,
+ "prompt_tokens": 2295,
+ "output_tokens": 121,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:12"
+}

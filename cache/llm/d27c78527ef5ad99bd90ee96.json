@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, dapagliflozin was less helpful for frailer patients with mildly reduced or preserved ejection fraction. The HR for the primary composite endpoint of CV death or an HF event was 0.82 (95% CI 0.73 to 0.92), indicating a similar efficacy in these groups compared to patients with LVEF ≥40%.",
+ "latency_s": 1.131,
+ "prompt_tokens": 1582,
+ "output_tokens": 80,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:22"
+}

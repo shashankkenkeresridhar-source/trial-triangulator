@@ -129,13 +129,18 @@ every dev choice unchanged. Fix: deterministic tie-break. The official run is `0
 - Bootstrap 95 % CIs (1000 resamples).
 - Reference answers drafted by AI, verified by me against the original sources.
 
+## "Why does the demo use the template, not Qwen?"
+Qwen 1.5B/3B crash when loading on the Mac. The template needs no model, was the most accurate generator on test
+(0.61 vs 0.49 for 3B) and has the fewest unsupported sentences (6 % vs ~31 %). LLM results come from the GPU server.
+
 ## Failures (know these)
 1. **Aggregate metadata questions** ("which trials started in 2019", "largest trial") have no single chunk with
    the answer → needs a structured SQL route.
 2. **Lay-language questions** ("frailer", "started in hospital", "parts of the world") → vocabulary gap; semantic
    hit@5 0.29.
 3. **Support ≠ relevance:** T51/T52 get cited but irrelevant answers instead of abstaining → needs a relevance
-   check. Not fixed after seeing test.
+   check. Not fixed after seeing test. Partial fix from dev query D06: "how many / when" questions are no longer
+   answered with hazard ratios.
 4. **Direction errors:** not caught by rules; NLI is unreliable on registry text.
 5. **Extraction errors** found on dev and fixed: total events read as CV death, sensitivity/subgroup read as
    overall, cut sentences, prognostic associations. FDA label tables are not extracted on purpose.

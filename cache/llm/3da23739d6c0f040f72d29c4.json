@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPULSE study showed a win ratio of 1.36 (1.09 to 1.68) for clinical benefit, reporting the estimated difference between the groups (empagliflozin vs placebo).",
+ "latency_s": 0.685,
+ "prompt_tokens": 1876,
+ "output_tokens": 48,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:09"
+}

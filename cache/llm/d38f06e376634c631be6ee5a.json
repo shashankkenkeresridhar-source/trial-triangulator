@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, starting empagliflozin improved heart failure symptoms in patients hospitalized for acute heart failure. The observed improvement was noted in 32.3% and 43.6% of the empagliflozin- and placebo-treated patients, respectively. This finding indicates that initiating empagliflozin in these patients resulted in significant clinical benefit in the 90 days following their start of treatment.",
+ "latency_s": 1.238,
+ "prompt_tokens": 1933,
+ "output_tokens": 88,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:28"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPEROR-Preserved registry provides the primary HR of 0.79, while the blood-pressure analysis paper indicates a primary HR of 0.80. Therefore, the correct value is 0.80.",
+ "latency_s": 0.687,
+ "prompt_tokens": 1712,
+ "output_tokens": 48,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:24"
+}

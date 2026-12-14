@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The registry indicates that there are 2373 participants included in the endpoint of All-cause Mortality and 2371 participants included in the composite endpoint of CV Death or Hospitalization Due to Heart Failure. However, no specific participant or event count for NCT03036124 is provided in the notes.",
+ "latency_s": 1.219,
+ "prompt_tokens": 1269,
+ "output_tokens": 71,
+ "device": "cuda",
+ "created": "2026-12-14T14:22:36"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The results from the wearable activity trackers suggest that people on dapagliflozin moved more in daily life compared to those on placebo. Specifically, the win ratio (HR) for physical activity was 1.34 (95% CI 1.20 to 1.50), indicating a significant increase in physical activity among those taking dapagliflozin compared to those on placebo. This suggests that dapagliflozin may lead to greater physical activity in individuals with heart failure.",
+ "latency_s": 1.496,
+ "prompt_tokens": 1389,
+ "output_tokens": 106,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:32"
+}

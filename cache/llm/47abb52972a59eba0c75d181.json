@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DELIVER, the change from baseline at 8 months in the Kansas City Cardiomyopathy Questionnaire (KCCQ) total symptom score (TSS) was 3.1 points [S1].",
+ "latency_s": 0.811,
+ "prompt_tokens": 1802,
+ "output_tokens": 45,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:06"
+}

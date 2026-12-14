@@ -39,8 +39,8 @@ def main() -> int:
     t0 = time.perf_counter()
     nli = B.get_nli(eng)
     print(f"NLI model       {'ok' if nli else 'missing (sentence-transformers / download)'} {time.perf_counter() - t0:.1f} s")
-    gen = "template" if a.no_llm else "hf:" + config["llm"]["generator"].split(":", 1)[1] \
-        if config["llm"]["generator"].startswith("auto:") else config["llm"]["generator"]
+    from src.llm.generate import default_generator
+    gen = "template" if a.no_llm else default_generator(config)
     t0 = time.perf_counter()
     r = B.answer(eng, "does the drug help people whose heart still pumps normally", config["retrieval"]["top_k"], generator=gen)
     print(f"answer ({gen})  {r['decision']} via {r['generation']['generator']} in {time.perf_counter() - t0:.1f} s "

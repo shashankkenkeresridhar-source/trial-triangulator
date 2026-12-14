@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Overall Study / STARTED: Dapa 10mg: 156 | Overall Study / Treated: Dapa 10mg: 156 | Overall Study / COMPLETED: Dapa 10mg: 151 | Overall Study / NOT COMPLETED: Dapa 10mg: 5 | Overall Study / NOT COMPLETED: Dapa 10mg: 6",
+ "latency_s": 1.236,
+ "prompt_tokens": 1246,
+ "output_tokens": 88,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:09"
+}

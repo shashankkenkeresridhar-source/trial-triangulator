@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The registry:NCT03036124 · Results: primary outcome: Subjects Included in the Composite Endpoint of CV Death, Hospitalization Due to Heart Failure or Urgent Visit Due to Heart Failure. Time frame: Up to 27.8 months. Measure: COUNT_OF_PARTICIPANTS (Participants) Description: Primary efficacy Number analysed (Participants): Dapa 10 mg: 2373; Placebo: 2371 Dapa 10 mg: 386 | Placebo: 502 Statistical analysis (Placebo): Hazard Ratio (HR) 0.74 (95% CI 0.65 to 0.85); p-value <0.0001; method Regression, Cox",
+ "latency_s": 2.299,
+ "prompt_tokens": 1761,
+ "output_tokens": 163,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:16"
+}

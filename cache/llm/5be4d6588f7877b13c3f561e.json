@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The registry indicates that there were 2373 participants randomized in the DAPA-HF trial [S1].",
+ "latency_s": 0.467,
+ "prompt_tokens": 1619,
+ "output_tokens": 25,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:00"
+}

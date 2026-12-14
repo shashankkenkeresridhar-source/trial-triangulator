@@ -1,7 +1,7 @@
 # Demo script (5–10 minutes)
 
 **Before the exam (once):** `python -m scripts.warmup` on the demo machine, which should print READY. Start the app
-with `streamlit run app/streamlit_app.py` and leave it open. Sidebar: generator `auto:…`, dense ON, NLI ON, k = 5.
+with `streamlit run app/streamlit_app.py` and leave it open. Sidebar: generator `template` (the default on the Mac: Qwen can't be loaded there, see report §8), dense ON, NLI ON, k = 5.
 
 ## 0. One sentence (20 s)
 "TrialTriangulator investigates clinical-trial questions across three kinds of source (registry, publications, FDA
@@ -30,6 +30,8 @@ Query: **`compare DAPA-HF and DELIVER on cardiovascular death`**
 - Inference: "the interval includes 1 → no statistically significant difference".
 
 ## 4. Abstention (45 s)
+Optional: `How many participants were randomised in NCT03036124?` The system abstains instead of listing hazard ratios: counts are not Evidence Frames (answer-type check, decided on this dev query).
+
 Query: **`What was the effect of empagliflozin on stroke in EMPEROR-Preserved?`**
 - The system abstains. Missing information shows no stroke result, plus the known gap: the FDA review is a scanned PDF without a text layer.
 
@@ -47,4 +49,6 @@ Query: **`which trials tested dapagliflozin`**
 - Verifier: the three rules catch 100 % of number, trial, citation and invented-result errors with 4/55 false alarms. NLI is advisory because, as a gate, it rejected 22 correct sentences (decided on dev).
 - Main failure: the verifier checks *support*, not *relevance*. T51/T52 (FDA review not in the corpus; sotagliflozin) get cited but irrelevant answers instead of abstaining. Not fixed after seeing test.
 
-**If something breaks:** switch the generator to `template` (no model needed); switch dense OFF; the evidence sections still work.
+**If something breaks:** the generator is already `template` (no model needed); switch dense OFF; the evidence sections still work. **Don't select an `hf:` generator on the Mac:** a question without a cached answer falls back to the template anyway.
+
+**If asked about the LLM:** "On the server the final generator is template-first with Qwen 1.5B for open questions (chosen on dev). On this laptop, loading Qwen crashes the process, so the demo uses the template, which was also the most accurate generator on test (0.61 vs 0.49 for 3B). The LLM numbers in the report come from the GPU server."

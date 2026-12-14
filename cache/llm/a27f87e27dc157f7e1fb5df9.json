@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Overall Study / STARTED: Dapa 10mg: 3131 | Placebo: 3132 Overall Study / Treated: Dapa 10mg: 3121 | Placebo: 3121 Overall Study / COMPLETED: Dapa 10mg: 3121 | Placebo: 3121 Overall Study / NOT COMPLETED: Dapa 10mg: 10 | Placebo: 11",
+ "latency_s": 1.5,
+ "prompt_tokens": 2123,
+ "output_tokens": 106,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:11"
+}

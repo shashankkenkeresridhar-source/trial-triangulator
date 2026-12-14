@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The results indicate that there was a significant increase in physical activity due to the use of wearable activity monitors, with a win ratio of 1.34 (95% CI 1.20 to 1.50); p-value <0.001 [S1]. However, the notes suggest that the data collected through wearable activity monitors was challenging and limited by substantial amounts of missing data, which may affect the interpretation of the findings regarding the impact of the study drug on physical activity [S2], [S3].",
+ "latency_s": 1.934,
+ "prompt_tokens": 1389,
+ "output_tokens": 111,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:05"
+}

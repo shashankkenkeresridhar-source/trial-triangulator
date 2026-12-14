@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The TRIAL-X (NCT00000000) registry enrolled the most patients with 8134 patients registered, though it's noted that only 4744 were randomized [S1].",
+ "latency_s": 1.109,
+ "prompt_tokens": 1246,
+ "output_tokens": 48,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:39"
+}

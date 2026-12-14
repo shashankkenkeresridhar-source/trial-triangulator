@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The median difference in KCCQ-TSS between DAPA 10 mg and placebo groups at week 16 was 4.23 (95% CI 0.96 to 8.22), p = 0.02164 [S1].",
+ "latency_s": 1.119,
+ "prompt_tokens": 2204,
+ "output_tokens": 62,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:53"
+}

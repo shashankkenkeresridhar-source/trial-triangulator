@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Trial D169CE00001 enrolled 3131 participants in the end point of all cause mortality time frame.",
+ "latency_s": 0.437,
+ "prompt_tokens": 1970,
+ "output_tokens": 30,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:08"
+}

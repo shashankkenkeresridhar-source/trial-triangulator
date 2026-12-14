@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The KCCQ Total Symptom Score difference at week 16 in DETERMINE-Preserved was 3.16 (95% CI 0.36 to 6.01) [S1]. This difference was statistically significant with a p-value of 0.07905. However, since the result is for a subgroup, subpopulation, or sensitivity analysis, this should be interpreted with caution.",
+ "latency_s": 2.102,
+ "prompt_tokens": 1695,
+ "output_tokens": 92,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:07"
+}

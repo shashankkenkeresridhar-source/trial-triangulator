@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The KCCQ result from DELIVER is a **rate ratio**.",
+ "latency_s": 0.238,
+ "prompt_tokens": 1863,
+ "output_tokens": 16,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:24"
+}

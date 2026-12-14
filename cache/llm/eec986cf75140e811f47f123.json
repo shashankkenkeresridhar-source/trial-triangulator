@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The authors found that higher baseline ET-1 concentrations were independently associated with worse clinical outcomes and more rapid decline in kidney function.",
+ "latency_s": 0.387,
+ "prompt_tokens": 2140,
+ "output_tokens": 26,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:19"
+}

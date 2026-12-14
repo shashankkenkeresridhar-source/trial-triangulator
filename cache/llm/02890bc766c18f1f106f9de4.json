@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trials that tested dapagliflozin in patients with preserved ejection fraction include NCT03619213 (DELIVER) and NCT03877224 (DETERMINE-Preserved). These studies aimed to evaluate the effects of dapagliflozin on various outcomes such as total symptom score, physical limitation scale, and functional capacity in patients with both HF with reduced ejection fraction and HF with preserved ejection fraction.",
+ "latency_s": 1.735,
+ "prompt_tokens": 1979,
+ "output_tokens": 99,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:31"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The hazard ratio for all-cause mortality in DELIVER study was 0.74 (0.56 to 0.97), indicating a lower risk of all-cause mortality compared to the placebo group.",
+ "latency_s": 0.675,
+ "prompt_tokens": 2213,
+ "output_tokens": 46,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:16"
+}

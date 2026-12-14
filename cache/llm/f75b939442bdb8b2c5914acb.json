@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPERIAL trials did not meet the enrollment goals set in the design paper. According to the registration details provided, the trials were registered on ClinicalTrials.gov with NCT03448406 (EMPERIAL-Preserved) and NCT03448419 (EMPERIAL-Reduced). However, these studies had different numbers of participants:\n\nFor EMPERIAL-Preserved:\n- Initial enrollment: 100 patients\n- Completion: 100 patients\n\nFor EMPERIAL-Reduced:\n- Initial enrollment: 100 patients\n- Completion: 100 patients\n\nBoth trials met the enrollment goal of 100 patients but did not achieve the expected 150 patients per treatment group due to the inclusion/exclusion criteria mentioned in the eligibility section of the registration details.",
+ "latency_s": 2.471,
+ "prompt_tokens": 1179,
+ "output_tokens": 177,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:22"
+}

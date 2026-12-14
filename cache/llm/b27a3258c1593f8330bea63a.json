@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The EMPEROR-Reduced trial reported for the composite renal endpoint (chronic dialysis, renal transplant or sustained eGFR reduction) that the hazard ratio (HR) was 0.50 (95% CI 0.32 to 0.77) with a p-value of 0.0019 [S2].",
+ "latency_s": 1.769,
+ "prompt_tokens": 1860,
+ "output_tokens": 76,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:40"
+}

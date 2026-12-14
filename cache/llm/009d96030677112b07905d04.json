@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "EMPERIAL-Preserved trial first posted results on ClinicalTrials.gov before 2021.",
+ "latency_s": 0.324,
+ "prompt_tokens": 1960,
+ "output_tokens": 22,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:40"
+}

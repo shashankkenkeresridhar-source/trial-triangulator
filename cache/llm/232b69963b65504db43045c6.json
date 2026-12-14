@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The EMPEROR-Preserved registry provides a primary HR of 0.79, while the blood-pressure analysis paper reports a HR of 0.80. Both values are consistent with the overall HR reported by the registry, indicating that blood pressure may moderate the effect of empagliflozin on outcomes in patients with heart failure and preserved ejection fraction. However, further investigation into the methodology and interpretation of these different estimates is needed to determine which value is more accurate.",
+ "latency_s": 1.737,
+ "prompt_tokens": 1712,
+ "output_tokens": 99,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:16"
+}

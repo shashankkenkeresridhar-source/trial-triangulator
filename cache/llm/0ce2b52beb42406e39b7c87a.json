@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The effect of empagliflozin on stroke in EMPEROR-Preserved was not mentioned in the provided sources.",
+ "latency_s": 0.377,
+ "prompt_tokens": 1810,
+ "output_tokens": 26,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:24"
+}

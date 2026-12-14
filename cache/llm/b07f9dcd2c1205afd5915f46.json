@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials were sponsored by AstraZeneca.",
+ "latency_s": 0.161,
+ "prompt_tokens": 1286,
+ "output_tokens": 11,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:21"
+}

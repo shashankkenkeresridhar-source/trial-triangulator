@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The EMPEROR-Reduced primary outcome risk score achieved a c-statistic of 0.704.",
+ "latency_s": 0.376,
+ "prompt_tokens": 2757,
+ "output_tokens": 25,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:21"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The median difference in KCCQ total symptom score at week 12 between placebo and 10 mg empagliflozin was 4.17 (-3.13 to 16.67) [S1].",
+ "latency_s": 1.254,
+ "prompt_tokens": 1928,
+ "output_tokens": 52,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:59"
+}

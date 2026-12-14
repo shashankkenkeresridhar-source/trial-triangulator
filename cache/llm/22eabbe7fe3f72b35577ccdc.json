@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The DELIVER trial (NCT03619213) and the DAPA-HF trial (NCT03036124) tested dapagliflozin in patients with preserved ejection fraction [S2][S4].",
+ "latency_s": 1.364,
+ "prompt_tokens": 1979,
+ "output_tokens": 57,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:18"
+}

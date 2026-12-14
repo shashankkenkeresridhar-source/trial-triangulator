@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trial enrolled patients hospitalised for acute heart failure (NCT04157751).",
+ "latency_s": 0.332,
+ "prompt_tokens": 1323,
+ "output_tokens": 23,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:55"
+}

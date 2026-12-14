@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The record does not contradict itself. DELIVER planned about 11000 patients but enrolled far fewer, indicating a discrepancy between the initial planning and actual execution size.",
+ "latency_s": 0.662,
+ "prompt_tokens": 1682,
+ "output_tokens": 36,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:20"
+}

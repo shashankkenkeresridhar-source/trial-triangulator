@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The EMPEROR-Preserved trial reached its primary completion date on 2021-04-26 [S4].",
+ "latency_s": 0.71,
+ "prompt_tokens": 1404,
+ "output_tokens": 29,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:04"
+}

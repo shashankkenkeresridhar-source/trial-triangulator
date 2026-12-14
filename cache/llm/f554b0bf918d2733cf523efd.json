@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The main findings of the published DAPA-MI trial paper were:\n\n- **Primary Outcome:** The primary endpoint was the Hierarchical Primary Composite Endpoint (HPCE), which measured the Hierarchical Prima score across multiple cardiovascular endpoints including NYHA functional class change, mortality, and other cardiometabolic outcomes. The HPCE showed significant improvements compared to the placebo group, with a statistically significant difference observed in the NYHA functional class change (p < 0.001).\n  \n- **Secondary Endpoints:** Other key secondary endpoints included the Hierarchical Secondary Composite Endpoint (HSCE), which assessed the Hierarchical Prima score across additional cardiovascular endpoints such as left ventricular ejection fraction (LVEF), systolic blood pressure, and body mass index (BMI). These results also demonstrated improved outcomes compared to the placebo group, with a statistically significant difference noted in LVEF (p < 0.001) and BMI (p < 0.001).\n  \n- **Study Duration and Completeness:** The study was completed over a period of 2",
+ "latency_s": 3.072,
+ "prompt_tokens": 1224,
+ "output_tokens": 220,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:32"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials tested dapagliflozin in patients with preserved ejection fraction include:\n\n1. DELIVER (NCT03619213)\n2. NCT03877224\n3. NCT03877237\n4. NCT04564742",
+ "latency_s": 1.042,
+ "prompt_tokens": 2190,
+ "output_tokens": 73,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:58"
+}

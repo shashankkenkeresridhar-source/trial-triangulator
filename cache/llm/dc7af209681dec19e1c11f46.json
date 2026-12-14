@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The dose of dapagliflozin given in DAPA-HF was 10 mg.",
+ "latency_s": 0.327,
+ "prompt_tokens": 2277,
+ "output_tokens": 22,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:20"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In DETERMINE-Reduced, dapagliflozin increased the number of steps by 920 (95% CI 153-1688) compared to the pooled DETERMINE analysis [S2].",
+ "latency_s": 1.305,
+ "prompt_tokens": 1780,
+ "output_tokens": 54,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:51"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DETERMINE-Preserved, the median difference in 6-minute walk distance (6MWD) at week 16 was 3.2 meters (95% CI -6.5 to 13.0), resulting in a p-value of 0.68626. This indicates no statistically significant difference compared to placebo. In contrast, DETERMINE-Reduced showed a median difference of 1.6 meters (95% CI -5.9 to 9.0), also without statistical significance (p = 0.66801). [S2]",
+ "latency_s": 2.26,
+ "prompt_tokens": 2369,
+ "output_tokens": 130,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:59"
+}

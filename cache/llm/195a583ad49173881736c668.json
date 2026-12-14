@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The primary completion date for EMPEROR-Preserved was 2021-04-26 [S3].",
+ "latency_s": 0.501,
+ "prompt_tokens": 1404,
+ "output_tokens": 27,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:13"
+}

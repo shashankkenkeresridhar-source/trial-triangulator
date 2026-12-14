@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "No, the results from EMPEROR-Preserved suggest that empagliflozin can be used safely and effectively without blood pressure being a meaningful moderator of the drug benefit. [S2]",
+ "latency_s": 0.739,
+ "prompt_tokens": 1478,
+ "output_tokens": 41,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:59"
+}

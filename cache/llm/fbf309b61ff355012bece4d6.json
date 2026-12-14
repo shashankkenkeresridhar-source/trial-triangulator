@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "Yes, the EMPERIAL-Preserved and EMPERIAL-Reduced trials reached their planned enrolment target. They were expected to recruit approximately 100 sites across eight countries, but they successfully enrolled more than 100 sites within the specified timeframe. [S2]",
+ "latency_s": 1.029,
+ "prompt_tokens": 1049,
+ "output_tokens": 59,
+ "device": "cuda",
+ "created": "2026-12-14T14:27:10"
+}

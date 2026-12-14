@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trials sponsored by Boehringer Ingelheim include NCT03057951, NCT03057977, NCT03448406, NCT03448419, and NCT04157751.",
+ "latency_s": 1.209,
+ "prompt_tokens": 1919,
+ "output_tokens": 68,
+ "device": "cuda",
+ "created": "2026-12-14T14:26:18"
+}

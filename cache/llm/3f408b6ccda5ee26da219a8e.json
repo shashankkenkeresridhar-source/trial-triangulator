@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, empirical evidence suggests that dapagliflozin can help people with heart failure who still pump normally, reducing the risk of cardiovascular death and improving overall survival.",
+ "latency_s": 0.517,
+ "prompt_tokens": 2862,
+ "output_tokens": 35,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:08"
+}

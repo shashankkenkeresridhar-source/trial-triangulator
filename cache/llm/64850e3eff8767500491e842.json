@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The registry does not provide specific participant numbers for trial D169CE00001. It only provides the number of participants included in the endpoint analyses.",
+ "latency_s": 0.653,
+ "prompt_tokens": 1970,
+ "output_tokens": 35,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:40"
+}

@@ -336,10 +336,12 @@ def answer(engine: RetrievalEngine, query: str, k: int = 5, generator: str | Non
     """P8 (4F): investigate -> generate from numbered sources -> verify every claim -> if the verifier finds no
     supported claim, or an asked trial/outcome has no evidence, retrieve again with a larger k -> answer / partial /
     abstain. The investigation of the last round is returned too, so the UI shows the evidence behind the answer."""
-    from src.llm.generate import build_sources, generate, generation_dict
+    from src.llm.generate import answer_type, build_sources, generate, generation_dict
     from src.verification.verifier import Verifier, claim_rows
     vcfg, lcfg = engine.config.get("verification", {}), engine.config.get("llm", {})
-    generator = generator or lcfg.get("generator", "template")
+    if generator is None:
+        from src.llm.generate import default_generator
+        generator = default_generator(engine.config)
     max_passages = max_passages or lcfg.get("max_context_passages", 3)
     context_chars = context_chars or lcfg.get("context_chars", 600)
     nli = get_nli(engine) if use_nli else None
@@ -347,6 +349,12 @@ def answer(engine: RetrievalEngine, query: str, k: int = 5, generator: str | Non
     rounds, kk, prev_sig = [], k, None
     for attempt in range(int(vcfg.get("max_retries", 2)) + 1):
         inv_k = investigate(engine, query, kk, use_nli=use_nli)
+        atype = answer_type(query)
+        if atype:   # P10e: the missing-information section says what kind of answer was not extracted
+            what = {"count": "participant or event count", "date": "date"}[atype]
+            trials = ", ".join(label_trial(t) for t in inv_k["plan"]["trials"]) or "the asked trial(s)"
+            inv_k["missing"].insert(0, f"No extracted {what} for {trials}: Evidence Frames hold effect estimates, not "
+                                       f"{what}s. The retrieved passages below may contain it.")
         sources_k, notes_k = build_sources(engine.conn, inv_k, max_passages, context_chars)
         sig = tuple(s.text for s in sources_k)
         if sig == prev_sig:                      # the larger k gave the generator nothing new: stop

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The registry NCT03057977 found that empagliflozin had a higher incidence of serious adverse events compared to placebo among patients hospitalized for acute heart failure. Specifically, 896 out of 1863 serious adverse events occurred in the empagliflozin group versus 332 out of 1863 in the placebo group. This indicates that empagliflozin caused more serious side effects than placebo in patients hospitalized for heart failure.",
+ "latency_s": 1.494,
+ "prompt_tokens": 2077,
+ "output_tokens": 106,
+ "device": "cuda",
+ "created": "2026-12-14T14:23:27"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The trial registered as NCT03448406 used six-minute walk distance as a primary outcome [S1]. [S4] describes the use of six-minute walk distance as a primary outcome, but does not specify which trial it refers to. [S6] also uses six-minute walk distance as a primary outcome. [S7] provides knowledge graph links but does not specify which trials these links refer to. [S2], [S3], [S5], [S6], and [S7] do not mention six-minute walk distance as a primary outcome.",
+ "latency_s": 2.783,
+ "prompt_tokens": 1805,
+ "output_tokens": 122,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:12"
+}

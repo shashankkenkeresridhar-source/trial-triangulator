@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "Yes, dapagliflozin was more effective for frailer patients with mildly reduced ejection fraction compared to those with preserved ejection fraction. The results showed that dapagliflozin significantly reduced the risk of worsening HF events or cardiovascular death in these groups, indicating its potential to be more beneficial for patients with mild to moderate HF.",
+ "latency_s": 1.027,
+ "prompt_tokens": 3037,
+ "output_tokens": 71,
+ "device": "cuda",
+ "created": "2026-12-14T14:24:24"
+}

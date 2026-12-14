@@ -20,7 +20,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import sys
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -44,6 +46,23 @@ Question: What was the hazard ratio for the primary outcome in TRIAL-X?
 Sources:
 [S1] (registry:NCT00000000 · Results: primary outcome) Hazard Ratio (HR) 0.80 (95% CI 0.70 to 0.91); p-value 0.001
 Answer: In TRIAL-X, the hazard ratio for the primary outcome was 0.80 (95% CI 0.70 to 0.91; p=0.001) [S1]."""
+
+
+# P10e (decided on DEV query D06 "How many participants were randomised in NCT03036124?"): Evidence Frames are effect
+# estimates. A question asking for a COUNT or a DATE cannot be answered by them, so the template must not present
+# hazard ratios as the answer ("supported but irrelevant"). It says the asked kind of answer was not extracted instead.
+ANSWER_TYPES = {
+    "count": re.compile(r"\bhow many\b|\bnumber of (?:participants|patients|subjects|people|trials)\b", re.I),
+    "date": re.compile(r"\bwhen (?:did|was|were|is)\b|\bwhich year\b|\bwhat date\b|\bin which year\b", re.I),
+}
+
+
+def answer_type(query: str) -> str | None:
+    """count | date | None (None = effect estimates, lists or open questions, which the frames and graph can answer)."""
+    for t, rx in ANSWER_TYPES.items():
+        if rx.search(query):
+            return t
+    return None
 
 
 FIRST_SENTENCE = re.compile(r"(?<=\.)\s+(?=[A-Z])")
@@ -167,6 +186,9 @@ def render_prompt(query: str, sources: list[Source], notes: list[str]) -> str:
 def template_answer(inv: dict, sources: list[Source]) -> str:
     """Baseline generator: restates the analysed evidence sentence by sentence, with citations."""
     lines = []
+    if answer_type(inv.get("query", "")):          # P10e: asked for a count/date -> effect estimates are not the answer
+        return " ".join(["The sources do not contain this information."]
+                        + ["Not found: " + FIRST_SENTENCE.split(m)[0] for m in inv.get("missing", [])[:3]])
     for f in inv.get("facts", []):
         if not f.get("_sid"):
             continue
@@ -227,6 +249,10 @@ class HFGenerator:
         if use_cache and (hit := self.cache.get(k)):
             return Generation(hit["text"], f"hf:{self.model_name}", hit["latency_s"], hit.get("prompt_tokens"),
                               hit.get("output_tokens"), cached=True, prompt=prompt)
+        if sys.platform == "darwin" and os.environ.get("TT_ALLOW_LLM") != "1":
+            # P10e: loading Qwen segfaults on the demo Mac (the process dies, so it cannot be caught). Cached answers
+            # are still served above; on a cache miss the caller falls back to the template. TT_ALLOW_LLM=1 overrides.
+            raise OSError("LLM loading disabled on macOS (set TT_ALLOW_LLM=1 to try)")
         import torch
         tok, model, dev = self._load()
         msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
@@ -268,6 +294,16 @@ def generate(generator: str, query: str, inv: dict, sources: list[Source], notes
             return Generation(template_answer(inv, sources), f"template (model unavailable: {e.__class__.__name__})",
                               time.perf_counter() - t0, None, None, prompt=prompt)
     raise ValueError(f"unknown generator {generator!r} (use 'template' or 'hf:<model>')")
+
+
+def default_generator(config: dict) -> str:
+    """The generator the app starts with: TT_GENERATOR if set; on macOS the template (the LLM cannot be loaded on the
+    demo Mac, see HFGenerator); otherwise the configured one (auto: template first, Qwen 1.5B, chosen on dev)."""
+    if os.environ.get("TT_GENERATOR"):
+        return os.environ["TT_GENERATOR"]
+    if sys.platform == "darwin":
+        return "template"
+    return config["llm"].get("generator", "template")
 
 
 def generation_dict(g: Generation) -> dict:

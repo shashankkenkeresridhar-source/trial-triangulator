@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "The registry shows a hazard ratio (HR) of 0.82 (95% CI: 0.73, 0.92) for the primary composite endpoint with a p-value less than 0.001 [S1], while the FDA review indicates a hazard ratio of 0.80 (95% CI: 0.72, 0.88) for the same primary composite endpoint [S2]. These values are close but not identical, suggesting some variation between the registry and the FDA review's primary results. [S1][S2]",
+ "latency_s": 2.869,
+ "prompt_tokens": 2270,
+ "output_tokens": 126,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:50"
+}

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The registry NCT03619213 indicates that 3131 participants were included in the full analysis set for the primary endpoint of CV Death, Hospitalization Due to Heart Failure or Urgent Visit Due to Heart Failure. This includes both the Dapagliflozin group (Dapa 10 mg) and the Placebo group.",
+ "latency_s": 1.46,
+ "prompt_tokens": 4477,
+ "output_tokens": 77,
+ "device": "cuda",
+ "created": "2026-12-14T14:25:41"
+}

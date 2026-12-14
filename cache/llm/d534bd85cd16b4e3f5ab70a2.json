@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "In EMPEROR-Reduced, patients with a left ventricular ejection fraction (LVEF) of 40% or less were eligible for enrollment, with specific thresholds for NT-proBNP levels based on LVEF subgroups [S2].",
+ "latency_s": 1.312,
+ "prompt_tokens": 1909,
+ "output_tokens": 55,
+ "device": "cuda",
+ "created": "2026-12-14T14:28:20"
+}
