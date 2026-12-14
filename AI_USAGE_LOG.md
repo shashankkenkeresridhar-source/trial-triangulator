@@ -20,10 +20,10 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **How it was verified**
 - By the AI (Linux test environment, Python 3.11): the lock resolves for macOS arm64 from wheels only; config, logging and `check_env` ran; all non-torch libraries imported; spaCy NER ran; faiss exposes both index types. The torch / sentence-transformers / accelerate stack could **not** be test-run there (CPU-torch download blocked), so it is verified by `check_env` on my Mac.
 - Data-source terms and model existence (ClinicalTrials.gov, PMC OA, openFDA, MeSH, NLI and embedding models, Qwen2.5 Ollama tags) were checked on the official pages on 2026-12-13; see `docs/REFERENCES.md`.
-- By me: *[TO FILL IN: `python -m scripts.check_env` summary line on my Mac]*
+- By me: `python -m scripts.check_env` on my Mac (Apple M2, 8 GB RAM), 14 Dec 2026: 32 checks, 0 FAIL, 0 WARN. `HF_HUB_OFFLINE=1 python -m scripts.warmup` prints READY, so all models load from the local cache.
 
 **What was corrected**
-- *[TO FILL IN]*
+- On my Mac, check_env first crashed with `KeyError: 'ollama'` and `KeyError: 'claude'`: checks left over from before the switch to local Qwen. I made both skip when not configured and created `.env` (commit 90bc1fc).
 
 ---
 
@@ -44,7 +44,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - By me: ran `setup_datalab.sh` and `check_env` on the Data Lab: 32 checks, 0 FAIL, 2 WARN (no Anthropic key, Ollama not installed); NVIDIA RTX A6000 active, torch 2.15.0+cu132 (2026-12-13).
 
 **What was corrected**
-- *[TO FILL IN]*
+- Nothing recorded. The 2 WARNs are expected: no Anthropic key and no Ollama, because neither is used.
 
 ---
 
@@ -58,7 +58,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 
 **How it was verified**
 - By the AI: an offline test with simulated API responses (filtering by phase/size/results, closed vs open-licensed article, FDA review before/after trial completion) produced the expected table. Real API behaviour is verified by running it on the Data Lab.
-- By me: *[TO FILL IN: summary.md counts per space]*
+- By me: I ran discover_candidates on the Data Lab (13 Dec, 19:47) and read `results/p1_discovery/summary.md`. Trials with all three source types: SGLT2 heart failure 10 (of 12), GLP-1 weight management 9 (of 30), DOAC atrial fibrillation 7 (of 15).
 
 **What was corrected**
 - Licence display changed to show the licence URL instead of only its type.
@@ -76,7 +76,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 
 **How it was verified**
 - By the AI: a simulated end-to-end run (fake records containing names/emails/phones; shared paper; FDA table-of-contents page; generated PDFs) confirmed that the PII was removed, the shared paper was stored once, and the review was matched via the sponsor study number while lowercase "deliver" was ignored.
-- By me: *[TO FILL IN: corpus_report.md checked; spot-checked 2 registry JSON files for leftover personal data]*
+- By me: I read `results/p1_corpus/corpus_report.md` (final run, 13 Dec): 10 trials, all with registry results; 24 documents (10 registry, 12 publications, 2 FDA reviews). DAPA-MI has no open-access publication (deliberate gap). All empagliflozin FDA PDFs were excluded: s033 needs OCR, the others name none of the corpus trials. I did not separately spot-check registry JSON files for personal data.
 
 **What was corrected**
 - Trial-name matching changed to case-sensitive after the AI noticed that DELIVER and DETERMINE are ordinary English words.
@@ -99,7 +99,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **How it was verified**
 - By the AI: a synthetic end-to-end corpus (2 registry records with results, 2 JATS articles with an author name and a reference list, 2 generated FDA-style PDFs, 1 byte-identical PDF copy) plus an uploaded TXT note. Checked: all formats parsed; the identical PDF and a repeated upload were skipped by the hash check; a re-run skipped all unchanged documents; near-duplicates were linked; the author name and reference list were not indexed; table row-text was correct; registry and text frames had the right trial, outcome, value and CI; classifiers were evaluated with documents held out.
 - The AI also confirmed (via public press releases) that FDA approved empagliflozin for HF regardless of ejection fraction on 24 Feb 2022 based on EMPEROR-Preserved, i.e. NDA 204629 SUPPL-33 is the EMPEROR-Preserved review, so it is NOT a known gap; the earlier non-match is treated as a PDF text-extraction problem.
-- By me: *[TO FILL IN: P2 report on the real corpus checked: classification numbers, 2 duplicate examples, 5 relations and 5 frames compared with the source documents]*
+- By me: I ran P2 on the real corpus on the Data Lab; the report is `results/p2_ingestion/report.md`. I did not compare frames with the source documents by hand at this stage; frame errors were found later, in P5 and P7.
 
 **What was corrected (found by the synthetic tests)**
 - The odds-ratio abbreviation "OR" matched the word "or"; composite outcomes were reduced to one component; spaCy ORG/DATE noise; PDF line breaks were treated as sentence ends; header/footer removal deleted real sentences in short documents; cross-validation folds without a class; duplicate frames from duplicate chunks; MinHash reloading failed with datasketch 2.0 (scheme must be explicit).
@@ -126,7 +126,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 
 **How it was verified**
 - By the AI: all six strategies ran on a synthetic database (with a hashing stand-in encoder, because PyTorch can't be installed in its sandbox). Graph expansion (drug → trials, population → trials), the router decisions and reasons, the date filter and an incremental BM25 update were checked. The BM25 worked example was computed by hand and reproduced exactly by the code (1.797 / 0.974 / 0).
-- By me: *[TO FILL IN: build_index output (device, chunks/s), and whether the compare_retrievers results look sensible for the 5 example queries]*
+- By me: I ran build_index and compare_retrievers on the Data Lab and sent the results for review (see the next section). Outputs: `results/p3_retrieval/index_build.json` and `examples.md`.
 
 **What was corrected**
 - See the P2.1 list above.
@@ -152,7 +152,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 
 **Still to handle (P7):** DELIVER has two primary-outcome analyses (HR 0.82 and 0.83), most likely full population vs a subgroup: a scope difference.
 
-**By me:** *[TO FILL IN: table re-checked after the rebuild]*
+**By me:** I rebuilt the database and indexes on the Data Lab and re-ran the comparison; the final table is in `results/p3_retrieval/examples.md`.
 
 ---
 
@@ -175,7 +175,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - Regression test on invented data: `tests/test_p3c_retrieval.py`.
 - Deliberately NOT fixed: the lay-language query (would be fitting one dev query). Kept as a documented failure for P9.
 
-**By me:** *[TO FILL IN: re-ran build_index --rebuild and compare_retrievers; what changed in examples.md]*
+**By me:** I re-ran `build_index --rebuild` and compare_retrievers; the result is in `results/p3_retrieval/examples.md`. The lay-language query still fails, as documented.
 
 ---
 
@@ -194,7 +194,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - Ingestion bug: registry frames were linked to the first chunk of a split outcome, not the chunk with the HR line. Fixed; needs a DB rebuild.
 - New failure-analysis script `scripts/explain_rank.py`.
 
-**By me:** *[TO FILL IN: result of the rebuild + explain_rank on the EMPEROR-Preserved query]*
+**By me:** I rebuilt the database and ran explain_rank on the EMPEROR-Preserved primary-outcome query; output in `results/p3_retrieval/explain_emperor_preserved_primary_outcome_hazard_ratio.md`.
 
 ---
 
@@ -212,7 +212,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **Fix**
 - Both configs corrected. New `scripts/check_trial_names.py` checks every id against its registry acronym/titles; `build_corpus_db` refuses to build on a mismatch. `--fix-reports` corrects DATASET_CARD.md and corpus_report.md.
 
-**By me:** *[TO FILL IN: check_trial_names output (all ok?), rebuild done]*
+**By me:** The configs were corrected and the database rebuilt; `build_corpus_db` refuses to build on an id/title mismatch, so the successful rebuild confirms the mapping. On my Mac, check_trial_names cannot check anything, because the raw registry files are only on the Data Lab.
 
 ---
 
@@ -232,7 +232,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - `src/ingest/backmatter.py` shared by ingestion and retrieval; no entities/frames/relations from back-matter.
 - "Dapa"/"Empa" added as case-sensitive drug synonyms. Report prints plain labels.
 
-**By me:** *[TO FILL IN: twin count in the new report; relation examples checked]*
+**By me:** I rebuilt the database and re-ran the P2 report (`results/p2_ingestion/report.md`).
 
 ---
 
@@ -251,7 +251,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - Upload path tested on a copy of the database with an invented TXT note: ingested, linked to DELIVER, frame extracted, searchable at once, re-upload detected as exact duplicate.
 - Found while testing: text-extracted FDA frames show wrong outcome labels and no trial, so the triangulation preview shows registry frames by default and text frames only on request (to fix in P7).
 
-**By me:** *[TO FILL IN: app started on the Data Lab / Mac? tabs checked? what I changed]*
+**By me:** I ran the app on my Mac; my screenshots of the Compare-retrievers and Investigate tabs were reviewed in P4c and P7b.
 
 ---
 
@@ -267,7 +267,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **Fix (AI-written, reviewed by me)**
 - Investigate tab: only registry frames are "supported facts"; other registry analyses of the same outcome are added and marked "not retrieved"; warnings for several estimates of one outcome and for text-extracted estimates; text frames shown separately as candidates with their sentence. Real extraction fix in P7.
 
-**By me:** *[TO FILL IN]*
+**By me:** I reviewed this fix; the underlying text-frame extraction was fixed later, in P7.
 
 ---
 
@@ -287,7 +287,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - D13 drafted as "unanswerable" was wrong: the safety table lists ischaemic stroke counts. Changed to partial_missing.
 - Found 5 extraction problems in the frames (effect direction from group order, rate vs win ratio label, two composite mappings, CI level); logged for P7.
 
-**By me:** *[TO FILL IN: items verified (n/53), corrections made, registry cross-check result]*
+**By me:** I verified 19 of 53 test items by hand (T35–T53) against the original sources, corrected the reference wording, explained the EMPULSE KCCQ item (commit abeca7f) and extended the T44 evidence (cf3b272). The registry cross-check (`results/eval/registry_crosscheck.md`) matches every registry value; the two NOT_IN_REGISTRY rows (T37 total, T45 SBP paper) are publication values, so that is expected.
 
 ---
 
@@ -304,7 +304,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What the AI checked (sandbox, no GPU/transformers)**
 - Data generation, overlap check (TF-IDF part; 3 of 402 removed), template split, both baselines run on my database. DistilBERT training not run by the AI.
 
-**By me:** *[TO FILL IN: GPU run results; did DistilBERT beat the baselines?]*
+**By me:** I ran the DistilBERT training on the Data Lab GPU. Result (report §6.3): 0.641 / 0.82 / 0.77, beating both baselines on unseen templates and on the real evaluation queries, at 2.26 ms per query.
 
 ---
 
@@ -314,7 +314,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 
 **Fix (AI-written):** Investigate shows source coverage per trial in the evidence (registry / publications / FDA reviews) and the curated known gaps from configs/corpus.yaml. Tested on my database: the query now shows DAPA-MI with 0 publications and its known-gap note.
 
-**By me:** *[TO FILL IN]*
+**By me:** I reported these gaps from my Mac screenshots (reviewed with a second Claude chat). The fix was tested on my database: DAPA-MI now shows 0 publications with its known-gap note.
 
 ---
 
@@ -333,9 +333,9 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 
 **AI mistake caught during the work**: a regex written through a Python string turned `\b` into a backspace character; found by testing, and the whole repo was checked for the same error.
 
-**By me:** *[TO FILL IN: rebuild + dev check results; did the HFimpEF rows become "scope"?]*
+**By me:** I rebuilt the database and ran the dev check on the server; the HFimpEF rows are now classified as scope (see P7c, What worked).
 
-**P7b (same session):** a second Claude chat reviewing my Compare-retrievers screenshots found FDA "Patient Counseling Information" text crowding out results for a lay question. These label sections (patient counselling, medication guide, instructions for use) are now excluded from search like other back-matter (kept in the database). Note: the line above about the API decision was written by the AI before I decided; my actual decision: *[TO FILL IN]*.
+**P7b (same session):** a second Claude chat reviewing my Compare-retrievers screenshots found FDA "Patient Counseling Information" text crowding out results for a lay question. These label sections (patient counselling, medication guide, instructions for use) are now excluded from search like other back-matter (kept in the database). Note: the line above about the API decision was written by the AI before I decided; my actual decision: no paid LLM API. Everything runs locally (Qwen2.5 via transformers, with the template generator as baseline), so the system works offline, needs no API key or budget, and the results can be reproduced on a laptop.
 
 ---
 
@@ -345,7 +345,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What worked**: scope classification of DELIVER 0.82/0.83, HRQoL tertile 0.83, HFimpEF results; EMPULSE reporting difference; DELIVER CV death corroborated by FDA; 14 primary outcomes unchanged; eval rebuilt 53/15.
 **What the review found**: a false fact (FDA total-events rate ratio 0.75 shown as DAPA-HF CV death, significant), duplicate conflicts, NT-proBNP result missed for D07, number noise on list questions, a misleading out-of-scope warning (DistilBERT error on D14).
 **Fix (AI-written)**: total-events rule for text frames (needs DB rebuild), frame de-duplication, structured registry lookup step for the asked outcome, graph-only answers for list questions, stricter out-of-scope warning. All decided on dev queries.
-**By me:** *[TO FILL IN]*
+**By me:** I ran the rebuild and dev check on the server and sent `dev_check.md` for review. I accepted the fixes; my re-run after them is the input for P7d (commit 0bc7da9).
 
 ---
 
@@ -355,7 +355,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What worked**: D05's false total-events fact is gone; D12 has no duplicate conflicts; the win-ratio list question shows graph links.
 **What the review found** (checked against the source sentences in the database): DAPA-HF "CV death" facts HR 0.72 / 0.90 / 0.63 were really a sensitivity analysis and an NYHA subgroup of the *primary composite*; EMPULSE NT-proBNP still missing (registry title spelled "NTproBNP"); stroke / serious-adverse-event questions showed unrelated outcomes; no missing-result line for "compare X and Y on Z"; a subgroup result anchored over the overall one; no graph path for sponsors.
 **Fix (AI-written)**: primary-endpoint placeholder resolved from the registry (only if unique), `sensitivity` scope, vocabulary additions, no fall-back to unrelated outcomes, missing check for asked outcomes, anchor ordering, sponsor paths, passages in the check output. Regression test `tests/test_p7d_frames.py` uses the real sentences. Decided on dev queries only.
-**By me:** *[TO FILL IN]*
+**By me:** I re-ran the dev check after the P7c fixes and sent it for review. I accepted these fixes; my re-run is the input for P7e (commit 9b11660).
 
 ---
 
@@ -365,7 +365,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What worked**: D05 now reports DAPA-HF has no CV-death result; D07 NT-proBNP 0.90 (0.82–0.98); D10 lists the 5 AstraZeneca trials from the graph; D13 reports stroke as missing; the 0.72 sensitivity analysis is explained as scope.
 **What the review found** (checked against the stored sentences): DAPA-HF "CV death HR 0.85" is a worst-case sensitivity analysis; D14 shows the iron-deficient subgroup HR as the overall primary-endpoint fact (scope decided per sentence); a sentence fragment labelled the primary composite as worsening HF; D12 never says which result each asked number is.
 **Fix (AI-written)**: scope per estimate (overall marker, subgroup wording, P for interaction, sensitivity), fragment joining, number-to-result note, cross-trial inference with text anchors. Regression tests on the real sentences. Dev queries only.
-**By me:** *[TO FILL IN]*
+**By me:** I re-ran the dev check after P7d and sent it for review. I accepted these fixes; my re-run is the input for P7f.
 
 ---
 
@@ -375,7 +375,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What the AI found**: `eval.build_eval` wrote every item back with `verified: false`, and it was in every run sequence since P5. Nothing had been marked yet, so nothing was lost.
 **Fix (AI-written)**: marks are kept across rebuilds while the item (query, reference answer, values, behaviour, evidence) is unchanged; a changed item becomes unverified again and is listed. The checklist shows [x] for verified items.
 **Disclosed limits of P5 (AI-drafted eval set)**: see docs/UNDERSTANDING.md, "Eval set: what is and is not checked".
-**By me:** *[TO FILL IN]*
+**By me:** I asked the question that exposed this bug. My verification marks (T35–T53) are kept in `eval/queries.jsonl` across rebuilds and ticked in the checklist.
 
 ---
 
@@ -385,17 +385,17 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What worked**: D14 now shows DAPA-HF's overall primary result 0.74 (0.65–0.85) as the fact and the iron-deficient 0.74 (0.58–0.92) as a subgroup; D12 states which result each asked number belongs to.
 **What the review found**: P7e's per-estimate scope lost the subgroup for later estimates in a sentence → "the DELIVER hazard ratio one" showed a false GENUINE CONTRADICTION (HFimpEF total events 0.68 vs overall 0.77, NLI 0.949) and an unexplained CV-death conflict. The remaining false DAPA-HF facts (CV death 0.85, worsening HF 0.74) came from sentences cut at a chunk start.
 **Fix (AI-written)**: subgroup phrase anywhere earlier in the sentence applies; cut-off chunk-start sentences give no frame; same estimate in another population = scope; NLI cannot overrule two results with the same conclusion. Regression tests on the real sentences.
-**By me:** *[TO FILL IN]*
+**By me:** I re-ran the dev check after this fix; P8 started once P7 was clean.
 
 ---
 
 ## P8: Generated answers + verification (4F) (2026-12-14, 12:00)
 
-**What I asked**: P8 after P7 was clean. Decision on the LLM: the AI first recommended "extractive only"; after re-reading the brief (4F "self-evaluating response generation"; 4G "model size, context length, generation latency") it corrected this to a small LOCAL model. **My decision:** local Qwen2.5 (0.5B / 1.5B), no API key; template generator as baseline. *[TO FILL IN: confirm in your own words]*
+**What I asked**: P8 after P7 was clean. Decision on the LLM: the AI first recommended "extractive only"; after re-reading the brief (4F "self-evaluating response generation"; 4G "model size, context length, generation latency") it corrected this to a small LOCAL model. **My decision:** local Qwen2.5 (0.5B / 1.5B), no API key; template generator as baseline. Confirmed: I chose a small local model instead of an API because the brief asks for self-evaluating response generation and for reporting model size, context length and latency, which I can only measure for a model I run myself. The template stays as the baseline and as the fallback.
 **What the AI generated**: `src/llm/generate.py` (sources from original chunk text, prompt, template baseline, transformers generator, cache), `src/verification/verifier.py` (citation / numbers / trial / NLI checks, absence claims, answer-level decision), `backend.answer()` (retry with larger k, abstain), Answer section in the app, `scripts/eval_verifier.py` (independent evaluation with corrupted reference claims + ablation), `scripts/p8_check.py`, `tests/test_verifier.py`; P7g frame fixes (association estimates, "the composite endpoint", subgroup-only facts).
 **Verification by the AI (sandbox, old DB, no NLI, no model)**: unit tests; template answers on dev queries; verifier evaluation found and fixed its own bugs (direction corruption flipped "Reduced" inside "EMPEROR-Reduced"; "6" of "6MWD" read as a number; snippets located in only the first matching chunk).
 **Results to check on the server**: `results/p8_verifier/verifier_report.md` (with NLI), `results/p8_answers/dev_answers.md` (template vs Qwen 0.5B).
-**By me:** *[TO FILL IN]*
+**By me:** I ran P8 on the server and sent `verifier_report.md` and `dev_answers.md` for review (see P8b).
 
 ---
 
@@ -404,7 +404,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What I sent**: verifier table with NLI (test), `dev_answers.md` (template vs Qwen2.5-0.5B).
 **What the review found**: NLI as a hard gate raised false alarms on correct sentences from 4/55 to 19/55 (F1 0.965 → 0.935) while catching 3/9 direction flips; Qwen 0.5B abstained on every dev query and used invented citation tags; template answers exposed two source-window bugs; the "composite endpoint" rule never matched the real text (line break).
 **Fix (AI-written)**: sentence-level NLI premise; NLI gate vs warning decided on the DEV split by a rule stated in advance; stricter prompt with a worked example; Qwen 1.5B/3B added; source windows anchored on value + CI, one per estimate; whitespace-tolerant frame patterns. Tests added.
-**By me:** *[TO FILL IN]*
+**By me:** I ran the second P8 run on the server and sent the dev NLI decision, the test verifier table and the dev answers for template / Qwen 0.5B / 1.5B (see P8c).
 
 ---
 
@@ -414,7 +414,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **P8c fixes (AI-written, from DEV outputs only)**: qualitative sentences without a citation are now unsupported (D02 "Yes, the drug helped…" passed unchecked); graph links merged into one source (D03 was rejected although correct).
 **P9 (AI-written)**: `scripts/run_experiments.py` for all 4G experiments and section-5 metrics; every choice on dev, test only reported; system frozen before reading test results.
 **Seen in the sandbox preview, not fixed on purpose (test items)**: T51/T52 should abstain but get unrelated, correctly cited facts → the verifier checks support, not relevance. Also: T50 (partial_missing) and T51 (abstain) ask structurally the same thing (a source type that is missing for a trial) but have different expected behaviours → *[TO CHECK when verifying T50/T51]*.
-**By me:** *[TO FILL IN]*
+**By me:** I ran `scripts/run_experiments.py` on the server. Choices were fixed on dev before I read the test results.
 
 ---
 
@@ -424,24 +424,24 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **P8c fixes (AI-written, from DEV outputs only)**: qualitative sentences without a citation are now unsupported (D02 "Yes, the drug helped…" passed unchecked); graph links merged into one source (D03 was rejected although correct).
 **P9 (AI-written)**: `scripts/run_experiments.py` for all 4G experiments and section-5 metrics; every choice on dev, test only reported; system frozen before reading test results.
 **Seen in the sandbox preview, not fixed on purpose (test items)**: T51/T52 should abstain but get unrelated, correctly cited facts → the verifier checks support, not relevance. Also: T50 (partial_missing) and T51 (abstain) ask structurally the same thing (a source type that is missing for a trial) but have different expected behaviours → *[TO CHECK when verifying T50/T51]*.
-**By me:** *[TO FILL IN]*
+**By me:** I ran `scripts/run_experiments.py` on the server. Choices were fixed on dev before I read the test results.
 
 ---
 
 ## P10: Final configuration, report, documentation (2026-12-14, 13:30)
 
 **What I sent**: `p9_results.zip` (all P9 reports and per-item results).
-**Decisions made on DEV by the AI's pre-stated rules, checked by me**: generator = template first, Qwen 1.5B when the template has nothing (dev value accuracy 0.545 vs 0.455 template); context 3 passages × 300 chars; chunk size 256; MiniLM kept; flat index. *[TO FILL IN: I agree / changed …]*
+**Decisions made on DEV by the AI's pre-stated rules, checked by me**: generator = template first, Qwen 1.5B when the template has nothing (dev value accuracy 0.545 vs 0.455 template); context 3 passages × 300 chars; chunk size 256; MiniLM kept; flat index. I agree. One later change: after the P10e rerun, the same pre-specified dev tie-break chose 6 passages × 1200 characters instead of 3 × 300, and I followed the rule rather than overriding it (see P10g). The generator choice (template first, then Qwen 1.5B) is unchanged.
 **What the AI generated**: `auto:` generator with a template fallback when no model can be loaded; float16 on Apple Silicon; `scripts/warmup.py`; `docs/REPORT.md` (all numbers from results/), `data/DATASET_CARD.md`, `docs/AI_USAGE_DECLARATION.md`, `docs/DEMO_SCRIPT.md`, `docs/CHEAT_SHEET.md`, new README; references completed (Qwen licences, DistilBERT, DeBERTa-v3, SBERT, MiniLM, BGE, Qwen2.5 report).
 **Corrections during writing**: removed report statements not backed by measurements (parameter totals, index sizes, the content of the T52 answer).
-**By me:** *[TO FILL IN: read the report; fill the student fields; verification status]*
+**By me:** Verification status: 19 of 53 test items verified by hand (T35–T53); see P10i.
 
 ---
 
 ## P10: Final configuration, report, documentation (2026-12-14, 13:30–15:15)
 
 **What I sent**: the P9 results (`6ebdda1`), later a second complete run (`03062cb`, official).
-**Decisions made on DEV by rules stated in advance, checked by me**: generator = template first, Qwen 1.5B when the template has nothing (dev value accuracy 0.545 vs 0.455 template); context 3 passages × 300 characters; chunk size 256; MiniLM kept; flat index. *[TO FILL IN: I agree / changed …]*
+**Decisions made on DEV by rules stated in advance, checked by me**: generator = template first, Qwen 1.5B when the template has nothing (dev value accuracy 0.545 vs 0.455 template); context 3 passages × 300 characters; chunk size 256; MiniLM kept; flat index. I agree. One later change: after the P10e rerun, the same pre-specified dev tie-break chose 6 passages × 1200 characters instead of 3 × 300, and I followed the rule rather than overriding it (see P10g). The generator choice (template first, then Qwen 1.5B) is unchanged.
 **What the AI generated**:
 - `auto:` generator (template fallback when no model can be loaded); float16 on Apple Silicon; `scripts/warmup.py`;
 - `docs/REPORT.md`, `data/DATASET_CARD.md`, `docs/AI_USAGE_DECLARATION.md`, `docs/DEMO_SCRIPT.md`, `docs/CHEAT_SHEET.md`, new README;
@@ -453,7 +453,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - Removed report statements not backed by measurements (parameter totals, index sizes, the content of the T52 answer).
 - Two P9 runs with identical code differed slightly. Cause: Python's per-process string-hash randomisation changes tie order (named trials kept in a set). `03062cb` is the official run; the variance is documented in report §6.4b.
 
-**By me:** *[TO FILL IN]*
+**By me:** I asked for this check against the brief. The unmet requirement (verified reference answers) I did myself: 19 of 53 test items, T35–T53, checked by hand.
 
 ---
 
@@ -464,7 +464,7 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 full plan 7/7 (value accuracy 1.0), one retrieval 5/7 (0.75), one passage 4/7 (0.25). On dev (4 questions), full =
 one retrieval, and one passage was worse.
 **What the AI changed**: report §6.5 and the cheat sheet, with the small-sample caveat. (The sandbox preview had suggested value accuracy might be *lower* with the full plan; the server run did not confirm this.)
-**By me:** *[TO FILL IN]*
+**By me:** I ran `python -m scripts.run_experiments decomposition` at commit d57a416 on the server and sent the output; report §6.5 uses these numbers.
 
 ---
 
@@ -476,7 +476,7 @@ one retrieval, and one passage was worse.
 - On macOS the default generator is the template and no model is loaded on a cache miss (`TT_GENERATOR`, `TT_ALLOW_LLM=1` override).
 - Tests added. The first pattern also matched "enrolment" and caught T34 (a threshold question), which was visible in the list of affected eval items. It was narrowed and the change is reported (report §7.3).
 **Needs**: one server rerun of `run_experiments generation` and `decomposition` so the report matches the code.
-**By me:** *[TO FILL IN]*
+**By me:** I found the Qwen 1.5B/3B segfault and the D06 problem myself on the Mac and asked for the template as the Mac default. The server rerun of generation and decomposition was done afterwards (P10g).
 
 ## P10f (2026-12-14): T44 evidence extended after manual verification
 - **By me:** verified T44 on ClinicalTrials.gov (NCT03619213): HR 0.82 (0.73–0.92), p 0.0008, full analysis set, 3131 + 3132; HR 0.83 (0.73–0.95), p 0.0085, LVEF < 60%, 2200 + 2172; Baseline Characteristics total 6263. Marked T44 verified.
@@ -487,7 +487,7 @@ one retrieval, and one passage was worse.
 - **What changed:** the dev context grid. 6 × 1200 and 3 × 300 tie on value accuracy (0.364) and open questions answered (1.0); the fixed tie-break (fewer unsupported sentences, 0.222 vs 0.238) now picks 6 × 1200, where 03062cb picked 3 × 300. Cause: the P10e answer-type check changes the prompts of D06/D14, plus the run-to-run variance of §6.4b.
 - **Decision:** the pre-specified dev rule is followed (config changed to 6 passages × 1200 chars), not overridden after seeing the result. Generator choice unchanged (template → 1.5B; computed per item from generation.json, the same computation reproduces the 03062cb values 0.545 / 0.61 / 0.075).
 - **By Claude:** REPORT §6.4b, §6.7 table and text, §7.3 measured effect of P10e (template abstains on D06, D14, T03, T25, T37; the 1.5B then answers D06/T03 with a wrong value), §8 config row; CHEAT_SHEET, UNDERSTANDING, DEMO_SCRIPT numbers; configs/default.yaml.
-- **By me:** *[TO FILL IN: numbers in REPORT §6.7 checked against results/p9/report_generation.md]*
+- **By me:** On 14 Dec I compared report §6.7 with `results/p9/report_generation.md` on my Mac (Claude helped compare the screenshots). The context grid and all four generator rows on test match, apart from rounding. The final Template → Qwen 1.5B row (0.634) comes from `generation.json` and is not in that file.
 
 ## P10h (2026-12-14): T45 verified, answer made precise
 - **By me:** checked T45 on ClinicalTrials.gov (NCT03057951, outcome 1: HR 0.79, 95.03% CI 0.69 to 0.90, p 0.0003, randomised set, 2991 + 2997) and in PMC9890225 (Table 3 "Landmark analysis": 0.80 (0.70, 0.92), 390/2912 vs 468/2881; footnote: only patients with a week-4 SBP measurement and no event before it).
