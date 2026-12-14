@@ -45,7 +45,7 @@ COMPOSITES = [({"cv_death", "total_hhf"}, "total_hhf_and_cv_death"),            
               ({"cv_death", "hhf"}, "cv_death_or_hhf")]
 OUTCOME_PRIORITY = ["cv_death_or_hhf", "cv_death_or_worsening_hf", "total_hhf_and_cv_death", "total_hhf", "clinical_benefit",
                     "kccq_tss", "kccq_pls", "kccq_css", "kccq_oss", "kccq",
-                    "six_min_walk", "nt_probnp", "egfr", "physical_activity", "all_cause_death", "worsening_hf", "hhf", "cv_death"]
+                    "six_min_walk", "nt_probnp", "egfr", "physical_activity", "stroke", "serious_adverse_events", "all_cause_death", "worsening_hf", "hhf", "cv_death"]
 
 
 @dataclass

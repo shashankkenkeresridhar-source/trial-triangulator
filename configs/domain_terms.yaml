@@ -61,7 +61,10 @@ outcomes:
   six_min_walk: [6-minute walk distance, six-minute walk distance, 6-minute walk test, 6MWD, 6MWT, 6-min walk,
                  distance walked in 6 minutes, distance walked in six minutes, 6-minutes-walking-test, 6-minute walk]
   egfr: [estimated glomerular filtration rate, eGFR slope, eGFR]
-  nt_probnp: [NT-proBNP, N-terminal pro-B-type natriuretic peptide, N-terminal pro b-type natriuretic peptide]
+  nt_probnp: [NT-proBNP, NTproBNP, NT proBNP, N-terminal pro-B-type natriuretic peptide, N-terminal pro b-type natriuretic peptide,
+              N-terminal pro-brain natriuretic peptide, N-terminal pro brain natriuretic peptide]
+  stroke: [stroke, strokes]
+  serious_adverse_events: [serious adverse events, serious adverse event, SAEs, SAE, serious side effects]
   clinical_benefit: [clinical benefit, win ratio, hierarchical composite, hierarchical primary composite]
   physical_activity: [accelerometer, physical activity, step count]
 

@@ -186,7 +186,7 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
                     if r["frame_id"] not in have:
                         have.add(r["frame_id"])
                         frames.append(dict(r) | {"retrieved": False})
-            frames = [f for f in frames if f.get("outcome_canonical") in p["outcomes"]] or frames
+            frames = [f for f in frames if f.get("outcome_canonical") in p["outcomes"]]   # P7d: no fall-back to unrelated results
         frames += registry_siblings(engine, frames)
         # P7c: the same sentence can sit in two chunks (overlap) -> keep one frame per distinct result
         uniq, seen_k = [], set()
@@ -267,7 +267,7 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
                            f"{len(cov['trials'])} trials; the plan retrieved per trial and found {len(cov['decomposed'])}.")
     asked = p["outcomes"]
     for t in p["trials"]:
-        if asks_for_result(query) and not any(g["trial_id"] == t and (not asked or g["outcome"] in asked) for g in tri):
+        if (asks_for_result(query) or asked) and not any(g["trial_id"] == t and (not asked or g["outcome"] in asked) for g in tri):
             missing.append(f"No extracted result for {label_trial(t)}" + (f" on {', '.join(asked)}" if asked else "") + ".")
     if not results:
         missing.append("Nothing retrieved: the corpus may not cover this question.")

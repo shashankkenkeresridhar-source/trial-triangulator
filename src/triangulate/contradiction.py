@@ -145,7 +145,11 @@ def triangulate(frames: list[dict], nli=None) -> list[dict]:
     out = []
     for (trial, outcome), fs in sorted(groups.items()):
         reg = [f for f in fs if f.get("method") == "registry_structured"]
-        anchors = [f for f in reg if (f.get("scope") or "overall") == "overall"] or reg or fs[:1]
+        # P7d: with no registry frame the anchor was simply the first frame, so a subgroup result (DELIVER HFimpEF
+        # rate ratio 0.68) could become the fact and the overall FDA result (0.77) the 'explained' one.
+        rank = {"publication": 0, "fda": 1}
+        rest = sorted(fs, key=lambda f: ((f.get("scope") or "overall") != "overall", rank.get(f.get("source_type"), 2)))
+        anchors = [f for f in reg if (f.get("scope") or "overall") == "overall"] or reg or rest[:1]
         comps = []
         for f in fs:
             if f in anchors:

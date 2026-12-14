@@ -1,5 +1,5 @@
 {
-  "run": "2026-12-14T09:50:25",
+  "run": "2026-12-14T10:02:02",
   "config_hash": "cec2cc99d5",
   "searchable_chunks": 1051,
   "new_chunks_this_run": 1051,
@@ -7,19 +7,19 @@
     "sentence-transformers/all-MiniLM-L6-v2": {
       "device": "cuda",
       "dim": 384,
-      "load_seconds": 8.67,
+      "load_seconds": 8.59,
       "added": 1051,
-      "encode_seconds": 0.775,
-      "chunks_per_second": 1356.1,
-      "rss_mb_increase": 1559.6
+      "encode_seconds": 0.811,
+      "chunks_per_second": 1295.9,
+      "rss_mb_increase": 1559.5
     },
     "BAAI/bge-small-en-v1.5": {
       "device": "cuda",
       "dim": 384,
       "load_seconds": 0.59,
       "added": 1051,
-      "encode_seconds": 1.674,
-      "chunks_per_second": 627.8,
+      "encode_seconds": 1.661,
+      "chunks_per_second": 632.8,
       "rss_mb_increase": 40.0
     },
     "NeuML/pubmedbert-base-embeddings": {
@@ -27,13 +27,13 @@
       "dim": 768,
       "load_seconds": 0.5,
       "added": 1051,
-      "encode_seconds": 2.846,
-      "chunks_per_second": 369.3,
-      "rss_mb_increase": 14.6
+      "encode_seconds": 2.851,
+      "chunks_per_second": 368.6,
+      "rss_mb_increase": 14.8
     }
   },
   "bm25": {
-    "seconds": 0.08,
+    "seconds": 0.079,
     "N": 1051,
     "vocabulary": 9319,
     "avgdl": 142.8

@@ -346,3 +346,13 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What the review found**: a false fact (FDA total-events rate ratio 0.75 shown as DAPA-HF CV death, significant), duplicate conflicts, NT-proBNP result missed for D07, number noise on list questions, a misleading out-of-scope warning (DistilBERT error on D14).
 **Fix (AI-written)**: total-events rule for text frames (needs DB rebuild), frame de-duplication, structured registry lookup step for the asked outcome, graph-only answers for list questions, stricter out-of-scope warning. All decided on dev queries.
 **By me:** *[TO FILL IN]*
+
+---
+
+## P7d: Fixes from the second dev check (2026-12-14, 11:30)
+
+**What I sent**: `dev_check.md` after P7c (commit 0bc7da9).
+**What worked**: D05's false total-events fact is gone; D12 has no duplicate conflicts; the win-ratio list question shows graph links.
+**What the review found** (checked against the source sentences in the database): DAPA-HF "CV death" facts HR 0.72 / 0.90 / 0.63 were really a sensitivity analysis and an NYHA subgroup of the *primary composite*; EMPULSE NT-proBNP still missing (registry title spelled "NTproBNP"); stroke / serious-adverse-event questions showed unrelated outcomes; no missing-result line for "compare X and Y on Z"; a subgroup result anchored over the overall one; no graph path for sponsors.
+**Fix (AI-written)**: primary-endpoint placeholder resolved from the registry (only if unique), `sensitivity` scope, vocabulary additions, no fall-back to unrelated outcomes, missing check for asked outcomes, anchor ordering, sponsor paths, passages in the check output. Regression test `tests/test_p7d_frames.py` uses the real sentences. Decided on dev queries only.
+**By me:** *[TO FILL IN]*

@@ -33,6 +33,7 @@ def main() -> int:
         L += [f"- EXPLAINED {c['category']}: {c['reason']} | {c['b']}" for c in r["explained"][:6]]
         L += [f"- MISSING {m[:160]}" for m in r["missing"]]
         L += [f"- INFERENCE {i[:160]}" for i in r["inferences"][:4]]
+        L += [f"- PASSAGE {x['rank']} {x['doc_id']} · {(x.get('heading') or '')[:60]}" for x in r["passages"][:3]]
         L.append("")
     out = resolve_path(config, "results_dir") / "p7_triangulation" / "dev_check.md"
     out.parent.mkdir(parents=True, exist_ok=True)

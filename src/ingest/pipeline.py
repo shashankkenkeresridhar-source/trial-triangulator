@@ -258,6 +258,7 @@ class Ingestor:
         t = lap("frames_relations", t)
 
         total = round(time.perf_counter() - t0, 3)
+        self.resolve_primary_placeholders()
         self.conn.execute("INSERT INTO ingest_log VALUES (?,?,?,?,?,?)",
                           (doc_id, datetime.now(timezone.utc).isoformat(timespec="seconds"), total,
                            json.dumps(timings), len(chunks), "ok"))
@@ -271,6 +272,18 @@ class Ingestor:
                 "meta": doc.meta, "seconds": total, "timings": timings}
 
     # ---------------------------------------------------------------- storage helpers
+    def resolve_primary_placeholders(self) -> int:
+        """P7d: a text frame about "the primary endpoint" gets the trial's registry primary outcome, but only when the
+        registry names exactly ONE primary outcome (DETERMINE has three -> left as primary_endpoint, never guessed)."""
+        n = 0
+        for (trial,) in self.conn.execute("SELECT DISTINCT trial_id FROM frames WHERE outcome_canonical='primary_endpoint'").fetchall():
+            prim = {r[0] for r in self.conn.execute("SELECT DISTINCT outcome_canonical FROM frames WHERE trial_id=? AND "
+                                                    "method='registry_structured' AND outcome_type='primary' AND outcome_canonical<>''", (trial,))}
+            if len(prim) == 1:
+                n += self.conn.execute("UPDATE frames SET outcome_canonical=? WHERE trial_id=? AND outcome_canonical='primary_endpoint'",
+                                       (prim.pop(), trial)).rowcount
+        return n
+
     def _store_document(self, doc: Document, path: Path, sha: str, text_path: Path | None, n_chunks: int,
                         extra_meta: dict | None, status: str) -> None:
         meta = {**doc.meta, **(extra_meta or {}), "status": status}

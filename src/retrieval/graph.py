@@ -60,6 +60,12 @@ class GraphRetriever:
             if t:
                 candidate_sets.append(t)
                 paths += [f"{x} -enrolled-> {pop}" for x in sorted(t)]
+        ql = query.lower()                    # P7d: "which trials were sponsored by AstraZeneca" (relation existed, no path)
+        for (sp,) in self.conn.execute("SELECT DISTINCT obj FROM relations WHERE pred='sponsored_by'").fetchall():
+            if sp and sp.lower() in ql:
+                t = {r[0] for r in self.conn.execute("SELECT DISTINCT subj FROM relations WHERE pred='sponsored_by' AND obj=?", (sp,))}
+                candidate_sets.append(t)
+                paths += [f"{x} -sponsored_by-> {sp}" for x in sorted(t)]
         if not by_label["TRIAL"] and by_label["OUTCOME"]:
             for out in by_label["OUTCOME"]:
                 t = self._trials_for("reports_effect_on", out, subject_is_trial=True)

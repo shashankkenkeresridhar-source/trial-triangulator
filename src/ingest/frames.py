@@ -47,6 +47,10 @@ SUBGROUP_RE = re.compile(
     r"|\bsub-?groups?\b|\bsub-?populations?\b|\btertiles?\b|\bquartiles?\b|\bHFimpEF\b"
     r"|\bLVEF\s*(?:of\s*)?[<>≤≥]|\b(?:Europe|Asia|North America|Latin America)\b|\baccording to\b[^,;()]{0,40}status",
     re.IGNORECASE)
+PRIMARY_RE = re.compile(r"\bprimary (?:composite |efficacy )?(?:end ?-?points?|outcomes?)\b", re.IGNORECASE)
+SENSITIVITY_RE = re.compile(r"sensitivity analys|worst[- ]case|per[- ]protocol analys|on[- ]treatment analys|"
+                            r"excluded from the primary (?:composite )?end ?point", re.IGNORECASE)
+PRIMARY_PLACEHOLDER = "primary_endpoint"   # resolved to the trial's registry primary outcome in the pipeline
 TOTAL_EVENTS_RE = re.compile(r"\brecurrent\b|\btotal (?:number of )?(?:\w+ ){0,3}events?\b|first and recurrent", re.IGNORECASE)
 TIME_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(weeks?|months?|days?|years?)\b", re.IGNORECASE)
 STAT_CANON = {"hazard ratio": "hazard_ratio", "hr": "hazard_ratio", "odds ratio": "odds_ratio", "or": "odds_ratio",
@@ -168,6 +172,13 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
             if not outcome_canon and tagger:
                 outcome_canon, outcome_text = canonical_outcome(sent, tagger)
             method = "regex_sentence"
+            # P7d: "sensitivity analyses for the primary endpoint ...: Deaths adjudicated as undetermined were excluded
+            # (HR 0.72 ...)" and "a subgroup analysis of the primary composite endpoint by NYHA class (HR 0.90 ...)":
+            # the nearest outcome WORD is "death", but the estimate is for the trial's PRIMARY endpoint.
+            seg_before = sent[prev_end:m.start()]
+            if PRIMARY_RE.search(seg_before) or (not canonical_outcome(seg_before, tagger)[0] if tagger else True) \
+                    and PRIMARY_RE.search(sent[:m.start()]):
+                outcome_canon, outcome_text, method = PRIMARY_PLACEHOLDER, PRIMARY_RE.search(sent[:m.start()]).group(0), "regex_sentence+primary_endpoint"
             if not outcome_canon and tagger and idx > 0:
                 # "The primary endpoint was CV death or HHF. In the per-protocol analysis the HR was 0.78 (...)"
                 prev = text[spans[idx - 1][0]:spans[idx - 1][1]]
@@ -194,7 +205,7 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
                 value=val, ci_low=lo, ci_high=hi, p_value=(p.group("op") + p.group("p")) if p else "",
                 evidence=sent.strip()[:1000], method=method,
                 ci_level=_float(m.group("pct")) if m.group("pct") else None,
-                scope="subgroup" if sub else "overall"))
+                scope="subgroup" if sub else ("sensitivity" if SENSITIVITY_RE.search(sent) else "overall")))
             if sub and not frames[-1].population:
                 frames[-1].population = sub.group(0).strip()[:80]
             prev_end = m.end()
