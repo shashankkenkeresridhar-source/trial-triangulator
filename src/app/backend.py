@@ -174,7 +174,29 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
                 ids = {(f["trial_id"], f["outcome_canonical"]) for f in frames
                        if f.get("method") == "registry_structured" and f.get("outcome_type") == want}
                 frames = [f for f in frames if (f.get("trial_id"), f.get("outcome_canonical")) in ids] or frames
+        # P7c structured lookup: the asked outcome(s) for every trial in play, straight from the registry frames,
+        # even if the chunk holding them was not in the top-k (D07: NT-proBNP in EMPULSE)
+        if p["outcomes"]:
+            in_play = p["trials"] or sorted({f["trial_id"] for f in frames if f.get("trial_id")})
+            have = {f["frame_id"] for f in frames}
+            for t in in_play:
+                for r in engine.conn.execute(
+                        f"SELECT f.*, c.heading FROM frames f JOIN chunks c ON c.chunk_id=f.chunk_id WHERE f.method='registry_structured' "
+                        f"AND f.trial_id=? AND f.outcome_canonical IN ({','.join('?' * len(p['outcomes']))})", (t, *p["outcomes"])):
+                    if r["frame_id"] not in have:
+                        have.add(r["frame_id"])
+                        frames.append(dict(r) | {"retrieved": False})
+            frames = [f for f in frames if f.get("outcome_canonical") in p["outcomes"]] or frames
         frames += registry_siblings(engine, frames)
+        # P7c: the same sentence can sit in two chunks (overlap) -> keep one frame per distinct result
+        uniq, seen_k = [], set()
+        for f in frames:
+            key = (f.get("trial_id"), f.get("outcome_canonical"), f.get("statistic_type"), f.get("value"),
+                   f.get("ci_low"), f.get("ci_high"), f.get("doc_id"), f.get("scope"))
+            if key not in seen_k:
+                seen_k.add(key)
+                uniq.append(f)
+        frames = uniq
         tri = triangulate([f for f in frames if f.get("trial_id")], get_nli(engine) if use_nli else None)
         seen_c, results = set(), []
         for st_ in p["steps"]:                 # passages of all steps, each chunk once
@@ -236,7 +258,7 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
         graph_answer = [{"link": path, "source": f"registry:{path.split('-> ')[-1]}" if "-> NCT" in path else "registry"}
                         for path in p["graph_paths"]]
         if not asks_for_result(query):
-            facts = []
+            facts, conflicts, explained, inferences = [], [], [], []   # a list question: the answer is the graph
     missing = []
     if p["decomposed"]:
         cov = p["coverage"]
@@ -249,7 +271,7 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
             missing.append(f"No extracted result for {label_trial(t)}" + (f" on {', '.join(asked)}" if asked else "") + ".")
     if not results:
         missing.append("Nothing retrieved: the corpus may not cover this question.")
-    if p["intent"] == "unanswerable":
+    if p["intent"] == "unanswerable" and (p["intent_confidence"] or 0) >= 0.9 and not p["trials"] and not p["outcomes"]:
         missing.append("The intent classifier judges this question out of scope for the corpus: treat any evidence with care.")
     ev_trials = list(dict.fromkeys(p["trials"] + [g["trial_id"] for g in tri]))
     coverage, known = source_coverage(engine, ev_trials[:8])

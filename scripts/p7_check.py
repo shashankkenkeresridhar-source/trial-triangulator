@@ -27,6 +27,7 @@ def main() -> int:
         pl = r["plan"]
         L += [f"## {q}", f"*{meta}* · intent **{pl['intent']}** ({pl['intent_source']}) · "
               f"{'decomposed: ' + str(len(pl['steps'])) + ' steps, coverage single ' + str(len(pl['coverage']['single'])) + ' / decomposed ' + str(len(pl['coverage']['decomposed'])) + ' of ' + str(len(pl['trials'])) if pl['decomposed'] else 'one step'}", ""]
+        L += [f"- GRAPH {g['link']}" for g in r.get("graph_answer", [])[:6]]
         L += [f"- FACT {f['trial']} · {f['outcome id']} · {f['estimate']} · scope {f['scope']} · {f['extraction']} · corroborated by {f['corroborated by']}" for f in r["facts"][:8]]
         L += [f"- CONFLICT {c['category']}: {c['reason']} | {c['a']} vs {c['b']}" for c in r["conflicts"][:6]]
         L += [f"- EXPLAINED {c['category']}: {c['reason']} | {c['b']}" for c in r["explained"][:6]]

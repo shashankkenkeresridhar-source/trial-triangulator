@@ -336,3 +336,13 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **By me:** *[TO FILL IN: rebuild + dev check results; did the HFimpEF rows become "scope"?]*
 
 **P7b (same session):** a second Claude chat reviewing my Compare-retrievers screenshots found FDA "Patient Counseling Information" text crowding out results for a lay question. These label sections (patient counselling, medication guide, instructions for use) are now excluded from search like other back-matter (kept in the database). Note: the line above about the API decision was written by the AI before I decided; my actual decision: *[TO FILL IN]*.
+
+---
+
+## P7c: Fixes from the first real P7 dev check (2026-12-14, 11:00)
+
+**What I sent**: rebuild output + `results/p7_triangulation/dev_check.md` (dev queries only).
+**What worked**: scope classification of DELIVER 0.82/0.83, HRQoL tertile 0.83, HFimpEF results; EMPULSE reporting difference; DELIVER CV death corroborated by FDA; 14 primary outcomes unchanged; eval rebuilt 53/15.
+**What the review found**: a false fact (FDA total-events rate ratio 0.75 shown as DAPA-HF CV death, significant), duplicate conflicts, NT-proBNP result missed for D07, number noise on list questions, a misleading out-of-scope warning (DistilBERT error on D14).
+**Fix (AI-written)**: total-events rule for text frames (needs DB rebuild), frame de-duplication, structured registry lookup step for the asked outcome, graph-only answers for list questions, stricter out-of-scope warning. All decided on dev queries.
+**By me:** *[TO FILL IN]*

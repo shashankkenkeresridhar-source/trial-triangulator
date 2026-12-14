@@ -47,6 +47,7 @@ SUBGROUP_RE = re.compile(
     r"|\bsub-?groups?\b|\bsub-?populations?\b|\btertiles?\b|\bquartiles?\b|\bHFimpEF\b"
     r"|\bLVEF\s*(?:of\s*)?[<>≤≥]|\b(?:Europe|Asia|North America|Latin America)\b|\baccording to\b[^,;()]{0,40}status",
     re.IGNORECASE)
+TOTAL_EVENTS_RE = re.compile(r"\brecurrent\b|\btotal (?:number of )?(?:\w+ ){0,3}events?\b|first and recurrent", re.IGNORECASE)
 TIME_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(weeks?|months?|days?|years?)\b", re.IGNORECASE)
 STAT_CANON = {"hazard ratio": "hazard_ratio", "hr": "hazard_ratio", "odds ratio": "odds_ratio", "or": "odds_ratio",
               "relative risk": "relative_risk", "risk ratio": "relative_risk", "rr": "relative_risk",
@@ -173,6 +174,14 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
                 outcome_canon, outcome_text = canonical_outcome(prev, tagger)
                 if outcome_canon:
                     method = "regex_sentence+previous_sentence_outcome"
+            # P7c: "...hospitalizations for HF (first and recurrent) events and CV death ... (Rate Ratio 0.75 ...)": the
+            # words right before the number say "CV death", but the estimate counts ALL events. A rate ratio, or a
+            # sentence about recurrent/total events, with an HF/CV-death outcome -> the total-events outcome.
+            stat_now = _canon_stat(m.group("stat")) if len(m.group("stat")) > 2 else STAT_CANON[m.group("stat").lower()]
+            if outcome_canon in ("cv_death", "hhf", "worsening_hf", "cv_death_or_hhf", "cv_death_or_worsening_hf") and \
+                    (TOTAL_EVENTS_RE.search(sent) and (stat_now == "rate_ratio" or TOTAL_EVENTS_RE.search(sent[prev_end:m.start()]))):
+                outcome_canon = "total_hhf_and_cv_death" if re.search(r"\b(?:CV|cardiovascular) death\b", sent, re.I) else "total_hhf"
+                method += "+total_events_rule"
             p = P_RE.search(sent[m.end():m.end() + 60])
             t = TIME_RE.search(sent)
             frames.append(Frame(
