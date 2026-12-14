@@ -47,7 +47,8 @@ SUBGROUP_RE = re.compile(
     r"|\bsub-?groups?\b|\bsub-?populations?\b|\btertiles?\b|\bquartiles?\b|\bHFimpEF\b"
     r"|\bLVEF\s*(?:of\s*)?[<>≤≥]|\b(?:Europe|Asia|North America|Latin America)\b|\baccording to\b[^,;()]{0,40}status",
     re.IGNORECASE)
-PRIMARY_RE = re.compile(r"\bprimary (?:composite |efficacy )?(?:end ?-?points?|outcomes?)\b", re.IGNORECASE)
+PRIMARY_RE = re.compile(r"\bprimary (?:composite |efficacy )?(?:end ?-?points?|outcomes?)\b"
+                        r"|\bthe composite end ?-?points?\b(?!\s+of)", re.IGNORECASE)   # P7g: FDA "the composite endpoint"
 OVERALL_RE = re.compile(r"\b(?:in the (?:trial|study) overall|overall population|whole (?:trial )?population|full analysis set|all randomi[sz]ed)\b", re.IGNORECASE)
 INTERACTION_RE = re.compile(r"\binteraction\b", re.IGNORECASE)   # a P for interaction = a subgroup comparison
 SENSITIVITY_RE = re.compile(r"sensitivity analys|worst\W{0,3}case|per[- ]protocol analys|on[- ]treatment analys|"
@@ -61,6 +62,11 @@ def _is_fragment(sent: str) -> bool:
     return sent.lstrip()[:1].islower() and not BULLET_RE.match(sent)
 
 
+# P7g: prognostic / association estimates compare PATIENTS with each other (top vs bottom fifth of NT-proBNP, a doubling
+# of ET-1, HFimpEF vs EF>40% "(REF)"), not drug vs placebo. In a sentence without a study drug they are not treatment effects.
+ASSOC_RE = re.compile(r"\bassociated with\b|\bdoubling\b|\bper (?:1[- ]?)?(?:SD|unit|log)\b|\brisk gradient\b|"
+                      r"\b(?:top|bottom|highest|lowest) (?:fifth|quintile|quartile|tertile|third)\b|\bas compared to those\b|"
+                      r"\(REF\)|\bindependent(?:ly)? predict", re.IGNORECASE)
 TOTAL_EVENTS_RE = re.compile(r"\brecurrent\b|\btotal (?:number of )?(?:\w+ ){0,3}events?\b|first and recurrent", re.IGNORECASE)
 TIME_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(weeks?|months?|days?|years?)\b", re.IGNORECASE)
 STAT_CANON = {"hazard ratio": "hazard_ratio", "hr": "hazard_ratio", "odds ratio": "odds_ratio", "or": "odds_ratio",
@@ -166,6 +172,8 @@ def text_frames(text: str, entities: list[Entity], doc_id: str, source_type: str
             if lo is None or hi is None or val is None or not (lo <= val <= hi):
                 continue        # not a point estimate with its interval -> skip (avoids false frames)
             ents = [e for e in entities if s_start <= e.start < s_end]
+            if ASSOC_RE.search(sent) and not any(e.label == "DRUG" and e.canonical != "placebo" for e in ents):
+                continue    # P7g: an association between patient characteristics and risk, not a drug effect
 
             def first(label: str) -> str:
                 return next((e.canonical for e in ents if e.label == label), "")

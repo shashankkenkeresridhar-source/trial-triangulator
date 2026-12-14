@@ -212,7 +212,7 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
                 "timepoint": (f.get("timepoint") or "")[:40], "source": f"{f['doc_id']} · {(f.get('heading') or '')[:40]}",
                 "extraction": "registry" if f.get("method") == "registry_structured" else "text",
                 "retrieved": "yes" if f.get("retrieved") else "no: other analysis of the same outcome",
-                "chunk_id": f["chunk_id"]} | (extra or {})
+                "chunk_id": f["chunk_id"], "_value": f.get("value")} | (extra or {})
 
     facts, conflicts, explained, inferences, uncertainty = [], [], [], [], []
     for g in tri:
@@ -223,13 +223,17 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
             inferences.append(inference_for(a))
             if a.get("method") != "registry_structured":
                 uncertainty.append(f"{label_trial(g['trial_id'])} · {g['outcome']}: only text-extracted evidence (no registry result).")
+            if (a.get("scope") or "overall") != "overall":     # P7g: e.g. DELIVER worsening HF 0.84 only in HFimpEF
+                uncertainty.append(f"{label_trial(g['trial_id'])} · {g['outcome']}: only a {a['scope']} result in the evidence "
+                                   f"({a.get('population') or 'see source'}); no overall result was found.")
         for c in g["comparisons"]:
             item = {"trial": label_trial(g["trial_id"]), "outcome": g["outcome"], "category": c["label"],
                     "reason": "; ".join(c["reasons"]), "a": f"{fmt_frame(c['anchor'])} [{c['anchor']['doc_id']}]",
                     "b": f"{fmt_frame(c['frame'])} [{c['frame']['doc_id']}]",
                     "b sentence": " ".join((c["frame"].get("evidence") or "").split())[:200]
                     if c["frame"].get("method") != "registry_structured" else "(registry)",
-                    "nli contradiction": c.get("nli_contradiction")}
+                    "nli contradiction": c.get("nli_contradiction"),
+                    "_chunk_id": c["frame"].get("chunk_id"), "_value": c["frame"].get("value")}
             if c["category"] in ("genuine_contradiction", "unexplained_difference"):
                 conflicts.append(item)
             elif c["category"] in EXPLAINED:
@@ -312,6 +316,54 @@ def investigate(engine: RetrievalEngine, query: str, k: int = 5, use_nli: bool =
             "uncertainty": list(dict.fromkeys(uncertainty)), "passages": passages, "coverage": coverage,
             "graph_answer": graph_answer,
             "graph": {"paths": p["graph_paths"]}}
+
+
+ABSTAIN_TEXT = ("The corpus does not contain enough verified evidence to answer this question. "
+                "See 'Missing information' for what was looked for.")
+
+
+def answer(engine: RetrievalEngine, query: str, k: int = 5, generator: str | None = None, use_nli: bool = True,
+           max_passages: int | None = None, context_chars: int | None = None, checks: tuple[str, ...] | None = None) -> dict:
+    """P8 (4F): investigate -> generate from numbered sources -> verify every claim -> if the verifier finds no
+    supported claim, or an asked trial/outcome has no evidence, retrieve again with a larger k -> answer / partial /
+    abstain. The investigation of the last round is returned too, so the UI shows the evidence behind the answer."""
+    from src.llm.generate import build_sources, generate, generation_dict
+    from src.verification.verifier import Verifier, claim_rows
+    vcfg, lcfg = engine.config.get("verification", {}), engine.config.get("llm", {})
+    generator = generator or lcfg.get("generator", "template")
+    max_passages = max_passages or lcfg.get("max_context_passages", 3)
+    context_chars = context_chars or lcfg.get("context_chars", 600)
+    nli = get_nli(engine) if use_nli else None
+    verifier = Verifier(engine.tagger, nli, checks or ("citation", "numbers", "entities", "nli"))
+    rounds, kk, prev_sig = [], k, None
+    for attempt in range(int(vcfg.get("max_retries", 2)) + 1):
+        inv_k = investigate(engine, query, kk, use_nli=use_nli)
+        sources_k, notes_k = build_sources(engine.conn, inv_k, max_passages, context_chars)
+        sig = tuple(s.text for s in sources_k)
+        if sig == prev_sig:                      # the larger k gave the generator nothing new: stop
+            rounds[-1]["note"] = f"retry with k={kk} found no new evidence"
+            break
+        prev_sig, inv, sources, notes = sig, inv_k, sources_k, notes_k
+        gen = generate(generator, query, inv, sources, notes, lcfg.get("max_new_tokens", 220))
+        with LOCK:
+            ver = verifier.verify_answer(gen.text, sources, inv["missing"])
+        gaps = [m for m in inv["missing"] if m.startswith("No extracted result") or m.startswith("Nothing retrieved")]
+        rounds.append({"round": attempt + 1, "k": kk, "sources": len(sources), "claims": len(ver["claims"]),
+                       "supported": ver["n_supported"], "unsupported": ver["n_unsupported"], "gaps": len(gaps),
+                       "generation s": round(gen.latency_s, 3), "cached": gen.cached, "note": ""})
+        if (ver["n_supported"] > 0 and not gaps) or ver["abstains"]:
+            break
+        kk *= int(vcfg.get("retry_top_k_multiplier", 2))
+    if ver["abstains"] or ver["n_supported"] == 0:
+        decision, shown = "abstain", ABSTAIN_TEXT
+    else:
+        decision = "partial" if (ver["n_unsupported"] or gaps) else "answer"
+        shown = ver["shown_answer"]
+    return {"query": query, "decision": decision, "answer": shown, "raw_answer": gen.text,
+            "generation": generation_dict(gen), "claims": claim_rows(ver), "support_rate": ver["support_rate"],
+            "rounds": rounds, "sources": [{"id": s.sid, "doc_id": s.doc_id, "heading": s.heading[:70], "kind": s.kind,
+                                           "text": s.text} for s in sources],
+            "investigation": inv, "generator": generator}
 
 
 def source_coverage(engine: RetrievalEngine, trials: list[str]) -> tuple[list[dict], list[str]]:

@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "[Empregolide Reduced (NCT03057951)]  \n[Empregolide Preserved (NCT03057977)]  \n\nThe results show that EMPEROR-Reduced has a significantly lower hazard ratio compared to EMPEROR-Preserved, indicating a reduced risk of hospitalization due to HF events. This suggests that EMPEROR-Reduced may be more effective in managing HF patients.",
+ "latency_s": 1.297,
+ "prompt_tokens": 1190,
+ "output_tokens": 94,
+ "device": "cuda",
+ "created": "2026-12-14T10:38:35"
+}

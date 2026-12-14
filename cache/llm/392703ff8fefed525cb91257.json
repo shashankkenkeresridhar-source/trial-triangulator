@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "[SNAP] The DAPA-HF study included 1,000 patients with heart failure who were iron-deficient.",
+ "latency_s": 0.389,
+ "prompt_tokens": 1170,
+ "output_tokens": 28,
+ "device": "cuda",
+ "created": "2026-12-14T10:38:37"
+}

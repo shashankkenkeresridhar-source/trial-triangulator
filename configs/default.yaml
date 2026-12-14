@@ -116,26 +116,21 @@ nlu:
 contradictions:
   numeric_relative_tolerance: 0.01  # 1%: absorbs rounding (e.g. 0.74 vs 0.736)
 verification:
-  entailment_threshold: 0.5         # initial; tuned on dev only
-  max_retries: 2
+  nli_contradiction_threshold: 0.5  # fixed before evaluation, not tuned (src/verification/verifier.py)
+  max_retries: 2                    # additional retrieval rounds when the verifier finds gaps / no supported claim
   retry_top_k_multiplier: 2
 
 # ---------------------------------------------------------------------
 # LLM: claude -> ollama -> extractive fallback (zero-key examiner mode)
 # ---------------------------------------------------------------------
 llm:
-  provider: auto                    # auto | claude | ollama | extractive
-  fallback_order: [claude, ollama, extractive]   # auto mode: first one that is available
-  claude:
-    api_key_env: ANTHROPIC_API_KEY
-    model: claude-sonnet-5-5        # cheaper alternative: claude-haiku-5-5
-  ollama:
-    host_env: OLLAMA_HOST           # default http://localhost:11434
-    model: qwen2.5:1.5b-instruct    # 4G size grid: qwen2.5:0.5b-instruct vs 1.5b-instruct vs Claude
-  temperature: 0.0
-  max_new_tokens: 500
-  timeout_seconds: 120
-  max_context_chunks: 6             # 4G grid {3, 6}
+  # P8: generator = a small LOCAL instruction model (no API key). template = deterministic baseline/fallback.
+  generator: template               # template | hf:Qwen/Qwen2.5-0.5B-Instruct | hf:Qwen/Qwen2.5-1.5B-Instruct
+  models: [Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-1.5B-Instruct]   # 4G model-size experiment
+  temperature: 0.0                  # greedy decoding -> repeatable
+  max_new_tokens: 220
+  max_context_passages: 3           # 4G context-length grid: passages {1, 3, 6} x chars {300, 600, 1200}
+  context_chars: 600
 
 # ---------------------------------------------------------------------
 # Evaluation

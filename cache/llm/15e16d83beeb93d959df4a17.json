@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "[EMPEROR-Preserved]",
+ "latency_s": 0.114,
+ "prompt_tokens": 848,
+ "output_tokens": 8,
+ "device": "cuda",
+ "created": "2026-12-14T10:38:36"
+}

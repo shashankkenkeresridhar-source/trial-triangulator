@@ -1,0 +1,454 @@
+{
+ "meta": {
+  "split": "test",
+  "items": 53,
+  "items_verified_by_student": 0,
+  "claims": 242,
+  "claims_by_kind": {
+   "gold": 55,
+   "number": 34,
+   "trial": 38,
+   "uncited": 55,
+   "fabricated": 51,
+   "direction": 9
+  },
+  "nli": true,
+  "seed": 13
+ },
+ "results": {
+  "citation only": {
+   "detection_rate": {
+    "direction": {
+     "flagged": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299
+     ]
+    },
+    "fabricated": {
+     "flagged": 0,
+     "n": 51,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.07
+     ]
+    },
+    "number": {
+     "flagged": 0,
+     "n": 34,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.102
+     ]
+    },
+    "trial": {
+     "flagged": 0,
+     "n": 38,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.092
+     ]
+    },
+    "uncited": {
+     "flagged": 55,
+     "n": 55,
+     "rate": 1.0,
+     "wilson95": [
+      0.935,
+      1.0
+     ]
+    }
+   },
+   "false_alarm_on_gold": {
+    "flagged": 0,
+    "n": 55,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.065
+    ]
+   },
+   "precision": 1.0,
+   "recall": 0.294,
+   "f1": 0.455,
+   "ms_per_claim": 0.35
+  },
+  "numbers only": {
+   "detection_rate": {
+    "direction": {
+     "flagged": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299
+     ]
+    },
+    "fabricated": {
+     "flagged": 51,
+     "n": 51,
+     "rate": 1.0,
+     "wilson95": [
+      0.93,
+      1.0
+     ]
+    },
+    "number": {
+     "flagged": 34,
+     "n": 34,
+     "rate": 1.0,
+     "wilson95": [
+      0.898,
+      1.0
+     ]
+    },
+    "trial": {
+     "flagged": 2,
+     "n": 38,
+     "rate": 0.053,
+     "wilson95": [
+      0.015,
+      0.173
+     ]
+    },
+    "uncited": {
+     "flagged": 4,
+     "n": 55,
+     "rate": 0.073,
+     "wilson95": [
+      0.029,
+      0.173
+     ]
+    }
+   },
+   "false_alarm_on_gold": {
+    "flagged": 4,
+    "n": 55,
+    "rate": 0.073,
+    "wilson95": [
+     0.029,
+     0.173
+    ]
+   },
+   "precision": 0.958,
+   "recall": 0.487,
+   "f1": 0.645,
+   "ms_per_claim": 0.4
+  },
+  "entities only": {
+   "detection_rate": {
+    "direction": {
+     "flagged": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299
+     ]
+    },
+    "fabricated": {
+     "flagged": 0,
+     "n": 51,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.07
+     ]
+    },
+    "number": {
+     "flagged": 0,
+     "n": 34,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.102
+     ]
+    },
+    "trial": {
+     "flagged": 38,
+     "n": 38,
+     "rate": 1.0,
+     "wilson95": [
+      0.908,
+      1.0
+     ]
+    },
+    "uncited": {
+     "flagged": 0,
+     "n": 55,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.065
+     ]
+    }
+   },
+   "false_alarm_on_gold": {
+    "flagged": 0,
+    "n": 55,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.065
+    ]
+   },
+   "precision": 1.0,
+   "recall": 0.203,
+   "f1": 0.338,
+   "ms_per_claim": 3.58
+  },
+  "nli only": {
+   "detection_rate": {
+    "direction": {
+     "flagged": 3,
+     "n": 9,
+     "rate": 0.333,
+     "wilson95": [
+      0.121,
+      0.646
+     ]
+    },
+    "fabricated": {
+     "flagged": 7,
+     "n": 51,
+     "rate": 0.137,
+     "wilson95": [
+      0.068,
+      0.257
+     ]
+    },
+    "number": {
+     "flagged": 13,
+     "n": 34,
+     "rate": 0.382,
+     "wilson95": [
+      0.239,
+      0.55
+     ]
+    },
+    "trial": {
+     "flagged": 11,
+     "n": 38,
+     "rate": 0.289,
+     "wilson95": [
+      0.17,
+      0.448
+     ]
+    },
+    "uncited": {
+     "flagged": 18,
+     "n": 55,
+     "rate": 0.327,
+     "wilson95": [
+      0.218,
+      0.459
+     ]
+    }
+   },
+   "false_alarm_on_gold": {
+    "flagged": 18,
+    "n": 55,
+    "rate": 0.327,
+    "wilson95": [
+     0.218,
+     0.459
+    ]
+   },
+   "precision": 0.743,
+   "recall": 0.278,
+   "f1": 0.405,
+   "ms_per_claim": 12.44
+  },
+  "citation+numbers": {
+   "detection_rate": {
+    "direction": {
+     "flagged": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299
+     ]
+    },
+    "fabricated": {
+     "flagged": 51,
+     "n": 51,
+     "rate": 1.0,
+     "wilson95": [
+      0.93,
+      1.0
+     ]
+    },
+    "number": {
+     "flagged": 34,
+     "n": 34,
+     "rate": 1.0,
+     "wilson95": [
+      0.898,
+      1.0
+     ]
+    },
+    "trial": {
+     "flagged": 2,
+     "n": 38,
+     "rate": 0.053,
+     "wilson95": [
+      0.015,
+      0.173
+     ]
+    },
+    "uncited": {
+     "flagged": 55,
+     "n": 55,
+     "rate": 1.0,
+     "wilson95": [
+      0.935,
+      1.0
+     ]
+    }
+   },
+   "false_alarm_on_gold": {
+    "flagged": 4,
+    "n": 55,
+    "rate": 0.073,
+    "wilson95": [
+     0.029,
+     0.173
+    ]
+   },
+   "precision": 0.973,
+   "recall": 0.759,
+   "f1": 0.853,
+   "ms_per_claim": 0.37
+  },
+  "citation+numbers+entities": {
+   "detection_rate": {
+    "direction": {
+     "flagged": 0,
+     "n": 9,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.299
+     ]
+    },
+    "fabricated": {
+     "flagged": 51,
+     "n": 51,
+     "rate": 1.0,
+     "wilson95": [
+      0.93,
+      1.0
+     ]
+    },
+    "number": {
+     "flagged": 34,
+     "n": 34,
+     "rate": 1.0,
+     "wilson95": [
+      0.898,
+      1.0
+     ]
+    },
+    "trial": {
+     "flagged": 38,
+     "n": 38,
+     "rate": 1.0,
+     "wilson95": [
+      0.908,
+      1.0
+     ]
+    },
+    "uncited": {
+     "flagged": 55,
+     "n": 55,
+     "rate": 1.0,
+     "wilson95": [
+      0.935,
+      1.0
+     ]
+    }
+   },
+   "false_alarm_on_gold": {
+    "flagged": 4,
+    "n": 55,
+    "rate": 0.073,
+    "wilson95": [
+     0.029,
+     0.173
+    ]
+   },
+   "precision": 0.978,
+   "recall": 0.952,
+   "f1": 0.965,
+   "ms_per_claim": 2.91
+  },
+  "full (all four)": {
+   "detection_rate": {
+    "direction": {
+     "flagged": 3,
+     "n": 9,
+     "rate": 0.333,
+     "wilson95": [
+      0.121,
+      0.646
+     ]
+    },
+    "fabricated": {
+     "flagged": 51,
+     "n": 51,
+     "rate": 1.0,
+     "wilson95": [
+      0.93,
+      1.0
+     ]
+    },
+    "number": {
+     "flagged": 34,
+     "n": 34,
+     "rate": 1.0,
+     "wilson95": [
+      0.898,
+      1.0
+     ]
+    },
+    "trial": {
+     "flagged": 38,
+     "n": 38,
+     "rate": 1.0,
+     "wilson95": [
+      0.908,
+      1.0
+     ]
+    },
+    "uncited": {
+     "flagged": 55,
+     "n": 55,
+     "rate": 1.0,
+     "wilson95": [
+      0.935,
+      1.0
+     ]
+    }
+   },
+   "false_alarm_on_gold": {
+    "flagged": 19,
+    "n": 55,
+    "rate": 0.345,
+    "wilson95": [
+     0.234,
+     0.477
+    ]
+   },
+   "precision": 0.905,
+   "recall": 0.968,
+   "f1": 0.935,
+   "ms_per_claim": 10.91
+  }
+ }
+}

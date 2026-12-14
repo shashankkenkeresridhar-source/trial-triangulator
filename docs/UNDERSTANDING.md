@@ -431,3 +431,30 @@ Value tolerance 0.005 (equal at two decimals): 0.82 vs 0.83 is a real difference
 - **Relevance labels are incomplete:** each item names one or two relevant snippets; other chunks may also answer it, so recall@k is a lower bound.
 - **Possible bias:** the items were written by the same AI that built the system, after retrieval existed. Disclosed in the report; the student's verification and the failure analysis are the counterweight.
 - **Changes after drafting:** only dev items were edited after seeing system output (D13 behaviour; the D05 cross-check fix was in the checker, not the item). Test items: `git log -- eval/draft_items.py`.
+
+
+## P8: generated answers and their verification (4F)
+
+**Pipeline** (`backend.answer`): investigate (P7) → numbered sources → generator → verifier → (retry with larger k) → answer / partial / abstain.
+
+- **Sources** (`src/llm/generate.py: build_sources`): one source per supported fact or explained difference, taken from the ORIGINAL chunk text (a window around the number), not from the extracted frame. So the verifier checks the generator against the documents, not against our own extraction. Plus the top passages (for questions that have no number, e.g. "are higher endothelin-1 levels bad news") and the knowledge-graph links.
+- **Generators:** `template` is the baseline: one sentence per fact, no model. It can only restate the extraction, so it abstains on questions whose answer is in a passage but not in a frame (D02, D08, D09, D15 in the sandbox check). `hf:Qwen/Qwen2.5-0.5B-Instruct` / `1.5B` are small local instruction models (transformers, greedy decoding, no API key). Every model answer is cached in `cache/llm/` (committed) with its latency and token counts, so the evaluation can be replayed without a GPU.
+- **Verifier** (`src/verification/verifier.py`): splits the answer into sentences and checks each against the sources it cites:
+  - *citation*: cites an existing source id;
+  - *numbers*: every number occurs in a cited source (numeric match, 0.8 = 0.80; source headings count, e.g. "Week 12");
+  - *entities*: every trial named belongs to a cited source;
+  - *NLI*: the cited source does not contradict the sentence (P ≥ 0.5, fixed in advance).
+  Sentences saying something is missing are accepted only if the missing-information check found that gap. Unsupported sentences are removed and listed with the reason.
+- **Additional retrieval / abstention:** no supported sentence, or an asked trial/outcome without evidence → retrieve again with k×2 (max 2 retries, stops early if the larger k gives the generator nothing new) → if still nothing supported: abstain.
+- **Why this is not "asking the LLM if it is right":** no check uses the generator. Three are deterministic rules; the fourth is a separate NLI model.
+
+**Independent evaluation** (`scripts/eval_verifier.py`): claims are not generated; they are the reference answers' sentences (should pass) and controlled corruptions of them (should fail): changed number, swapped trial, flipped direction, citation removed, invented result. Per check and per combination (ablation). Sandbox run on the test split without NLI (old DB, 0 items verified yet): citation+numbers+entities catch 100% of number, trial, uncited and fabricated corruptions, **0 of 9 direction flips** (no rule looks at wording: that is what NLI is for → the server run with NLI shows whether it helps), false alarms on 4 of 55 gold sentences:
+  - T37: "9718" is a sum (3730 + 5988); the verifier has no arithmetic, so derived numbers are flagged. Correct behaviour, but a limitation.
+  - T44 / T45: participant counts (6263, 4372, 5988) are in the reference answer but not in the evidence chunks → the reference item's evidence is incomplete (student check).
+  - T53: "text quality 0.03" comes from the corpus-gap note, not from a source.
+- **Known limits:** sentence splitting is rule-based; a claim that combines two sources' numbers must cite both; NLI on long registry chunks is weak (it was trained on short sentence pairs), so the number and trial rules carry most of the weight.
+
+### P7g (frame fixes shipped with P8)
+- Prognostic associations are not drug effects: "top fifth vs bottom fifth of NT-proBNP: HR 3.52", "a doubling of ET-1 was associated with HR 3.23", "HFimpEF vs EF > 40% (REF)" are skipped when the sentence names no study drug.
+- FDA "the composite endpoint" (without "of …") = the primary composite: the worst-case sensitivity HR 0.85 is now the primary endpoint's sensitivity analysis, not "CV death".
+- A fact that exists only for a subgroup (DELIVER worsening HF 0.84, HFimpEF) gets an uncertainty line: no overall result was found.

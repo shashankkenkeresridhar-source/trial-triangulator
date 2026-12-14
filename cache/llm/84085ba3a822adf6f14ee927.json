@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "[DAPA-HF] - Sponsored by AstraZeneca\n\n[NCT03036124] - Sponsored by AstraZeneca\n\n[NCT03619213] - Sponsored by AstraZeneca\n\n[NCT03877224] - Sponsored by AstraZeneca\n\n[NCT03877237] - Sponsored by AstraZeneca",
+ "latency_s": 1.224,
+ "prompt_tokens": 662,
+ "output_tokens": 89,
+ "device": "cuda",
+ "created": "2026-12-14T10:38:34"
+}

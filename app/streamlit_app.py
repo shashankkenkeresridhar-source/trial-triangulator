@@ -66,8 +66,14 @@ with st.sidebar:
                         help="cross-encoder/nli-deberta-v3-small; only used when two text-extracted results differ and no rule explains why")
     st.caption(f"Embedding model: `{config['retrieval']['dense']['embedding_model']}`")
     st.divider()
-    st.caption("Mode: **extractive** (no LLM yet). Answers are the extracted evidence, compared across sources by the "
-               "contradiction engine. Generated, verified answers (4F) come in P8.")
+    gen_opts = ["template"] + [f"hf:{m}" for m in config["llm"].get("models", [])]
+    generator = st.selectbox("Answer generator", gen_opts, index=gen_opts.index(config["llm"].get("generator", "template"))
+                             if config["llm"].get("generator", "template") in gen_opts else 0,
+                             help="template = deterministic baseline (restates the extracted evidence). hf:… = small local "
+                                  "instruction model (no API key); first use downloads it. Every answer is verified claim by claim.")
+    st.caption("Every generated sentence is checked against the sources it cites (citation, numbers, trial names, NLI). "
+               "Unsupported sentences are removed; if nothing is supported the system retrieves again with a larger k, "
+               "then abstains.")
 
 if not resolve_path(config, "sqlite_db").exists():
     st.error("No database yet. Build it first: `python -m scripts.build_corpus_db` and `python -m scripts.build_index`.")
@@ -83,9 +89,29 @@ with tab_inv:
     pick = st.selectbox("Example (development queries)", [""] + ex, index=0)
     query = st.text_input("Question", value=pick, placeholder="e.g. What was the primary outcome hazard ratio in DELIVER?")
     if st.button("Investigate", type="primary") and query.strip():
-        with st.spinner("Planning, retrieving, comparing…"):
-            st.session_state["inv"] = B.investigate(engine, query.strip(), k, use_nli=use_nli)
-    res = st.session_state.get("inv")
+        with st.spinner("Planning, retrieving, comparing, generating, verifying…"):
+            ans = B.answer(engine, query.strip(), k, generator=generator, use_nli=use_nli)
+            st.session_state["ans"], st.session_state["inv"] = ans, ans["investigation"]
+    res, ans = st.session_state.get("inv"), st.session_state.get("ans")
+    if ans:
+        st.subheader("Answer (generated, then verified claim by claim)")
+        badge = {"answer": "✅ answer", "partial": "⚠️ partial answer", "abstain": "⛔ abstains"}[ans["decision"]]
+        g = ans["generation"]
+        st.markdown(f"**{badge}** · generator `{ans['generator']}` · {g['latency_s']:.2f} s"
+                    + (" (cached)" if g["cached"] else "") + (f" · {g['prompt_tokens']} prompt tokens" if g["prompt_tokens"] else "")
+                    + (f" · supported claims {ans['support_rate']:.0%}" if ans["support_rate"] is not None else ""))
+        st.info(ans["answer"])
+        with st.expander(f"Verification: {len(ans['claims'])} claims · retrieval rounds {len(ans['rounds'])}", expanded=ans["decision"] != "answer"):
+            st.dataframe(pd.DataFrame(ans["claims"]), hide_index=True, width="stretch")
+            st.dataframe(pd.DataFrame(ans["rounds"]), hide_index=True)
+            if ans["raw_answer"] != ans["answer"]:
+                st.markdown("**Raw generator output (before removing unsupported claims):**")
+                st.code(ans["raw_answer"], language=None, wrap_lines=True)
+        with st.expander(f"Sources given to the generator ({len(ans['sources'])})"):
+            for s_ in ans["sources"]:
+                st.markdown(f"**[{s_['id']}]** `{s_['doc_id']}` · {s_['heading']} · *{s_['kind']}*")
+                st.caption(s_["text"])
+        st.divider()
     if res:
         pl, r = res["plan"], res["router"]
         c1, c2, c3, c4 = st.columns([1, 1, 2, 1])
@@ -105,19 +131,19 @@ with tab_inv:
             st.markdown("**From the knowledge graph** (each link comes from a registry record):")
             st.dataframe(pd.DataFrame(res["graph_answer"]), hide_index=True)
         if res["facts"]:
-            st.dataframe(pd.DataFrame(res["facts"]), hide_index=True, width="stretch")
+            st.dataframe(pd.DataFrame(res["facts"]).filter(regex="^[^_]"), hide_index=True, width="stretch")
         else:
             if not res.get("graph_answer"):
                 st.info("No extracted result for this question in the retrieved evidence.")
         st.subheader("2 · Conflicting evidence")
         if res["conflicts"]:
             st.error(f"{len(res['conflicts'])} difference(s) that scope, time, measure or reporting cannot explain")
-            st.dataframe(pd.DataFrame(res["conflicts"]), hide_index=True, width="stretch")
+            st.dataframe(pd.DataFrame(res["conflicts"]).filter(regex="^[^_]"), hide_index=True, width="stretch")
         else:
             st.success("No genuine or unexplained conflicts among the extracted results.")
         if res["explained"]:
             with st.expander(f"Apparent conflicts that are explained ({len(res['explained'])}): scope, terminology, reporting, time, different measure, different trial"):
-                st.dataframe(pd.DataFrame(res["explained"]), hide_index=True, width="stretch")
+                st.dataframe(pd.DataFrame(res["explained"]).filter(regex="^[^_]"), hide_index=True, width="stretch")
         st.subheader("3 · Inferences")
         for x in res["inferences"] or ["–"]:
             st.markdown(f"- {x}")

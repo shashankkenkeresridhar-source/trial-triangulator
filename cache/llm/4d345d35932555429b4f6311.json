@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "[DELIVER] - cv_death: 0.88 (0.74 to 1.05), p = 0.1678\n[DAPA-HF] - cv_death: 0.88 (0.74 to 1.05), p = 0.1678",
+ "latency_s": 1.154,
+ "prompt_tokens": 951,
+ "output_tokens": 71,
+ "device": "cuda",
+ "created": "2026-12-14T10:38:31"
+}

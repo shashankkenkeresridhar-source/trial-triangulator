@@ -1,0 +1,234 @@
+"""Response generation (brief 4F "self-evaluating response generation", 4G model size / context length / latency).
+
+The generator never sees the whole corpus: it gets a small set of NUMBERED SOURCES built from the investigation
+(P7): one source per supported fact (a window of the ORIGINAL chunk text around the estimate, not the extracted
+frame), the top retrieved passages, and the knowledge-graph links. Each sentence of the answer must cite its
+sources as [S1], [S2]. The verifier (src/verification/verifier.py) then checks every sentence against exactly
+those source texts.
+
+Generators
+  template   deterministic baseline: one sentence per fact / explained difference / missing item, with citations.
+             No model, ~1 ms. It can only restate what the extraction found.
+  hf:<model> a small local instruction model through transformers (default Qwen/Qwen2.5-0.5B-Instruct; the 4G size
+             experiment adds Qwen/Qwen2.5-1.5B-Instruct). Greedy decoding (temperature 0) so runs are repeatable.
+             No API key; runs on the Data Lab GPU and on a laptop CPU/MPS.
+
+Cache: every model answer is stored under cache/llm/<sha256 of model+prompt>.json (committed), so the evaluation
+and the demo can be replayed without loading the model. A cache hit is reported as such (latency of the original run).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import time
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from src.utils.config import REPO_ROOT
+
+NUM_RE = re.compile(r"(?<![\w.])[-−]?\d+(?:\.\d+)?")
+STOP = {"the", "a", "an", "of", "in", "on", "for", "and", "or", "to", "what", "was", "were", "is", "did", "does", "which",
+        "how", "many", "with", "than", "by", "at", "trial", "trials", "patients", "effect"}
+
+SYSTEM = ("You answer questions about clinical trials of SGLT2 inhibitors in heart failure. Use ONLY the numbered "
+          "sources. End every sentence with the ids of the sources it relies on, e.g. [S1] or [S2][S3]. Copy numbers "
+          "exactly as written in the sources. Say which population or analysis a number belongs to when the notes say "
+          "it is a subgroup, subpopulation or sensitivity analysis. If the sources do not answer the question, write: "
+          "\"The sources do not contain this information.\" Do not use outside knowledge. At most 120 words.")
+
+
+@dataclass
+class Source:
+    sid: str
+    doc_id: str
+    heading: str
+    text: str
+    trial_ids: list[str] = field(default_factory=list)
+    kind: str = "passage"           # fact | passage | graph
+
+
+@dataclass
+class Generation:
+    text: str
+    generator: str
+    latency_s: float
+    prompt_tokens: int | None = None
+    output_tokens: int | None = None
+    cached: bool = False
+    prompt: str = ""
+
+
+def _window(text: str, anchors: list[str], width: int) -> str:
+    """A window of `width` characters around the first anchor found (the estimate, or a query word)."""
+    text = " ".join(text.split())
+    if len(text) <= width:
+        return text
+    pos = -1
+    for a in anchors:
+        if a:
+            pos = text.find(a)
+            if pos >= 0:
+                break
+    start = max(0, pos - width // 3) if pos >= 0 else 0
+    return ("…" if start else "") + text[start:start + width] + ("…" if start + width < len(text) else "")
+
+
+def _value_strings(v) -> list[str]:
+    if v is None:
+        return []
+    f = float(v)
+    out = [f"{f:g}", f"{f:.2f}", f"{f:.1f}"]
+    return list(dict.fromkeys(out))
+
+
+def build_sources(conn, inv: dict, max_passages: int = 3, context_chars: int = 600) -> tuple[list[Source], list[str]]:
+    """Numbered sources + analysis notes from an investigate() result. Fact sources use the ORIGINAL chunk text."""
+    sources: list[Source] = []
+    seen_chunks: dict[int, str] = {}
+
+    def chunk(cid):
+        r = conn.execute("SELECT c.text, c.heading, c.doc_id, d.trial_ids FROM chunks c JOIN documents d ON d.doc_id=c.doc_id "
+                         "WHERE c.chunk_id=?", (cid,)).fetchone()
+        return r
+
+    def add(cid, anchors, kind):
+        if cid is None:
+            return None
+        if cid in seen_chunks:
+            return seen_chunks[cid]
+        r = chunk(cid)
+        if not r:
+            return None
+        sid = f"S{len(sources) + 1}"
+        trials = re.findall(r"NCT\d{8}", r[3] or "")      # stored as "NCT1,NCT2" (or a JSON list)
+        sources.append(Source(sid, r[2], r[1] or "", _window(r[0], anchors, context_chars), trials, kind))
+        seen_chunks[cid] = sid
+        return sid
+
+    notes = []
+    for f in inv.get("facts", []):
+        sid = add(f.get("chunk_id"), _value_strings(f.get("_value")), "fact")
+        f["_sid"] = sid
+        if sid:
+            scope = f.get("scope") or "overall"
+            notes.append(f"[{sid}] {f['trial']} · {f['outcome id']} · {f['estimate']}"
+                         + (f" · {scope} analysis ({f.get('population') or 'see source'})" if scope != "overall" else ""))
+    for c in inv.get("explained", []) + inv.get("conflicts", []):
+        sid = add(c.get("_chunk_id"), _value_strings(c.get("_value")), "fact")
+        c["_sid"] = sid
+        if sid:
+            notes.append(f"[{sid}] {c['trial']} · {c['outcome']}: {c['category']} ({c['reason']}) · {c['b']}")
+    qwords = [w for w in re.findall(r"[A-Za-z][\w-]{3,}", inv.get("query", "")) if w.lower() not in STOP]
+    for p in inv.get("passages", [])[:max_passages]:
+        add(p["chunk_id"], qwords, "passage")
+    for g in inv.get("graph_answer", [])[:10]:
+        sid = f"S{len(sources) + 1}"
+        trials = re.findall(r"NCT\d{8}", g["link"])
+        sources.append(Source(sid, g.get("source") or "registry", "knowledge graph", g["link"], trials, "graph"))
+    notes += [f"Missing: {m}" for m in inv.get("missing", [])]
+    return sources, notes
+
+
+def render_prompt(query: str, sources: list[Source], notes: list[str]) -> str:
+    src = "\n".join(f"[{s.sid}] ({s.doc_id} · {s.heading[:60]}) {s.text}" for s in sources) or "(no sources)"
+    nts = "\n".join(f"- {n}" for n in notes) or "- none"
+    return f"Question: {query}\n\nSources:\n{src}\n\nNotes from the evidence analysis (not sources; do not cite):\n{nts}\n\nAnswer:"
+
+
+def template_answer(inv: dict, sources: list[Source]) -> str:
+    """Baseline generator: restates the analysed evidence sentence by sentence, with citations."""
+    lines = []
+    for f in inv.get("facts", []):
+        if not f.get("_sid"):
+            continue
+        scope = f.get("scope") or "overall"
+        lines.append(f"{f['trial']}: {f['outcome id'].replace('_', ' ')}, {f['estimate']}"
+                     + (f" ({scope} analysis)" if scope != "overall" else "") + f" [{f['_sid']}].")
+    for c in inv.get("explained", [])[:4]:
+        if c.get("_sid"):
+            # only this source's own numbers: the comparison reason quotes the OTHER result, which this source lacks
+            lines.append(f"{c['trial']}: {c['b'].split(' [')[0]} ({c['category']}) [{c['_sid']}].")
+    for g in [s for s in sources if s.kind == "graph"][:8]:
+        lines.append(f"{g.text} [{g.sid}].")
+    if not lines:
+        lines.append("The sources do not contain this information.")
+    lines += [f"Not found: {m}" for m in inv.get("missing", [])[:3]]
+    return " ".join(lines)
+
+
+class LLMCache:
+    def __init__(self, cache_dir: Path):
+        self.dir = cache_dir
+        self.dir.mkdir(parents=True, exist_ok=True)
+
+    @staticmethod
+    def key(model: str, prompt: str, max_new_tokens: int) -> str:
+        return hashlib.sha256(json.dumps([model, SYSTEM, prompt, max_new_tokens]).encode()).hexdigest()[:24]
+
+    def get(self, k: str) -> dict | None:
+        p = self.dir / f"{k}.json"
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+    def put(self, k: str, rec: dict) -> None:
+        (self.dir / f"{k}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+class HFGenerator:
+    """Local instruction model via transformers (greedy, deterministic)."""
+    _loaded: dict[str, tuple] = {}
+
+    def __init__(self, model_name: str = "Qwen/Qwen2.5-0.5B-Instruct", max_new_tokens: int = 220, cache: LLMCache | None = None):
+        self.model_name, self.max_new_tokens = model_name, max_new_tokens
+        self.cache = cache or LLMCache(REPO_ROOT / "cache" / "llm")
+
+    def _load(self):
+        if self.model_name not in self._loaded:
+            import torch
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+            dev = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
+            tok = AutoTokenizer.from_pretrained(self.model_name)
+            model = AutoModelForCausalLM.from_pretrained(
+                self.model_name, dtype=torch.float16 if dev == "cuda" else torch.float32).to(dev).eval()
+            self._loaded[self.model_name] = (tok, model, dev)
+        return self._loaded[self.model_name]
+
+    def generate(self, prompt: str, use_cache: bool = True) -> Generation:
+        k = self.cache.key(self.model_name, prompt, self.max_new_tokens)
+        if use_cache and (hit := self.cache.get(k)):
+            return Generation(hit["text"], f"hf:{self.model_name}", hit["latency_s"], hit.get("prompt_tokens"),
+                              hit.get("output_tokens"), cached=True, prompt=prompt)
+        import torch
+        tok, model, dev = self._load()
+        msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
+        enc = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True).to(dev)
+        n_in = int(enc["input_ids"].shape[1])
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            out = model.generate(**enc, max_new_tokens=self.max_new_tokens, do_sample=False,
+                                 pad_token_id=tok.eos_token_id)
+        lat = time.perf_counter() - t0
+        new = out[0][n_in:]
+        text = tok.decode(new, skip_special_tokens=True).strip()
+        rec = {"model": self.model_name, "text": text, "latency_s": round(lat, 3), "prompt_tokens": n_in,
+               "output_tokens": int(new.shape[0]), "device": dev, "created": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        self.cache.put(k, rec)
+        return Generation(text, f"hf:{self.model_name}", lat, n_in, int(new.shape[0]), cached=False, prompt=prompt)
+
+
+def generate(generator: str, query: str, inv: dict, sources: list[Source], notes: list[str],
+             max_new_tokens: int = 220) -> Generation:
+    prompt = render_prompt(query, sources, notes)
+    if generator == "template":
+        t0 = time.perf_counter()
+        txt = template_answer(inv, sources)
+        return Generation(txt, "template", time.perf_counter() - t0, None, None, prompt=prompt)
+    if generator.startswith("hf:"):
+        return HFGenerator(generator[3:], max_new_tokens).generate(prompt)
+    raise ValueError(f"unknown generator {generator!r} (use 'template' or 'hf:<model>')")
+
+
+def generation_dict(g: Generation) -> dict:
+    d = asdict(g)
+    d.pop("prompt", None)
+    return d

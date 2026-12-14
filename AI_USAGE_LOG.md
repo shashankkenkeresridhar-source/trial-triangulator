@@ -386,3 +386,13 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 **What the review found**: P7e's per-estimate scope lost the subgroup for later estimates in a sentence → "the DELIVER hazard ratio one" showed a false GENUINE CONTRADICTION (HFimpEF total events 0.68 vs overall 0.77, NLI 0.949) and an unexplained CV-death conflict. The remaining false DAPA-HF facts (CV death 0.85, worsening HF 0.74) came from sentences cut at a chunk start.
 **Fix (AI-written)**: subgroup phrase anywhere earlier in the sentence applies; cut-off chunk-start sentences give no frame; same estimate in another population = scope; NLI cannot overrule two results with the same conclusion. Regression tests on the real sentences.
 **By me:** *[TO FILL IN]*
+
+---
+
+## P8: Generated answers + verification (4F) (2026-12-14, 12:00)
+
+**What I asked**: P8 after P7 was clean. Decision on the LLM: the AI first recommended "extractive only"; after re-reading the brief (4F "self-evaluating response generation"; 4G "model size, context length, generation latency") it corrected this to a small LOCAL model. **My decision:** local Qwen2.5 (0.5B / 1.5B), no API key; template generator as baseline. *[TO FILL IN: confirm in your own words]*
+**What the AI generated**: `src/llm/generate.py` (sources from original chunk text, prompt, template baseline, transformers generator, cache), `src/verification/verifier.py` (citation / numbers / trial / NLI checks, absence claims, answer-level decision), `backend.answer()` (retry with larger k, abstain), Answer section in the app, `scripts/eval_verifier.py` (independent evaluation with corrupted reference claims + ablation), `scripts/p8_check.py`, `tests/test_verifier.py`; P7g frame fixes (association estimates, "the composite endpoint", subgroup-only facts).
+**Verification by the AI (sandbox, old DB, no NLI, no model)**: unit tests; template answers on dev queries; verifier evaluation found and fixed its own bugs (direction corruption flipped "Reduced" inside "EMPEROR-Reduced"; "6" of "6MWD" read as a number; snippets located in only the first matching chunk).
+**Results to check on the server**: `results/p8_verifier/verifier_report.md` (with NLI), `results/p8_answers/dev_answers.md` (template vs Qwen 0.5B).
+**By me:** *[TO FILL IN]*

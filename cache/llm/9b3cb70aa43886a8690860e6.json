@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "[Win Ratio Analysis]",
+ "latency_s": 0.094,
+ "prompt_tokens": 1537,
+ "output_tokens": 6,
+ "device": "cuda",
+ "created": "2026-12-14T10:38:38"
+}

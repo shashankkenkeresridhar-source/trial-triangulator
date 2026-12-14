@@ -91,3 +91,18 @@ b0 = {"trial_id": "T", "outcome_canonical": "x", "statistic_type": "hazard_ratio
 assert compare(b0 | {"value": 0.74, "ci_low": 0.65, "ci_high": 0.85, "scope": "overall"},
                b0 | {"value": 0.74, "ci_low": 0.58, "ci_high": 0.92, "scope": "subgroup"}, None)["category"] == "scope"
 print("all P7f checks passed")
+
+# P7g: prognostic associations are not treatment effects; FDA "the composite endpoint" = the primary composite
+for txt in ["For NT-proBNP, we observed a strong monotonic risk gradient, with those in the top fifth (>=4097 pg/mL) having a "
+            "HR of 3.52 (95% CI 2.69-4.59) as compared to those in the bottom fifth (<=970 pg/mL).",
+            "A doubling of ET-1 from baseline to 12 months was associated with an HR, for the primary composite of 3.23 (95% CI, 2.18-4.79)."]:
+    assert not text_frames(txt, T.tag(txt), "d", "publication", DAPA, T), txt[:40]
+drug = "Dapagliflozin was associated with a lower risk of the primary outcome (HR 0.74; 95% CI 0.65-0.85)."
+assert text_frames(drug, T.tag(drug), "d", "publication", DAPA, T)          # a drug effect worded as an association stays
+wc_full = ("x A \\u201cworst case scenario\\u201d analysis that considered patients censored before PACD, including those censored due to "
+           "non-CV death, as having experienced the composite endpoint (HR 0.85, 95% CI 0.74, 0.96; p-value = 0.0103)").encode().decode("unicode_escape")
+f85 = frames(wc_full)[0.85]
+assert f85.outcome_canonical == "primary_endpoint" and f85.scope == "sensitivity", (f85.outcome_canonical, f85.scope)
+sec = "The composite endpoint of CV death or HHF was reduced (HR 0.75; 95% CI 0.65-0.85)."
+assert frames(sec)[0.75].outcome_canonical == "cv_death_or_hhf"              # "composite endpoint OF ..." is not the primary
+print("all P7g checks passed")

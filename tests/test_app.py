@@ -20,10 +20,11 @@ def run():
     [b for b in at.button if b.label == "Investigate"][0].click().run()
     assert not at.exception, at.exception
     assert any("Intent" in m.label for m in at.metric), [m.label for m in at.metric]
+    assert any(h.value.startswith("Answer (generated") for h in at.subheader), "P8 answer section missing"
     at.text_input[1].set_value("win ratio clinical benefit").run()
     [b for b in at.button if b.label == "Compare"][0].click().run()
     assert not at.exception, at.exception
-    print("app ok:", len(at.tabs), "tabs; metrics:", [m.label for m in at.metric][:6])
+    print("app ok:", len(at.tabs), "tabs; answer section shown; metrics:", [m.label for m in at.metric][:6])
 
 
 def test_app():
