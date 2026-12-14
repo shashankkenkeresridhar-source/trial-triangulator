@@ -122,6 +122,9 @@ def check_env_file(config: dict, ping_claude: bool) -> None:
     else:
         record("FAIL", "NCBI_EMAIL set", "NCBI E-utilities needs a real contact email (required from P1 on)")
 
+    if "claude" not in config.get("llm", {}):
+        record("PASS", "LLM API key not needed", "no Claude section in config; generator is local Qwen2.5")
+        return
     key = get_env(config["llm"]["claude"]["api_key_env"])
     if not key:
         record("WARN", "ANTHROPIC_API_KEY set", "not set: the system will fall back to Ollama / extractive mode")
@@ -142,6 +145,9 @@ def check_env_file(config: dict, ping_claude: bool) -> None:
 
 
 def check_ollama(config: dict) -> None:
+    if "ollama" not in config.get("llm", {}):
+        record("PASS", "Ollama check skipped", "no Ollama section in config; LLM runs locally via transformers")
+        return
     host = get_env(config["llm"]["ollama"]["host_env"], "http://localhost:11434")
     try:
         response = requests.get(f"{host}/api/tags", timeout=5)
