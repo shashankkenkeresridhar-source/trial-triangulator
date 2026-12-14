@@ -268,3 +268,23 @@ Tools: Anthropic Claude (in the Claude app; later Claude Code in VS Code).
 - Investigate tab: only registry frames are "supported facts"; other registry analyses of the same outcome are added and marked "not retrieved"; warnings for several estimates of one outcome and for text-extracted estimates; text frames shown separately as candidates with their sentence. Real extraction fix in P7.
 
 **By me:** *[TO FILL IN]*
+
+---
+
+## P5: Evaluation set drafted from the corpus database (2026-12-14, 00:40)
+
+**What I asked**
+- Uploaded `data/processed/triangulator.sqlite` and asked the AI to draft the evaluation set from my real extracted data, not from memory.
+
+**What the AI produced**
+- 53 test + 15 dev queries (`eval/draft_items.py`), each with a reference answer, required numbers, expected behaviour (answer / scope note / flag conflict type / partial / abstain) and verbatim evidence snippets with source links.
+- `eval/build_eval.py`: refuses to write unless every snippet exists verbatim in the named document, ids are unique, test and dev queries are distinct, and there are ≥ 50 test items. Writes `eval/queries.jsonl`, `eval/dev_queries.jsonl`, `eval/VERIFICATION_CHECKLIST.md`.
+- `eval/check_registry_answers.py`: cross-checks registry numbers against the raw registry JSON (independent of the pipeline).
+- `eval/mark_verified.py`: only I run it, after checking an item against the source. (The AI tried to run it once as a test; the tool's safety check blocked that, correctly.)
+
+**Corrections during drafting**
+- 8 snippets failed the check (registry uses "95.04% CI"); fixed. One test query too similar to a dev query; rephrased.
+- D13 drafted as "unanswerable" was wrong: the safety table lists ischaemic stroke counts. Changed to partial_missing.
+- Found 5 extraction problems in the frames (effect direction from group order, rate vs win ratio label, two composite mappings, CI level); logged for P7.
+
+**By me:** *[TO FILL IN: items verified (n/53), corrections made, registry cross-check result]*

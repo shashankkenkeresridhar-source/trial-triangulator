@@ -180,8 +180,10 @@ class Ingestor:
                 # share arm descriptions) is detected and reported, but stays searchable: it is evidence about
                 # another trial, so hiding it would hide that trial's evidence.
                 self.conn.execute("UPDATE chunks SET duplicate_kind=? WHERE chunk_id=?", (f"twin_exact:{twin[0]}", cid))
-                twin = None
+                twin, exact_twin = None, True
                 n_twin += 1
+            else:
+                exact_twin = False
             if twin:
                 self.conn.execute("UPDATE chunks SET duplicate_of=?, duplicate_kind='exact' WHERE chunk_id=?", (twin[0], cid))
                 n_exact += 1
@@ -189,6 +191,8 @@ class Ingestor:
                 continue
             near, jac, blob = self.neardup.check_and_add(cid, ch.text)
             self.conn.execute("UPDATE chunks SET minhash=? WHERE chunk_id=?", (blob, cid))
+            if near is not None and exact_twin:
+                near = None                  # already recorded as twin_exact; keep that label
             if near is not None and not self._shares_trial(near, doc.trial_ids):
                 self.conn.execute("UPDATE chunks SET duplicate_kind=? WHERE chunk_id=?", (f"twin_near:{jac:.2f}:{near}", cid))
                 near = None
