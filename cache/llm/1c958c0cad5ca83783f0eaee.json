@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "In DETERMINE-Reduced, the mean between-group difference in the number of steps was 920 (95% CI, 153-1688) in favor of dapagliflozin, with no other between-group differences in the other outcomes. This contrasts with the absence of a beneficial effect of dapagliflozin on 6MWD in each individual DETERMINE trial or in an exploratory pooled analysis of both trials (between-group difference, 2.5 [95% CI, -3.5 to 8.4] m). [S2]",
+ "latency_s": 2.229,
+ "prompt_tokens": 725,
+ "output_tokens": 132,
+ "device": "cuda",
+ "created": "2026-12-14T13:37:54"
+}

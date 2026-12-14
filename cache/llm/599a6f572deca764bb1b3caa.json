@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "text": "dapagliflozin was tested in trials with registries NCT03036124, NCT03619213, NCT03877224, NCT03877237, and NCT04564742 [S4].",
+ "latency_s": 1.592,
+ "prompt_tokens": 805,
+ "output_tokens": 73,
+ "device": "cuda",
+ "created": "2026-12-14T13:37:36"
+}

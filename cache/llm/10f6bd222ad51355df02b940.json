@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trials sponsored by AstraZeneca are listed in the knowledge graph link provided [S7]. These include NCT03036124, NCT03619213, NCT03877224, NCT03877237, and NCT04564742.",
+ "latency_s": 1.352,
+ "prompt_tokens": 943,
+ "output_tokens": 79,
+ "device": "cuda",
+ "created": "2026-12-14T13:37:17"
+}

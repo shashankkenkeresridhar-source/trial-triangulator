@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "NCT03036124, NCT03619213, NCT03877224, NCT03877237, NCT04564742 are sponsored by AstraZeneca.",
+ "latency_s": 0.878,
+ "prompt_tokens": 695,
+ "output_tokens": 63,
+ "device": "cuda",
+ "created": "2026-12-14T13:37:31"
+}

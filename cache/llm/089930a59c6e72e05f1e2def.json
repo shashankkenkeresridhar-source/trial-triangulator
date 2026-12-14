@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trials sponsored by AstraZeneca are listed in the provided notes as follows:\n\nNCT03036124 - sponsored_by -> AstraZeneca  \nNCT03619213 - sponsored_by -> AstraZeneca  \nNCT03877224 - sponsored_by -> AstraZeneca  \nNCT03877237 - sponsored_by -> AstraZeneca  \nNCT04564742 - sponsored_by -> AstraZeneca",
+ "latency_s": 1.885,
+ "prompt_tokens": 785,
+ "output_tokens": 112,
+ "device": "cuda",
+ "created": "2026-12-14T13:37:13"
+}

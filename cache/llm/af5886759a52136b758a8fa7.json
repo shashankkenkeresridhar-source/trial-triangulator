@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "text": "The trials that tested dapagliflozin include NCT03036124, NCT03619213, NCT03877224, NCT03877237, and NCT04564742 [S4].",
+ "latency_s": 1.23,
+ "prompt_tokens": 1743,
+ "output_tokens": 71,
+ "device": "cuda",
+ "created": "2026-12-14T13:37:11"
+}

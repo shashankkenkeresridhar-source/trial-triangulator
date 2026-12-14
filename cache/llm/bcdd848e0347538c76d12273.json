@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The effect size of dapagliflozin on step count in DETERMINE-Reduced was 920 steps per day (95% CI, 153-1688) compared to the pooled DETERMINE analysis's 0.31 steps per day (95% CI, 0.01…).",
+ "latency_s": 1.074,
+ "prompt_tokens": 725,
+ "output_tokens": 77,
+ "device": "cuda",
+ "created": "2026-12-14T13:37:48"
+}

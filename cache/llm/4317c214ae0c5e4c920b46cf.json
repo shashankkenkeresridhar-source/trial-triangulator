@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "text": "The trials that tested dapagliflozin included:\n\n[NCT03036124](https://clinicaltrials.gov/ct2/show/NCT03036124), [NCT03619213](https://clinicaltrials.gov/ct2/show/NCT03619213), [NCT03877224](https://clinicaltrials.gov/ct2/show/NCT03877224), and [NCT03877237](https://clinicaltrials.gov/ct2/show/NCT03877237).",
+ "latency_s": 2.019,
+ "prompt_tokens": 805,
+ "output_tokens": 145,
+ "device": "cuda",
+ "created": "2026-12-14T13:37:29"
+}
