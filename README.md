@@ -17,6 +17,7 @@ supported, the system retrieves again and then abstains.
 > Not medical advice: an academic NLP system.
 
 **Documentation:**
+- **Architecture:** section 1 below
 - `docs/REPORT.md`: technical report (architecture, rationale, baselines, ablations, failure analysis, recommendations)
 - `data/DATASET_CARD.md`: provenance, licences, limitations, how to re-download
 - `docs/AI_USAGE_DECLARATION.md` and `AI_USAGE_LOG.md`: AI usage
@@ -25,7 +26,83 @@ supported, the system retrieves again and then abstains.
 - `docs/DEMO_SCRIPT.md`: the demo
 - `docs/REFERENCES.md`: references
 
-## 1. Requirement mapping (brief section 4)
+## 1. Architecture
+
+### 1.1 Overview
+
+```mermaid
+flowchart LR
+    subgraph SRC["Sources (24 documents)"]
+        R["Registry records<br/>ClinicalTrials.gov JSON (10)"]
+        Pub["Publications<br/>PMC Open Access XML (12)"]
+        F["FDA reviews<br/>Drugs@FDA PDF (2)"]
+    end
+
+    subgraph A["A · Document processing (offline, incremental)"]
+        L["Load + normalise<br/>JSON / XML / PDF"] --> CL["Section classification<br/>back-matter removal"]
+        CL --> CH["Chunking<br/>256 words, overlap 32"]
+        CH --> DD["Deduplication<br/>SHA-256 + MinHash/LSH"]
+        DD --> NER["Entities + relations<br/>dictionary + spaCy"]
+        NER --> FR["Evidence Frames<br/>PICO + time + statistic"]
+    end
+
+    subgraph ST["Storage"]
+        DB[("SQLite<br/>documents, chunks,<br/>entities, frames")]
+        IDX[("BM25 index<br/>FAISS flat (MiniLM)")]
+        KG[("Knowledge graph<br/>trial–drug–sponsor–outcome")]
+    end
+
+    subgraph Q["Query time"]
+        IN["C · Intent<br/>fine-tuned DistilBERT"] --> RT["B · Router<br/>BM25 + dense + graph +<br/>per-trial + frame lists → RRF"]
+        RT --> PL["D · Planner<br/>one sub-query per trial"]
+        PL --> TR["E · Triangulation<br/>ordered rules + NLI"]
+        TR --> GEN["F · Generator<br/>template → Qwen2.5"]
+        GEN --> VER["F · Verifier<br/>citation · numbers · trials"]
+        VER -->|"nothing supported:<br/>retry k×2, then abstain"| RT
+    end
+
+    UI["Streamlit app<br/>investigate · compare · upload · inspect"]
+
+    R & Pub & F --> L
+    FR --> DB
+    CH --> IDX
+    NER --> KG
+    UI -->|question| IN
+    DB & IDX & KG --> RT
+    VER -->|"verified answer +<br/>facts · conflicts · inferences ·<br/>missing · uncertainty"| UI
+    UI -->|"upload (incremental)"| L
+```
+
+### 1.2 Components
+
+| Stage (brief §4) | What it does | Code |
+|---|---|---|
+| **A** Document processing | Loads 3 formats, classifies sections, removes back-matter, chunks, removes exact and near duplicates, extracts entities, relations, metadata and Evidence Frames; new documents are added incrementally (no rebuild) | `src/ingest/` (`loaders`, `pdf_text`, `classify`, `backmatter`, `chunking`, `dedup`, `entities`, `frames`, `pipeline`), `src/storage/db.py` |
+| **B** Retrieval | BM25 and reciprocal rank fusion (both written from scratch), dense retrieval (MiniLM + FAISS flat), knowledge graph, temporal filter; a router chooses the weights from the question's intent and adds per-trial and Evidence-Frame lists | `src/retrieval/` (`bm25`, `dense`, `graph`, `temporal`, `router`, `engine`) |
+| **C** Language understanding | Intent classification (fine-tuned DistilBERT, baselines: rules and TF-IDF + LR), NLI contradiction detection (DeBERTa-v3-small), NER + relation extraction | `src/nlu/` (`intent`, `intent_data`, `nli`), `src/ingest/entities.py` |
+| **D** Multi-step reasoning | Splits a question naming several trials into one sub-question per trial, gathers evidence per trial (incl. structured registry lookup), then combines | `src/triangulate/planner.py`, `src/app/backend.py` |
+| **E** Triangulation | Compares Evidence Frames with ordered rules: entity → measure/terminology → scope → reporting period → reported differently → consistent → genuine contradiction → unexplained; output in five sections with source references | `src/triangulate/contradiction.py` |
+| **F** Generation + verification | Template generator (default) or local Qwen2.5 (0.5B/1.5B/3B) on numbered sources; the verifier checks every sentence against the cited **original** text (citation, numbers, trial names; NLI advisory); retry with larger k, then abstain | `src/llm/generate.py`, `src/verification/verifier.py` |
+| **G** Resource experiments | Model size, chunk size, retrieval depth, embedding model, exact vs HNSW, context length, latency; every choice made on dev | `scripts/run_experiments.py`, `results/p9/` |
+| Application | Streamlit UI over the same backend | `app/streamlit_app.py`, `src/app/backend.py` |
+| Evaluation | 53 test + 15 dev queries with reference answers and evidence; verifier evaluation on corrupted claims | `eval/`, `scripts/eval_verifier.py` |
+
+### 1.3 One question through the system
+
+1. **Intent:** DistilBERT labels the question (exact, semantic, temporal, relational, multi-hop, …).
+2. **Retrieve:** the router weights BM25, dense and graph results, adds one list per named trial and an
+   Evidence-Frame list, and fuses them with RRF.
+3. **Plan:** a question naming two or more trials is split into one sub-question per trial.
+4. **Triangulate:** the Evidence Frames found are compared rule by rule, so that, for example, DELIVER HR 0.82
+   (full analysis set) vs 0.83 (LVEF < 60 % subpopulation) is labelled a scope difference, not a contradiction.
+5. **Generate and verify:** the answer is written from numbered sources; each sentence is checked against the cited
+   original text. Unsupported sentences are removed; if none is supported, retrieval is repeated with k × 2
+   (up to two times), then the system abstains and lists what is missing.
+
+Configuration: `configs/default.yaml` (chunking, retrieval weights, verifier, generator, planner). Design rationale,
+measured results and failure analysis: `docs/REPORT.md`.
+
+## 2. Requirement mapping (brief section 4)
 
 | Brief | Component | Location |
 |---|---|---|
@@ -39,7 +116,7 @@ supported, the system retrieves again and then abstains.
 | 5 Evaluation | 53 test + 15 dev queries with reference answers and evidence; metrics, baselines, ablations, failure analysis | `eval/`, `results/`, `docs/REPORT.md` |
 | 6 Application | Streamlit: upload, investigate (answer + verification + evidence), evidence inspector, compare retrievers, triangulation, corpus & evaluation | `app/streamlit_app.py` |
 
-## 2. Quick start: run the app from the prepared data (macOS / Linux, Python 3.11)
+## 3. Quick start: run the app from the prepared data (macOS / Linux, Python 3.11)
 
 The database, indexes and the fine-tuned intent model are build products, not committed. For the demo they come
 as one archive, `demo_data.tgz`, made on the Data Lab (see §5). Without it, rebuild everything (§3).
@@ -58,7 +135,7 @@ streamlit run app/streamlit_app.py       # opens http://localhost:8501
 - **No API key is needed.** The generator is a local Qwen2.5-1.5B-Instruct, about 3 GB, downloaded on first use.
 - Without the LLM, choose `template` in the sidebar, or run `python -m scripts.warmup --no-llm`.
 
-## 3. Rebuild everything from the original sources
+## 4. Rebuild everything from the original sources
 
 ```bash
 cp .env.example .env                                   # set NCBI_EMAIL (required by NCBI for automated access)
@@ -70,7 +147,7 @@ python -m eval.build_eval                              # evaluation set (snippet
 ```
 Data provenance, licences and known gaps: `data/DATASET_CARD.md`.
 
-## 4. Evaluation and experiments (all results committed under `results/`)
+## 5. Evaluation and experiments (all results committed under `results/`)
 
 ```bash
 python -m eval.check_registry_answers                  # reference registry numbers vs the raw registry JSON
@@ -102,7 +179,7 @@ python tests/test_verifier.py
 python tests/test_app.py
 ```
 
-## 5. Development on the Data Lab server (JupyterHub)
+## 6. Development on the Data Lab server (JupyterHub)
 
 The home folder is wiped at every server restart; only `~/vault` persists. Repository, venv, uv and the Hugging Face
 cache therefore live in `~/vault`.
@@ -115,7 +192,7 @@ source scripts/datalab_env.sh            # every session: env vars, HF_HOME=~/va
 - The app can't be opened through the Jupyter proxy on this server, so the demo runs on a laptop.
 - Archive for the laptop: `tar -czf demo_data.tgz data/processed models/intent_distilbert results/p8_verifier/nli_decision.json`
 
-## 6. Repository layout
+## 7. Repository layout
 ```
 app/                Streamlit app                       configs/   default.yaml, corpus.yaml, domain_terms.yaml
 src/ingest/         4A loaders, chunking, dedup, NER, frames   src/retrieval/  4B BM25, dense, graph, temporal, router
@@ -127,6 +204,6 @@ cache/llm/          generator response cache (committed) docs/     report, cards
 data/               DATASET_CARD.md (raw/processed not committed)  tests/  regression and app tests
 ```
 
-## 7. AI usage
+## 8. AI usage
 Developed with AI assistance (Anthropic Claude). Phase log: `AI_USAGE_LOG.md`. Declaration:
 `docs/AI_USAGE_DECLARATION.md`.
