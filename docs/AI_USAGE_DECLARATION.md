@@ -1,6 +1,6 @@
 # AI usage declaration
 
-**Student:** *[name, matriculation number]* · **Course:** NLP Examination WS2026, SRH Hochschule Heidelberg
+**Student:** *[Shashank Kenkere Sridhar, matriculation number]* · **Course:** NLP Examination WS2026, SRH Hochschule Heidelberg
 **Tool:** Anthropic Claude (Claude app; code written by the AI in a sandbox, run and checked by me on the
 university Data Lab server). Pretrained models and libraries are listed in `docs/REFERENCES.md`.
 
