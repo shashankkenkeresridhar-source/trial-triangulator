@@ -59,7 +59,7 @@ Pretrained models (not generated):
 
 **By me:**
 - I ran every phase and inspected the outputs on development queries.
-- I checked the evaluation items against the original sources (ClinicalTrials.gov, PMC, FDA PDFs) and marked them with `python -m eval.mark_verified`. *[Fill in: N of 53 test items and M of 15 dev items verified; corrections made.]*
+- I checked the evaluation items against the original sources (ClinicalTrials.gov, PMC, FDA PDFs) and marked them with `python -m eval.mark_verified`. *[Fill in: 33 of 53 test items and M of 15 dev items verified; corrections made.]*
 - I checked the trial selection, the known gaps and the final configuration against the measured results.
 
 **Rules held throughout:**
